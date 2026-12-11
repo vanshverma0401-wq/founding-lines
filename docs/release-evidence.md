@@ -31,7 +31,7 @@ The four-model qualification and registered comparison are not part of this rele
 
 ## Exploratory behavior
 
-Development records summarize 24 two-model replays with 2,800 model decisions. It records three harvest choices, no cleared neutral-model trade, and several frequently available actions never selected. A later ten-game founding-choice batch recorded 46 founding and 1,200 seasonal model decisions without fallbacks. Those batches overlap the broader development evidence and are not pooled as independent samples.
+Development records summarize 24 two-model replays with 2,800 model decisions. They record three harvest choices, no cleared neutral-model trade, and several frequently available actions never selected. A later ten-game founding-choice batch recorded 46 founding and 1,200 seasonal model decisions without fallbacks. Those batches overlap the broader development evidence and are not pooled as independent samples.
 
 In the four shuffled-order founding games, both Qwen2.5 3B and Llama3.2 3B chose the first listed candidate in 7/8 initial choices. The same seed/site sets and interacting seats make this a descriptive pilot. Stating text limits reduced priority-field rejections in the matched pilot, but it does not establish a general effect across models or scenarios. Private raw inputs/outputs are withheld; these numbers are documented historical summaries, not independently reproducible public behavioral results.
 
