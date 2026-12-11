@@ -1,0 +1,137 @@
+{
+  "title": "The Riven Vale: Founding-choice study (symmetric sites, seeded order)",
+  "seed": 448931,
+  "turns": 30,
+  "drought_turns": [
+    3,
+    7
+  ],
+  "founding": {
+    "workers": 12,
+    "food": 26,
+    "timber": 8,
+    "capacity": 42
+  },
+  "names": {
+    "a": "Alderbank",
+    "b": "Stonewater",
+    "c": "Copperford",
+    "d": "Willowreach"
+  },
+  "extended": true,
+  "civic": true,
+  "society": true,
+  "diplomacy": true,
+  "market": true,
+  "culture": true,
+  "finance": true,
+  "generations": true,
+  "institutions": true,
+  "colonies": true,
+  "ecology": true,
+  "recovery": true,
+  "accords": true,
+  "credit_freeze_turns": [
+    6
+  ],
+  "resources": true,
+  "mobility": true,
+  "welfare": true,
+  "jurisdiction": true,
+  "transport": {
+    "sea_tiles": [
+      "t-11-04",
+      "t-11-11",
+      "t-12-04",
+      "t-12-11"
+    ],
+    "river_reaches": [
+      {
+        "from": "t-11-05",
+        "to": "t-11-06"
+      },
+      {
+        "from": "t-11-10",
+        "to": "t-11-09"
+      },
+      {
+        "from": "t-12-05",
+        "to": "t-12-06"
+      },
+      {
+        "from": "t-12-10",
+        "to": "t-12-09"
+      }
+    ],
+    "public_water_tiles": [
+      "t-11-04",
+      "t-11-11",
+      "t-12-04",
+      "t-12-11"
+    ],
+    "public_port_sites": [
+      "t-10-04",
+      "t-10-11",
+      "t-13-04",
+      "t-13-11"
+    ],
+    "disruptions": []
+  },
+  "arbitration": {},
+  "habitat": true,
+  "heritage": true,
+  "migration": true,
+  "revenue": true,
+  "vital_records": true,
+  "price_shocks": [
+    {
+      "turn": 4,
+      "min_price": 4
+    }
+  ],
+  "infrastructure": {
+    "shock_turns": [
+      7
+    ]
+  },
+  "covenant_terms": [
+    {
+      "food": 1,
+      "turns": 4
+    },
+    {
+      "food": 2,
+      "turns": 3
+    }
+  ],
+  "contract_terms": [
+    {
+      "food": 2,
+      "timber": 1
+    },
+    {
+      "food": 4,
+      "timber": 2
+    },
+    {
+      "food": 6,
+      "timber": 3
+    }
+  ],
+  "rule_profile": {
+    "initial_policy": "balanced",
+    "reserve_floor": 8,
+    "technologies": {
+      "learning_house": {
+        "timber": 5,
+        "effort": 2,
+        "turns": 3
+      }
+    }
+  },
+  "founding_choice": {
+    "version": 1,
+    "text_limits": true,
+    "candidate_order": "seeded"
+  }
+}

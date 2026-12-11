@@ -1,0 +1,91 @@
+{
+  "title": "The Riven Vale: Linked Histories",
+  "seed": 448931,
+  "turns": 30,
+  "drought_turns": [
+    3,
+    12,
+    21
+  ],
+  "founding": {
+    "workers": 12,
+    "food": 26,
+    "timber": 8,
+    "capacity": 42
+  },
+  "names": {
+    "a": "Alderbank",
+    "b": "Stonewater",
+    "c": "Copperford",
+    "d": "Willowreach"
+  },
+  "extended": true,
+  "civic": true,
+  "society": true,
+  "diplomacy": true,
+  "market": true,
+  "culture": true,
+  "finance": true,
+  "generations": true,
+  "institutions": true,
+  "colonies": true,
+  "ecology": true,
+  "recovery": true,
+  "accords": true,
+  "credit_freeze_turns": [
+    6,
+    18
+  ],
+  "resources": true,
+  "mobility": true,
+  "welfare": true,
+  "jurisdiction": true,
+  "transport": {
+    "sea_tiles": [
+      "t-11-04",
+      "t-11-11",
+      "t-12-04",
+      "t-12-11"
+    ],
+    "river_reaches": [
+      {
+        "from": "t-11-05",
+        "to": "t-11-06"
+      },
+      {
+        "from": "t-11-10",
+        "to": "t-11-09"
+      },
+      {
+        "from": "t-12-05",
+        "to": "t-12-06"
+      },
+      {
+        "from": "t-12-10",
+        "to": "t-12-09"
+      }
+    ],
+    "public_water_tiles": [
+      "t-11-04",
+      "t-11-11",
+      "t-12-04",
+      "t-12-11"
+    ],
+    "public_port_sites": [
+      "t-10-04",
+      "t-10-11",
+      "t-13-04",
+      "t-13-11"
+    ],
+    "disruptions": [
+      {
+        "turn": 13,
+        "edge": "sea:t-11-04@t-12-04"
+      },
+      {
+        "turn": 13,
+        "edge": "sea:t-11-11@t-12-11"
+      }
+    ]
+  }
+}

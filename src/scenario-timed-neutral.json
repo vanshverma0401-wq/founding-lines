@@ -1,0 +1,189 @@
+{
+  "accords": true,
+  "arbitration": {},
+  "civic": true,
+  "colonies": true,
+  "contract_terms": [
+    {
+      "food": 2,
+      "timber": 1
+    },
+    {
+      "food": 4,
+      "timber": 2
+    },
+    {
+      "food": 6,
+      "timber": 3
+    }
+  ],
+  "covenant_terms": [
+    {
+      "food": 1,
+      "turns": 4
+    },
+    {
+      "food": 2,
+      "turns": 3
+    }
+  ],
+  "credit_freeze_turns": [
+    6,
+    18
+  ],
+  "culture": true,
+  "diplomacy": true,
+  "drought_turns": [
+    3,
+    12,
+    21,
+    30,
+    39,
+    48,
+    57,
+    66,
+    75,
+    84,
+    93
+  ],
+  "ecology": true,
+  "economic_play": {
+    "development_roles": true,
+    "public_land_charts": [
+      {
+        "parties": [
+          "a",
+          "c"
+        ],
+        "path": [
+          "t-06-04",
+          "t-06-05",
+          "t-06-06",
+          "t-06-07",
+          "t-06-08",
+          "t-06-09",
+          "t-06-10",
+          "t-06-11"
+        ]
+      },
+      {
+        "parties": [
+          "b",
+          "d"
+        ],
+        "path": [
+          "t-17-04",
+          "t-17-05",
+          "t-17-06",
+          "t-17-07",
+          "t-17-08",
+          "t-17-09",
+          "t-17-10",
+          "t-17-11"
+        ]
+      }
+    ]
+  },
+  "extended": true,
+  "finance": true,
+  "founding": {
+    "capacity": 42,
+    "food": 26,
+    "timber": 8,
+    "workers": 12
+  },
+  "generations": true,
+  "habitat": true,
+  "heritage": true,
+  "infrastructure": {
+    "shock_turns": [
+      22
+    ]
+  },
+  "institutions": true,
+  "jurisdiction": true,
+  "market": true,
+  "migration": true,
+  "mobility": true,
+  "names": {
+    "a": "Alderbank",
+    "b": "Stonewater",
+    "c": "Copperford",
+    "d": "Willowreach"
+  },
+  "politics": true,
+  "price_shocks": [
+    {
+      "min_price": 5,
+      "turn": 16
+    }
+  ],
+  "recovery": true,
+  "resources": true,
+  "revenue": true,
+  "rule_profile": {
+    "initial_policy": "balanced",
+    "reserve_floor": 8,
+    "technologies": {
+      "learning_house": {
+        "effort": 2,
+        "timber": 5,
+        "turns": 3
+      }
+    }
+  },
+  "seed": 448931,
+  "society": true,
+  "title": "Founding Lines • Riven Vale Neutral Timed Match",
+  "transport": {
+    "disruptions": [
+      {
+        "edge": "sea:t-11-04@t-12-04",
+        "turn": 13
+      },
+      {
+        "edge": "sea:t-11-11@t-12-11",
+        "turn": 13
+      }
+    ],
+    "public_port_sites": [
+      "t-10-04",
+      "t-10-11",
+      "t-13-04",
+      "t-13-11"
+    ],
+    "public_water_tiles": [
+      "t-11-04",
+      "t-11-11",
+      "t-12-04",
+      "t-12-11"
+    ],
+    "river_reaches": [
+      {
+        "from": "t-11-05",
+        "to": "t-11-06"
+      },
+      {
+        "from": "t-11-10",
+        "to": "t-11-09"
+      },
+      {
+        "from": "t-12-05",
+        "to": "t-12-06"
+      },
+      {
+        "from": "t-12-10",
+        "to": "t-12-09"
+      }
+    ],
+    "sea_tiles": [
+      "t-11-04",
+      "t-11-11",
+      "t-12-04",
+      "t-12-11"
+    ]
+  },
+  "turns": 98,
+  "vital_records": true,
+  "welfare": true
+}

@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archive Library · Founding Lines</title>
+<style>
+:root{color-scheme:dark;--ink:#f6efd9;--muted:#d2d8c1;--faint:#a2b09e;--gold:#efd197;--panel:#212b24;--edge:#626c53;--line:#354638;--background:#16211b}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--ink);font:13px/1.4 system-ui,sans-serif}
+[hidden]{display:none!important}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:fixed;top:8px;left:8px;z-index:8;padding:8px 12px;color:#f5edcf;background:#263a2d;border:1px solid #efd197;transform:translateY(-200%)}.skip:focus{transform:none}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif}button,select,input:not([type=range]){font:inherit;color:var(--ink);background:#1a241c;padding:5px 9px;border:1px solid var(--edge);border-radius:5px}button{cursor:pointer}button:hover{background:#344537}button:disabled{opacity:.46;cursor:default}:focus-visible{outline:3px solid #ffdf93;outline-offset:2px}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{padding:12px 17px;background:#20291f;border-bottom:1px solid #7d714a;display:flex;align-items:center;gap:26px;justify-content:space-between}.cap{color:var(--gold);font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}.brand h1{font-size:26px;letter-spacing:.02em}.brand p{color:var(--muted);font-size:11px}.header-actions{display:flex;align-items:center;gap:9px}.header-actions input{max-width:220px}.header-actions label{font-size:10px;color:var(--gold);display:grid;gap:3px}.header-actions #status{font-size:11px;color:var(--muted);max-width:250px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,322px);min-height:0}
+.stage{min-width:0;min-height:0;position:relative;background:radial-gradient(ellipse at 46% 42%,#526457,#25372d 70%,#1b2c23);isolation:isolate;overflow:hidden}.stage:after{position:absolute;inset:0;content:"";pointer-events:none;box-shadow:inset 0 0 36px #1119126f}
+#map{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}#map:focus-visible{outline-offset:-3px}#map[data-dragging=true]{cursor:grabbing}.stage-tools{display:flex;flex-wrap:wrap;gap:5px;position:absolute;top:10px;left:11px;right:11px;z-index:1;pointer-events:none}.stage-tools>*{pointer-events:auto}.stage-tools select{max-width:138px}.stage-tools button{min-width:32px}
+#map-summary{align-self:center;margin-left:auto;padding:4px 8px;background:#242d24ee;border:1px solid #897951;border-radius:5px;color:#f3e6c6;font-size:10px}
+#map-activity{position:absolute;left:11px;bottom:39px;right:11px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none;z-index:1}.activity-chip{background:#222f28ee;border:1px solid #827751;border-radius:4px;color:#f3e7c4;font-size:10px;padding:3px 6px;font-weight:700}.activity-chip[data-cue=wet],.activity-chip[data-cue=pact]{border-color:#87c8bf;color:#c5f1e4}.activity-chip[data-cue=town]{border-color:#b7a2d6;color:#eee1ff}.activity-chip[data-cue=dry]{border-color:#e2ad75;color:#f3cf9f}#legend{position:absolute;z-index:1;left:11px;bottom:10px;max-width:calc(100% - 22px);padding:5px 8px;border:1px solid #827751;border-radius:5px;background:#242d24ed;color:#f0e2bc;font-size:10px}
+#map-empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted);gap:7px;pointer-events:none}#map-empty strong{font:600 25px Georgia,serif;color:var(--gold)}#map-empty span{margin-inline:20px}
+.panel{min-width:0;background:var(--panel);border-left:1px solid #766b46;display:flex;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px}.panel>*{flex-shrink:0}.panel h2{font-size:21px;margin:2px 0}.panel #kind{color:var(--muted);margin:5px 0 12px;font-size:11px}.panel .caption{font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:10px;color:var(--gold);margin:10px 0 4px}.panel .hint{color:var(--muted);font-size:11px}.controls-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.controls-row input{flex:1;min-width:115px}.controls-row select{max-width:100%}.controls-row #search-go{white-space:nowrap}#pantry-evidence{margin-top:5px}#pantry-data h3{font:600 14px Georgia,serif;color:var(--gold);margin:8px 0 3px}#crop-crews{margin-top:5px}#crop-crew-data h3{font:600 14px Georgia,serif;color:var(--gold);margin:10px 0 3px}.charter-record{margin-top:10px;border-top:1px solid #776d52;padding-top:7px}.charter-record h3{margin:0 0 4px;font:600 14px Georgia,serif;color:var(--gold)}.charter-dates{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.charter-dates button{font-size:10px}.charter-record[data-focused=true]{border-color:#f5d48f}#outcome-data h3{font:600 14px Georgia,serif;color:var(--gold);margin:10px 0 3px}#outcome-data .outcome-state{font-variant-numeric:tabular-nums}#outcome-evidence{margin-top:5px}#entity{max-width:100%;margin-bottom:6px}.panel hr{width:100%;border:0;border-top:1px solid var(--line);margin:9px 0}
+.events{flex:0 1 auto;min-height:58px;display:grid;gap:4px;max-height:275px;overflow:auto;padding:2px 2px;list-style:none;margin:4px 0}.events button{width:100%;text-align:left;white-space:normal;font-size:11px}.events button small{display:block;color:var(--muted);margin-top:3px}.events [aria-current=true]{border-color:#eed191;background:#384739}.events:empty{display:none}#selection{min-height:2px}#follow-thread{font-size:11px;margin:0 0 6px}.data{overflow:auto;max-height:305px;white-space:pre-wrap;overflow-wrap:anywhere;background:#111c18;border-radius:6px;padding:7px;font:11px/1.5 ui-monospace,monospace}.panel summary{color:var(--gold);cursor:pointer}#institutions-evidence,#freight-evidence,#utility-evidence,#town-works-evidence{margin-top:5px}#institutions-evidence h3,#freight-evidence h3,#utility-evidence h3,#town-works-evidence h3{font:600 14px Georgia,serif;color:var(--gold);margin:10px 0 3px}.evidence-row{padding:4px 0;border-bottom:1px solid var(--line);font-size:11px;overflow-wrap:anywhere}.compare-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:11px;margin:6px 0}.compare-table th,.compare-table td{padding:3px 5px;text-align:right;border-bottom:1px solid var(--line)}.compare-table td.unfed{color:#ffb38a;font-weight:700}.compare-table th:first-child{text-align:left}.compare-table thead th{color:var(--muted);font-weight:500}.compare-table td small{color:var(--faint);margin-left:3px}.shock-list{list-style:none;margin:6px 0;padding:0;display:grid;gap:3px;font-size:11px}.shock-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:2px 3px;border-radius:4px}.shock-list li[aria-current=true]{background:#384739}.shock-list button{font-size:11px;padding:2px 6px}.shock-list span{overflow-wrap:anywhere}.shock-list small{color:var(--faint)}
+.timeline{display:flex;gap:7px;align-items:center;padding:8px 13px;background:#242c22;border-top:1px solid #8c7851}.timeline input[type=range]{flex:1;min-width:44px;accent-color:var(--gold)}.clock-pill{align-self:center;white-space:nowrap;color:#f0dfaf;font-variant-numeric:tabular-nums;background:#30392a;border:1px solid #6b694b;border-radius:4px;padding:3px 6px;font-size:10px}.clock-lines{font-size:11px;color:var(--muted);margin:5px 0}.timeline strong{font:600 13px Georgia,serif;min-width:107px;text-align:right}#play{color:#ffebb8;border-color:#a79964;font-weight:750}
+dialog{width:min(340px,calc(100% - 24px));background:#202d25;color:var(--ink);border:1px solid #b8a574;border-radius:8px;padding:18px}dialog::backdrop{background:#0e1714b0}dialog p{margin-block:8px;color:var(--muted)}dialog form>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}dialog input{width:6em}#jump-error{color:#ffc279;min-height:16px;margin-bottom:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#freight-data .leg-list{padding:0;margin:7px 0 10px;list-style:none}#freight-data .leg-list li{padding:4px 5px;background:#23322a;border-left:3px solid #a2b987;margin-top:3px;font-size:11px;overflow-wrap:anywhere}#freight-data .leg-list li[data-mode=sea]{border-color:#99ccdc}#freight-data .leg-list li[data-mode=river]{border-color:#a6dcc5}#freight-data .leg-list li[data-mode=transfer]{border-color:#d2adc4}#freight-data .leg-list li[data-leg-state=held]{background:#513b30;color:#ffe3bb}#freight-data .leg-list li[aria-current=step]{outline:1px solid #efd294;outline-offset:-1px}#freight-data .leg-list small{display:block;color:var(--muted)}#freight-data [data-freight-focus]{text-align:left;white-space:normal}
+#town-works-data button[aria-pressed=true]{border-color:#ecd193;background:#36443a}#map-activity [data-cue=shelter]{border-color:#e8b38d;color:#fce0c6}
+@media(max-width:880px){.layout{grid-template-columns:minmax(0,1fr) minmax(230px,260px)}.top{gap:13px}.header-actions #status{display:none}.panel{max-height:none}}
+@media(max-width:680px){main{height:auto;min-height:100dvh;grid-template-rows:auto auto auto}.top{flex-wrap:wrap;padding:8px 11px;gap:7px}.brand h1{font-size:22px}.header-actions label{gap:2px}.brand p{font-size:10px}.layout{display:block}.stage{height:clamp(320px,54dvh,500px)}.panel{border-left:0;border-top:1px solid #776b46}.timeline{position:sticky;bottom:0;z-index:3;flex-wrap:wrap;padding:7px 6px;gap:4px}.timeline button,.timeline select{padding:4px 6px}.clock-pill{align-self:center;white-space:nowrap;color:#f0dfaf;font-variant-numeric:tabular-nums;background:#30392a;border:1px solid #6b694b;border-radius:4px;padding:3px 6px;font-size:10px}.clock-lines{font-size:11px;color:var(--muted);margin:5px 0}.timeline strong{min-width:76px;font-size:11px}.timeline label span{display:none}.timeline input{min-width:55px}.clock-pill{padding:2px 4px}.stage-tools{top:8px;left:7px;right:7px;gap:3px}.stage-tools button,.stage-tools select{padding:4px 6px}#map-summary{margin-left:0}.events{max-height:160px}}
+</style></head><body><a href="#turn" class="skip">Skip to replay controls</a><main>
+<header class="top"><div class="brand"><div class="cap">Founding Lines · Offline replay</div><h1>Archive library</h1><p>Choose the extracted archive folder. Playback checks the selected chunk. Whole-run search checks each chunk on demand.</p></div>
+<div class="header-actions"><label>Archive folder<input id="archive" type="file" webkitdirectory multiple></label><span id="status">No archive open.</span></div></header>
+<div class="layout"><section class="stage" aria-label="Map">
+<canvas id="map" tabindex="0" aria-label="Recorded fictional world map. Use arrows to pan, plus and minus to zoom, Home to fit."></canvas>
+<div class="stage-tools"><select id="seat" aria-label="Replay perspective" disabled><option value="">World observer</option><option value="a">Seat A</option><option value="b">Seat B</option><option value="c">Seat C</option><option value="d">Seat D</option></select><button id="fit-map" type="button">Fit map</button><button id="map-out" aria-label="Zoom out" type="button">−</button><button id="map-in" aria-label="Zoom in" type="button">+</button><output id="map-summary" hidden></output></div>
+<div id="map-activity" aria-label="Visible recorded map activity" hidden></div><p id="legend">Borders: ownership · Blue: watered · Ochre: dry · Cart: cargo</p>
+<div id="map-empty"><strong>Open a replay archive</strong><span>Pick the folder containing manifest.json, not the ZIP itself.</span></div>
+</section>
+<aside class="panel" aria-label="Replay evidence"><span id="mode" class="cap">Replay evidence</span><h2 id="title">Replay details</h2><p id="kind"></p>
+<details id="clock-detail" hidden><summary>Recorded run clock</summary><div id="clock-data" class="clock-lines"></div></details>
+<p class="caption">Map detail</p><select id="entity" aria-label="Inspect a visible map object" disabled><option value="">Choose an object</option></select><p id="selection" class="hint">Select an entity on the map or an event below.</p><button id="follow-thread" type="button" hidden>Follow this agreement</button>
+<details id="round-compare" hidden><summary>Compare this round’s stocks</summary><div id="compare-data"></div></details>
+<details id="shock-history" hidden><summary>Scheduled shocks</summary><div id="shock-data"></div></details>
+<details id="institutions-evidence" hidden><summary>Government, water &amp; livelihoods</summary><div id="institutions-data"></div></details>
+<details id="freight-evidence" hidden><summary>Offers, shipment routes and receipts</summary><div id="freight-data"></div></details>
+<details id="utility-evidence" hidden><summary>Service hubs and workshops</summary><div id="utility-data"></div></details>
+<details id="town-works-evidence" hidden><summary>Town shelter works</summary><div id="town-works-data"></div></details>
+<details id="outcome-evidence" hidden><summary>Decision and later outcome</summary><div id="outcome-data"></div></details>
+<details id="charter-dockets" hidden><summary>Peace renewal and service works</summary><div id="charter-data"></div></details>
+<details id="crop-crews" hidden><summary>Paid crop crews and harvest</summary><div id="crop-crew-data"></div></details>
+<details id="pantry-evidence" hidden><summary>Town pantry and public supply</summary><div id="pantry-data"></div></details>
+<hr><p class="caption">Find replay evidence</p><form class="controls-row" id="search-form"><select id="search-scope" aria-label="Search scope"><option value="round">This round</option><option value="whole">Whole run</option><option value="outcomes">Outcomes: whole run</option></select><select id="outcome-filter" aria-label="Filter outcome type" hidden><option value="">All outcome types</option><option value="unavailable">Denied or failed</option><option value="completed">Completed or received</option><option value="progress">Work or delay</option><option value="unfed">Meals went unserved</option></select><input id="event-query" type="search" aria-label="Search replay evidence" placeholder="Filter current evidence" maxlength="100"><button id="search-go" type="submit" hidden>Search</button><button id="search-cancel" type="button" hidden>Cancel</button></form><p id="event-count" class="hint" role="status"></p>
+<ul class="events" id="events"></ul>
+<details id="detail" hidden><summary>Recorded decision for this seat</summary><pre class="data" id="data"></pre></details>
+</aside></div>
+<footer class="timeline" aria-label="Archive replay controls">
+<button type="button" id="rewind" aria-label="Rewind to founding" disabled>↶</button><button type="button" id="previous" disabled>Previous</button><button type="button" id="play" disabled>Play</button><button type="button" id="next" disabled>Next</button>
+<label><span>Speed </span><select id="speed" aria-label="Playback speed"><option value="1600">0.5×</option><option value="800" selected>1×</option><option value="400">2×</option></select></label><button type="button" id="jump-open" aria-haspopup="dialog" disabled>Go to</button><input aria-label="Replay round" aria-describedby="turn-help" id="turn" type="range" min="0" max="0" value="0" disabled><strong id="time">Round 0</strong><output id="elapsed" class="clock-pill" title="Recorded active run time, not playback time" hidden></output>
+<span id="turn-help" class="visually-hidden">Arrow keys move one round. Home goes to founding; End goes to the final round. Use Go to to enter an exact round.</span>
+<span id="seek-notice" class="visually-hidden" role="status" aria-atomic="true"></span>
+</footer></main>
+<dialog id="jump-dialog" aria-labelledby="jump-title"><form id="jump-form" novalidate>
+<h2 id="jump-title">Go to a round</h2><p id="jump-range">Choose an available round.</p>
+<label for="jump-value">Round</label> <input id="jump-value" type="number" step="1" min="0" required aria-describedby="jump-range jump-error">
+<p id="jump-error" role="status"></p><div><button id="jump-submit" type="submit">Go to round</button><button id="jump-close" type="button">Cancel</button></div>
+</form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), prefix='founding-lines/chunked-replay/1', maxSize=128*1024*1024;
+const seats={a:'#e5b665',b:'#70cbbb',c:'#f3a486',d:'#c5b2e7'};
+let view, selected=0, reading=0, opening=0, timer=0, last=null, pending=false, scan=null, scanResult=null;
+const bounded=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
+const digest=async raw=>{
+ if(!globalThis.crypto?.subtle)throw Error('This browser cannot verify hashes for this local file. Open the extracted viewer in a current browser that supports Web Crypto.');
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),n=>n.toString(16).padStart(2,'0')).join('');
+};
+function fail(error){stop();$('status').textContent=error.message;$('seek-notice').textContent=error.message;}
+function available(state,n){
+ const focus=document.activeElement;
+ $('rewind').disabled=!state||n===0;
+ for(const x of ['fit-map','map-out','map-in'])$(x).disabled=!state;
+ $('previous').disabled=!state||n===0;$('next').disabled=!state||n>=view.m.turn_count;
+ $('turn').disabled=!state;$('jump-open').disabled=!state;
+ $('play').disabled=!state||view.m.turn_count===0;$('seat').disabled=!state||view.m.classification==='public-map-only';
+ if(state&&['next','previous','rewind'].includes(focus?.id)&&focus.disabled)$('turn').focus({preventScroll:true});
+}
+async function open(files){
+ stop();if($('jump-dialog').open)$('jump-dialog').close();clearScan();$('seek-notice').textContent='';$('status').textContent='Indexing archive…';$('event-query').value='';$('search-scope').value='round';$('outcome-filter').value='';const load=++opening;view=null;last=null;reading++;available(false,0);$('seat').value='';$('events').replaceChildren();
+ selection=null;eventId=null;docketFocus=null;$('pantry-evidence').hidden=true;$('pantry-evidence').open=false;$('pantry-data').replaceChildren();$('crop-crews').hidden=true;$('crop-crews').open=false;$('crop-crew-data').replaceChildren();$('charter-dockets').hidden=true;$('charter-dockets').open=false;$('charter-data').replaceChildren();$('outcome-evidence').hidden=true;$('outcome-evidence').open=false;$('outcome-data').replaceChildren();$('town-works-evidence').hidden=true;$('town-works-evidence').open=false;$('town-works-data').replaceChildren();$('utility-evidence').hidden=true;$('utility-evidence').open=false;$('utility-data').replaceChildren();$('freight-evidence').hidden=true;$('freight-evidence').open=false;$('freight-data').replaceChildren();$('institutions-evidence').hidden=true;$('institutions-evidence').open=false;$('institutions-data').replaceChildren();$('elapsed').hidden=true;$('clock-detail').hidden=true;$('clock-data').replaceChildren();$('round-compare').hidden=true;$('compare-data').replaceChildren();$('map-summary').hidden=true;$('map-activity').hidden=true;$('map-activity').replaceChildren();$('map-empty').hidden=false;$('detail').hidden=true;$('data').textContent='';$('selection').textContent='';$('kind').textContent='';$('title').textContent='Replay details';
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);$('entity').replaceChildren(new Option('Choose an object',''));$('entity').disabled=true;
+ const items=new Map();for(const f of files){const name=f.webkitRelativePath.split('/');if(name.length!==2)continue;if(items.has(name[1]))throw Error('Duplicate archive member');items.set(name[1],f);}
+ const header=items.get('manifest.json');if(!header||header.size>maxSize)throw Error('Choose an extracted archive folder with a manifest.');
+ const m=JSON.parse(await header.text());
+ if(Object.hasOwn(m,'header_file')){
+  const h=items.get('header.json');
+  if(m.header_file!=='header.json'||!h||h.size>maxSize||!/^[a-f0-9]{64}$/.test(m.header_sha256))throw Error('Missing or invalid archive header.');
+  const bytes=await h.arrayBuffer();
+  if(await digest(bytes)!==m.header_sha256)throw Error('Header checksum mismatch.');
+  m.header=JSON.parse(new TextDecoder().decode(bytes));
+ }
+ if(m.schema!==prefix||!['private-exact','public-map-only'].includes(m.classification)||!bounded(m.turn_count,0,5000)||!Array.isArray(m.chunks)||!m.header||!Array.isArray(m.header.tiles)||m.header.tiles.length>10000)throw Error('Unsupported manifest.');
+ let k=1;for(const c of m.chunks){if(c.file!=='rounds-'+String(k).padStart(5,'0')+'.json'||c.first!==k||!bounded(c.last,k,Math.min(k+63,m.turn_count))||!bounded(c.size,1,maxSize)||!/^[a-f0-9]{64}$/.test(c.sha256)||items.get(c.file)?.size!==c.size)throw Error('Missing or invalid chunk index.');k=c.last+1;}
+ if(k-1!==m.turn_count)throw Error('Incomplete archive index.');
+ if(load!==opening)return;
+ const receipt=m.classification==='private-exact'?m.header.runtime?.timed:null;
+ const clockIndex=new Map();
+ if(Array.isArray(receipt?.windows))for(const w of receipt.windows)if(bounded(w.turn,1,m.turn_count)&&Number.isFinite(w.committed_active_ns))clockIndex.set(w.turn,w);
+ view={m,items,cache:null,art:buildArt(m.header),receipt,clockIndex};fit();$('turn').max=m.turn_count;$('turn').value='0';
+ $('title').textContent=m.header.title||'Replay details';$('kind').textContent=m.classification==='public-map-only'?'Redacted, omniscient map view. No seat observations or orders in this archive.':'Private exact archive. World observer can see private recorded evidence. Seat view shows the selected seat’s decision-time knowledge only.';
+ await seek(0);if(view?.m===m)$('seek-notice').textContent='Archive ready. '+m.turn_count+' recorded rounds.';
+}
+async function loadChunk(v,c,ticket){
+ // One chunk verification at a time, even while scrubbing. Intermediate
+ // requests can finish their I/O but do not populate the cache or paint.
+ if(v.loading){await v.loading.catch(()=>{});if(v!==view||ticket!==reading)return null;}
+ if(v!==view||ticket!==reading)return null;
+ if(v.cache?.file===c.file)return v.cache.rows;
+ $('status').textContent='Checking chunk '+c.first+'–'+c.last+'…';
+ const task=readVerified(v,c);
+ v.loading=task;
+ try{const rows=await task;if(ticket!==reading||v!==view)return null;v.cache={file:c.file,rows};return rows;}
+ catch(e){if(ticket===reading&&v===view)throw e;return null;}
+ finally{if(v.loading===task)v.loading=null;}
+}
+async function readVerified(v,c){
+ const bytes=await v.items.get(c.file).arrayBuffer();
+ if(await digest(bytes)!==c.sha256)throw Error('Chunk checksum mismatch. Playback stopped.');
+ const data=JSON.parse(new TextDecoder().decode(bytes));
+ if(!Array.isArray(data)||data.length!==c.last-c.first+1||data.some((d,i)=>d.turn!==i+c.first))throw Error('Invalid turn order.');
+ return data;
+}
+async function seek(n,announce=false){
+ const v=view, ticket=++reading;if(!v)return;
+ if(scan){clearScan();renderEvidence(last,$('seat').value);}
+ n=Number(n);if(!bounded(n,0,v.m.turn_count))throw Error('Invalid round number.');
+ const input=$('turn');
+ input.value=n;input.setAttribute('aria-valuetext','Checking requested round '+n+' of '+v.m.turn_count);
+ if(announce)$('seek-notice').textContent='';
+ let frame=null;
+ if(n){
+  const c=v.m.chunks.find(x=>x.first<=n&&n<=x.last);
+  const part=await loadChunk(v,c,ticket);if(!part)return;
+  frame=part[n-c.first];
+ }
+ if(ticket!==reading||v!==view)return;
+ if(n!==selected&&selection?.kind==='event'){selection=null;eventId=null;}
+ selected=n;last=frame;$('turn').value=n;
+ $('time').textContent='Round '+n+' / '+v.m.turn_count+(frame?.season?' · '+frame.season:'');
+ $('status').textContent=n?'Selected chunk verified.':'Manifest indexed. '+(v.m.header_file?'Header verified; ':'Legacy header; ')+'chunks are checked on access.';available(true,n);render();
+ if(announce)$('seek-notice').textContent=input.getAttribute('aria-valuetext')||('Round '+n);
+}
+const canvas=$('map'), ctx=canvas.getContext('2d');
+const SX=52,SY=45;
+const cam={scale:1,x:0,y:0,fit:1};
+let dimensions={w:0,h:0,dpr:1}, hot=[], selection=null, eventId=null, drag=null, docketFocus=null;
+const hues={plains:'#969c61',grass:'#969c61',forest:'#628053',ridge:'#a3a083',hill:'#a3a083',hills:'#a3a083',mountain:'#9b9e8b',river:'#4e7f89',water:'#4e7f89',coast:'#608d95',wetland:'#779682'};
+const wet=k=>['river','water','coast'].includes(k);
+const routeTones={sea:'#9fdef3',river:'#94dfbf',road:'#f6ce8b',transfer:'#efb8d5'};
+const modeName={sea:'Sea',river:'River',road:'Road',transfer:'Port transfer'};
+const evidenceTile=(e,frame)=>crewEvent(e)?(e.recordedTile||frame?.after?.fields?.[e.field]?.tile||frame?.before?.fields?.[e.field]?.tile):['freight_held','freight_rerouted'].includes(e.kind)?e.tile:(e.target_tile||e.tile);
+const human=x=>String(x??'').replaceAll('_',' ');
+const kindLabels={meals:'Household meals',federation_term_closed:'Federation term closed',federation_term_account_closed:'Your federation account closed',federation_relief_expired:'Relief vote expired',workshop_freight_paid:'Timber supplier paid',workshop_freight_admitted:'Timber credited to workshop yard',workshop_freight_cancelled:'Held timber escrow refunded',town_pantry_opened:'Town pantry opened',town_pantry_stocked:'Pantry stocked',town_pantry_policy:'Pantry policy changed',town_pantry_supply_blocked:'Pantry supply blocked',town_pantry_dispatched:'Public reserve credited',town_pantry_deferred:'Pantry action declined',field_crew_commissioned:'Crop crew booked',field_crew_closed:'Crop crew closed',field_crew_paused:'Crop crew paused',field_crew_deferred:'Crop crew booking declined',peace_renewal_offered:'Renewal proposed',peace_renewal_accepted:'Renewal consent recorded',peace_renewal_active:'Renewal now in force',peace_renewal_completed:'Renewal ended',peace_renewal_withdrawn:'Renewal withdrawn',peace_renewal_expired:'Renewal consent expired',peace_renewal_refused:'Renewal refused',service_works_booked:'Service works booked',service_works_progress:'Service works funded step',service_works_completed:'Service works complete',service_works_shelter_added:'Household shelter credited',service_works_closed:'Service works closed',service_works_deferred:'Service works unavailable',town_works_funded:'Town budget funded',town_shelter_reserved:'Shelter work reserved',town_shelter_worked:'Shelter wing worked',town_shelter_cancelled:'Shelter work cancelled',town_shelter_opened:'Shelter wing opened',town_shelter_faulted:'Shelter wing fault',town_shelter_repaired:'Shelter wing repaired',town_works_deferred:'Town works declined',service_fault:'Service hub fault',service_repaired:'Service hub repaired',service_off:'Service went offline',workshop_off:'Workshop went offline',road_worn:'Road needs upkeep',barter_collateral_reserved:'Offer funded',barter_collateral_released:'Reserve returned',barter_declined:'Funded offer declined',barter_withdrawn:'Funded offer withdrawn',service_client_registered:'Household registered',service_pass_authorized:'Service pass issued',service_pass_lapsed:'Service pass ended',service_client_withdrawn:'Household withdrew',service_grant_delivered:'Shelter grant paid',service_continuity_deferred:'Service action denied',government_form_proposed:'Municipal reform proposed',government_form_vote:'Municipal reform vote',government_form_enacted:'Municipal reform enacted',municipal_election:'Municipal election',freight_held:'Shipment waiting',freight_rerouted:'Shipment detour booked',federation_dues_paid:'Federation dues paid',federation_dues_breached:'Federation dues missed',federation_relief_paid:'Federation relief paid',federation_standing_restored:'Standing restored',water_access_ratified:'Water access ratified',water_access_expired:'Water access expired',watershed_restored:'Source restoration funded',spring_recharged:'Source recharged',spring_draw_unavailable:'Source draw refused',occupation_completed:'Occupation earned',occupation_enrolled:'School enrollment',apprenticeship_completed:'Apprenticeship completed',cohort_wage_paid:'Wage paid',tuition_granted:'Tuition granted',era_advanced:'Education milestone',field_planted:'Sowing',field_tended:'Field work',field_harvested:'Harvest',group_moved:'Group moved',scout_moved:'Survey moved',cargo_progress:'Caravan moving',cargo_delivered:'Cargo received',cargo_failed:'Cargo returned',freight_moved:'Freight moving',freight_delivered:'Freight received',colony_founded:'Town settled',colony_worked:'Housing work',road_progress:'Road work',road_completed:'Road opened',covenant_accepted:'Covenant signed',crown_services_restored:'Services reopened',project_completed:'Works completed',customs_assessed:'Customs recorded',mill_produced:'Mill produced',joinery_produced:'Workshop produced'};
+const noteworthy=/^(field_(planted|tended|harvested)|cargo_[a-z_]+|freight_[a-z_]+|road_(progress|completed)|colony_(worked|founded)|group_moved|scout_moved|project_completed|covenant_accepted|crown_services_restored|development_completed|customs_assessed|federation_(dues_breached|relief_paid)|watershed_restored|spring_recharged|occupation_completed|apprenticeship_completed|government_form_(vote|enacted)|municipal_election|service_grant_delivered|service_fault|service_off|service_repaired|workshop_off|road_worn|field_crew_(commissioned|paused|closed)|town_shelter_(reserved|worked|cancelled|opened|faulted|repaired))$/;
+const rows=d=>Array.isArray(d)?d:Object.values(d||{});
+function label(s){return 'Seat '+String(s||'').toUpperCase()}
+function elem(tag,value,cls){const d=document.createElement(tag);if(value!==undefined)d.textContent=value;if(cls)d.className=cls;return d}
+function stroke(g,points,ink,width=1){if(!points?.length)return;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=ink;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.stroke()}
+function polygon(g,points,fill,edge){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1;g.stroke()}}
+function ellipse(g,x,y,w,h,fill,line){g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fillStyle=fill;g.fill();if(line){g.strokeStyle=line;g.lineWidth=1;g.stroke()}}
+function random(x,y){let n=(Math.imul(x+127,1274126177)^Math.imul(y+113,1597334677))>>>0;return()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296}}
+function terrainCell(g,p,terrain){
+ const x=p.x*SX,y=p.y*SY,r=random(p.x,p.y),iswet=wet(terrain);
+ g.fillStyle=hues[terrain]||'#637663';g.fillRect(x,y,SX+.2,SY+.2);
+ for(let i=0;i<21;i++){const dx=r()*SX,dy=r()*SY;g.fillStyle=r()>.5?'#fff1bd25':'#263f332f';g.fillRect(x+dx,y+dy,1+r()*3,.6+r())}
+ if(iswet){for(let i=0;i<4;i++){const xx=x+6+r()*32, yy=y+6+r()*33;stroke(g,[[xx,yy],[xx+7+r()*6,yy-1]],'#a6d3ce8a',1)}return}
+ if(terrain==='forest')for(let i=0;i<7;i++){
+  const xx=x+7+(i%3)*16+r()*7,yy=y+10+Math.floor(i/3)*13+r()*5,h=6+r()*5;
+  ellipse(g,xx+2,yy+3,6,2,'#33432c55');stroke(g,[[xx,yy],[xx,yy+4]],'#604f32',1.5);
+  polygon(g,[[xx,yy-h],[xx-5,yy+1],[xx+5,yy+1]],i%2?'#3f6846':'#52774d','#345139');
+ }else if(['ridge','hill','hills','mountain'].includes(terrain))for(let i=0;i<3;i++){
+   const xx=x+10+i*16,yy=y+15+r()*18,h=7+r()*11;
+   polygon(g,[[xx-9,yy+7],[xx,yy-h],[xx+10,yy+6]],'#777f62','#607155');
+   polygon(g,[[xx,yy-h],[xx+10,yy+6],[xx,yy+2]],'#c7c6a5');
+ }else if(r()>.65){const xx=x+r()*SX,yy=y+r()*SY;stroke(g,[[xx-4,yy],[xx,yy-2],[xx+5,yy]],'#d9ca9055',1)}
+}
+function buildArt(header){
+ const tiles=header.tiles.filter(p=>typeof p.id==='string'&&bounded(p.x,0,200)&&bounded(p.y,0,200)),byId=new Map(tiles.map(p=>[p.id,p]));
+ const width=(1+Math.max(0,...tiles.map(p=>p.x)))*SX,height=(1+Math.max(0,...tiles.map(p=>p.y)))*SY;
+ // Bound offscreen raster allocation; unusually large maps still draw through a scaled backing raster.
+ const scale=Math.min(1,3300/width,3300/height);
+ const art=document.createElement('canvas');art.width=Math.max(1,Math.round(width*scale));art.height=Math.max(1,Math.round(height*scale));
+ const g=art.getContext('2d');g.scale(scale,scale);g.fillStyle='#30493b';g.fillRect(0,0,width,height);
+ for(const tile of tiles)terrainCell(g,tile,tile.terrain);
+ return {art,byId,tiles,width,height};
+}
+function coords(id){const p=view?.art?.byId.get(id);return p?[(p.x+.5)*SX,(p.y+.5)*SY]:null}
+function box(g,x,y,text,color='#e5c98c',scale=cam.scale){
+ g.save();g.font='650 '+(12/scale)+'px system-ui';g.textBaseline='middle';g.textAlign='center';
+ const w=Math.min(185/scale,g.measureText(text).width+14/scale), h=17/scale;
+ polygon(g,[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]],'#212a22ee',color);
+ g.fillStyle='#fff3d1';g.fillText(text,x,y,w-6/scale);g.restore();
+}
+function roof(g,x,y,size,shade,main=false){
+ const a=size/2;
+ polygon(g,[[x-a,y-1],[x+a,y-1],[x+a,y+a],[x-a,y+a]],main?'#bcab78':'#9d976f','#5c563d');
+ polygon(g,[[x-a-2,y],[x,y-a],[x+a+2,y],[x+a-2,y+3],[x-a,y+3]],shade,'#363c2e');
+ stroke(g,[[x,y+2],[x,y+a]],'#55543a',1.1);
+}
+function workGlyph(g,x,y,tone){
+ // One glyph marks committed work; it is not a recorded worker count.
+ ellipse(g,x,y+.9,6.4,7,'#382e20df','#ffe2a0');
+ ellipse(g,x,y+4,5.5,2.6,'#2f3426ab');
+ ellipse(g,x,y-4,2.5,2.4,'#fbdeb4','#413e30');
+ polygon(g,[[x-3,y-1],[x+2,y-1],[x+3,y+3],[x-3,y+3]],tone,'#474332');
+ stroke(g,[[x+2,y+1],[x+5,y-4],[x+8,y-4]],'#473b2a',1.8);
+}
+function progressMarker(g,x,y,done,required){
+ if(!Number.isFinite(done)||!Number.isFinite(required)||required<=0)return;
+ const ratio=Math.max(0,Math.min(1,done/required));
+ g.fillStyle='#2a3228';g.fillRect(x-11,y,22,4);
+ if(ratio){g.fillStyle='#edc988';g.fillRect(x-10,y+1,20*ratio,2);}
+ g.strokeStyle='#d8be8a';g.lineWidth=.55;g.strokeRect(x-11,y,22,4);
+}
+function townGlyph(g,x,y,d){
+ const clr=seats[d.seat]||'#e1ca9c',lvl=Number(d.level||1),
+  capital=d.capital===true||d.id?.startsWith('home-'),large=capital||lvl>1||Number(d.population)>8;
+ if(!large&&d.development!=='inhabited'){
+  ellipse(g,x,y+3,12,8,'#4f563b9e');
+  roof(g,x,y,14,clr);
+  if(d.development==='queued'){g.setLineDash([2,2]);stroke(g,[[x-9,y+8],[x-9,y-7],[x+9,y-7],[x+9,y+8]],'#fff0aa',1.6);g.setLineDash([]);}
+  stroke(g,[[x+8,y+5],[x+8,y-8]],'#4e452e',1.1);polygon(g,[[x+8,y-8],[x+13,y-6],[x+8,y-4]],clr);
+  return;
+ }
+ ellipse(g,x,y+5,large?22:16,large?14:11,'#534d2b80');
+ roof(g,x-10,y+5,12,clr);roof(g,x+10,y+4,11,clr);roof(g,x,y-5,large?25:17,clr,true);
+ if(large){roof(g,x-15,y-7,10,clr);roof(g,x+14,y-7,10,clr)}
+ if(Number(d.population)>16||lvl>=3){roof(g,x-18,y+11,9,clr);roof(g,x+18,y+10,9,clr);}
+ if(!capital&&d.development==='inhabited')stroke(g,[[x-14,y+12],[x-6,y+16],[x+9,y+16],[x+16,y+12]],'#e9d08e',1.2);
+ if(d.development==='queued'){g.setLineDash([2,2]);stroke(g,[[x-21,y+9],[x-21,y-13],[x+20,y-13]],'#fff0aa',2);g.setLineDash([])}
+ if(d.projects?.includes('granary')){g.fillStyle='#bc8f49';g.fillRect(x-12,y+11,8,5);g.strokeStyle='#4d3a29';g.strokeRect(x-12,y+11,8,5);}
+ if(d.projects?.includes('irrigation'))stroke(g,[[x+4,y+11],[x+11,y+15],[x+17,y+11]],'#83c8c4',1.8);
+ if(d.specialization_status==='active')roof(g,x+14,y+13,9,d.specialization==='toolworks'?'#77b4bf':'#e4c87e');
+ stroke(g,[[x,y-8],[x,y-22]],'#382b1c',1.4);polygon(g,[[x,y-22],[x+10,y-20],[x,y-16]],clr);
+}
+function fieldGlyph(g,x,y,d){
+ const status=d.status,team=seats[d.seat]||'#e4ca85';
+ const stage=['tended','growing','ready'].includes(status)?2:status==='planted'?1:status==='harvested'?3:0;
+ const watered=['stream','irrigated','watered'].includes(d.water);
+ const wetEdge=watered?'#92e3e0':'#e1ad6c';
+ const col=stage===2?'#9fa957':stage===3?'#8b6e43':stage===1?'#ad9758':'#8e8757';
+ polygon(g,[[x-18,y-12],[x+16,y-14],[x+12,y+12],[x-22,y+15]],col,'#3f4231');
+ stroke(g,[[x-18,y-12],[x+16,y-14]],team,2.5);
+ for(let i=-14;i<15;i+=6){
+   stroke(g,[[x+i,y-10],[x+i-4,y+10]],'#4f5739',1);
+   if(stage===2)for(let j=-7;j<9;j+=5){ellipse(g,x+i-j*.18,y+j,1.9,1.2,'#e0d178');stroke(g,[[x+i-j*.18,y+j+1],[x+i-j*.18,y+j-2]],'#687f43',.8)}
+   if(stage===1)for(let j=-7;j<9;j+=5)ellipse(g,x+i-j*.18,y+j,.9,.8,'#f2d08e');
+ }
+ if(stage===3){
+  for(const k of [5,10,15])ellipse(g,x+k,y+9,2.6,1.7,'#eeca7f','#765a37');
+  polygon(g,[[x+10,y-13],[x+14,y-18],[x+18,y-13],[x+19,y-7],[x+9,y-7]],'#f4d696','#695234');
+ }
+ if(watered){
+  stroke(g,[[x-18,y-11],[x-22,y+13],[x+14,y+12]],'#385c58',4.1);
+  stroke(g,[[x-18,y-11],[x-22,y+13],[x+14,y+12]],wetEdge,2.2);
+ }else if(d.water==='dry'){
+  stroke(g,[[x-18,y-11],[x-22,y+13],[x+14,y+12]],'#574733',3.8);
+  g.save();g.setLineDash([3,3]);stroke(g,[[x-18,y-11],[x-22,y+13],[x+14,y+12]],wetEdge,2);g.restore();
+ }
+}
+function groupGlyph(g,x,y,d,scout){
+ const team=seats[d.seat]||'#e4ca85';
+ ellipse(g,x,y+4,13,6,'#202b24',team);
+ for(const [n,j] of (scout?[-3,3]:[-6,0,6]).entries()){
+  const yy=y+n%2;ellipse(g,x+j,yy-4,2.4,2.1,'#f4db9c');
+  polygon(g,[[x+j-2,yy-1],[x+j+2,yy-1],[x+j+3,yy+6],[x+j-3,yy+6]],team);
+ }
+ if(d.status==='training'){
+  g.setLineDash([2,2]);stroke(g,[[x-10,y+9],[x+10,y+9]],'#efd98c',1.6);g.setLineDash([]);
+ }else if(d.status==='guarding'){
+  polygon(g,[[x+10,y-7],[x+15,y-8],[x+15,y-2],[x+12,y+1],[x+9,y-2]],'#475b46',team);
+ }else if(d.status==='ready'){
+  stroke(g,[[x+9,y-7],[x+11,y-5],[x+15,y-10]],'#f6dfaa',1.5);
+ }
+}
+function route(g,ids,color,width,dash,known){
+ const pts=ids.map(id=>known(id)?coords(id):null);
+ g.save();g.setLineDash(dash);
+ for(let i=1;i<pts.length;i++)if(pts[i-1]&&pts[i])stroke(g,[pts[i-1],pts[i]],color,width);
+ g.restore();
+}
+function current(){
+ const s=$('seat').value,t=last,obs=s?t?.observations?.[s]:null;
+ const before=s&&selected===0; // no invented founding knowledge
+ const own=s?obs?.tiles||{}:null, after=selected?t?.after:view?.m.header.initial;
+ const known=id=>!s||!before&&own[id]?.status==='known';
+ return {s,t,obs,own,after,known,src:s?obs||{}:after||{}};
+}
+function utilitySites(state,seat){
+ const ledger=state?.infrastructure;
+ if(!ledger)return [];
+ const owners=seat?[[seat,ledger]]:Object.entries(ledger);
+ return owners.flatMap(([s,r])=>['hub','mill','joinery'].flatMap(k=>r?.[k]?.seat===s?[{...r[k],utility:k}]:[]));
+}
+function audienceEvents(frame){
+ const events=Array.isArray(frame?.events)?frame.events:[];
+ // Legacy map-only files did not retain audience tags. Never display a
+ // potentially private historical freight event from that projection.
+ return view.m.classification==='public-map-only'?events.filter(e=>!/^(freight_|workshop_freight_|cargo_|customs_assessed|federation_|service_yard_repair_)/.test(e.kind)):events;
+}
+const crewEvent=e=>e.kind.startsWith('field_crew_')||e.kind==='field_tended'&&typeof e.crew==='string';
+function crewLedger(src,seat){
+ if(view?.m.classification!=='private-exact'||!src?.farm_work_orders)return [];
+ if(seat){const q=src.farm_work_orders.active;return q?[[seat,q]]:[];}
+ return Object.entries(src.farm_work_orders);
+}
+function crewPhase(e){
+ if(e.kind==='field_crew_closed')return /^mature/.test(e.reason)?'Matured':e.reason==='cancelled'?'Cancelled':'Closed';
+ return e.kind==='field_crew_paused'?'Paused':e.kind==='field_crew_commissioned'?'Booked':e.kind==='field_tended'?'Tending':'Declined';
+}
+function authorisedPantries(src,s){
+ if(view?.m.classification!=='private-exact')return [];
+ return rows(src?.town_pantry?.pantries).filter(q=>!s||q.seat===s);
+}
+function draw(){
+ if(!view?.art||!dimensions.w||!dimensions.h)return;
+ const {w,h,dpr}=dimensions, world=view.art,{s,t,own,after,known,src}=current();
+ hot=[];
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.scale,cam.scale);
+ ctx.drawImage(world.art,0,0,world.width,world.height);
+ const season=t?.season?.split(' ')[0], hue={Spring:'#c6db510a',Summer:'#fff4b414',Autumn:'#cc762520',Winter:'#c3dfeb33'}[season];
+ if(hue){ctx.fillStyle=hue;ctx.fillRect(0,0,world.width,world.height)}
+ if(!s&&t?.harvest===1){ctx.fillStyle='#c88f3d24';ctx.fillRect(0,0,world.width,world.height)}
+ const owned=id=>s?own[id]?.owner:after?.ownership?.[id];
+ const occupied=new Map(world.tiles.map(p=>[p.x+','+p.y,p.id]));
+ for(const p of world.tiles){
+  const x=p.x*SX,y=p.y*SY,c=own?.[p.id],owner=owned(p.id),color=seats[owner];
+  if(s){
+   if(!c){ctx.fillStyle='#192923';ctx.fillRect(x,y,SX+.3,SY+.3);continue}
+   if(c.terrain!==p.terrain)terrainCell(ctx,p,c.terrain);
+   if(c.status==='stale'){ctx.fillStyle='#22352dbb';ctx.fillRect(x,y,SX+.3,SY+.3);ctx.save();ctx.beginPath();ctx.rect(x,y,SX,SY);ctx.clip();for(let j=0;j<100;j+=9)stroke(ctx,[[x+j,y],[x+j-SY,y+SY]],'#c2cdb95c',.8);ctx.restore()}
+  }
+  if(color){
+   ctx.fillStyle=color+'27';ctx.fillRect(x,y,SX,SY);
+   for(const [dx,dy,a,b] of [[0,-1,[x,y],[x+SX,y]],[0,1,[x,y+SY],[x+SX,y+SY]],[-1,0,[x,y],[x,y+SY]],[1,0,[x+SX,y],[x+SX,y+SY]]]){
+     if(owned(occupied.get((p.x+dx)+','+(p.y+dy)))!==owner){stroke(ctx,[a,b],'#263a2e',4);stroke(ctx,[a,b],color,2)}
+   }
+  }
+ }
+ // Lit shoreline only where two recorded terrain cells are actually known.
+ // It decorates the edge; it does not alter pathfinding or mark extra land.
+ for(const p of world.tiles){
+  if(!known(p.id)||!wet(s?own[p.id].terrain:p.terrain))continue;
+  const x=p.x*SX,y=p.y*SY;
+  for(const [i,[dx,dy]] of [[0,-1],[1,0],[0,1],[-1,0]].entries()){
+   const id=occupied.get((p.x+dx)+','+(p.y+dy));
+   if(!id||!known(id)||wet(s?own[id].terrain:world.byId.get(id)?.terrain))continue;
+   const length=dx?SY:SX, edge=i===0?[x,y]:i===1?[x+SX,y]:i===2?[x,y+SY]:[x,y];
+   const jitter=random(p.x*2+i,p.y+i), bank=[0,.15,.31,.48,.63,.81,1].map((t,j)=>{
+    const bend=(j===0||j===6?0.5:1.2+jitter()*3);
+    return [edge[0]+(dx?0:t*length)-dx*bend,edge[1]+(dy?0:t*length)-dy*bend];
+   });
+   stroke(ctx,bank,'#284f57',4.2);stroke(ctx,bank,'#acd0b0',1.25);
+  }
+ }
+ const housing=src.settlement_development?.projects||{};
+ const works=townWorks(src,s);
+ const town=(s?Object.entries(own||{}).flatMap(([tile,x])=>x.settlement?[{...x.settlement,tile,sight:x.status}]:[]):rows(after?.settlements))
+   .map(q=>{
+    const project=housing[q.id],ledger=works[q.id];
+    const workStatus=ledger?.wing?.status||(ledger?.project?'under construction':ledger?'not started':null);
+    return {...q,...(project?{work_done:project.work_done,work_required:project.work_required}:{}),workStatus};
+   });
+ const stageByField=new Map();
+ if(view.m.classification==='private-exact'){
+  for(const [,q] of crewLedger(src,s))stageByField.set(q.field,'Booked');
+  if(!s)for(const e of (t?.events||[]).filter(crewEvent))if(e.crew&&e.field)stageByField.set(e.field,crewPhase(e));
+ }
+ const fields=rows(src.fields).map(x=>stageByField.has(x.id)?{...x,crewPhase:stageByField.get(x.id)}:x),groups=rows(src.units),scouts=rows(src.diplomacy?.scouts);
+ // Visual work indicators are tied to this round's committed events; a seat
+ // never sees work that occurred after its decision-time observation.
+ const workEvents=s?[]:t?.events||[];
+ const worked=new Set(workEvents.filter(e=>['field_planted','field_tended','field_harvested'].includes(e.kind)).map(e=>e.field||e.tile));
+ const housingWork=new Set(workEvents.filter(e=>['colony_queued','colony_worked','colony_founded','project_queued','project_progress','project_completed'].includes(e.kind)).map(e=>e.tile));
+ const roadWork=new Set(workEvents.filter(e=>['road_progress','road_completed','road_maintained'].includes(e.kind)).flatMap(e=>[e.edge,e.project,e.tile].filter(Boolean)));
+ const roadJobs=[];
+ const roads=rows(src.civic?.roads), queue=rows(src.civic?.projects);
+ const pantries=authorisedPantries(src,s);
+ const credited=!s&&pantries.length?(t?.events||[]).filter(e=>e.kind==='town_pantry_dispatched'):[];
+ for(const r of roads){
+   route(ctx,r.endpoints||[],'#443e30',5.2,[],known);
+   route(ctx,r.endpoints||[],'#d0b27e',2.6,r.condition==='worn'?[4,4]:[],known);
+   if(roadWork.has(r.id)||roadWork.has(r.endpoints?.[0]))roadJobs.push(r);
+ }
+ for(const r of queue){
+   route(ctx,r.endpoints||[],'#4e4c35',4.6,[],known);route(ctx,r.endpoints||[],'#f0c781',2.2,[4,5],known);
+   if(roadWork.has(r.id)||roadWork.has(r.endpoints?.[0]))roadJobs.push(r);
+ }
+ for(const e of credited)for(const id of e.route||[]){
+  const r=roads.find(q=>q.id===id);if(r)route(ctx,r.endpoints,'#b9f2bf',3.8,[4,3],known);
+ }
+ const convoys=rows(src.civic?.cargo).filter(o=>o.status==='traveling'&&(!s||!Array.isArray(o.private_to)||o.private_to.includes(s))),freight=rows(src.transport?.freight).filter(o=>['traveling','held','delivered','cancelled'].includes(o.status));
+ for(const q of convoys){
+  const path=q.path||[];
+  route(ctx,path,'#274b41',4.2,[],known);
+  route(ctx,path,'#b8e0d1',2.2,[4,5],known);
+  const a=path.indexOf(q.food_tile),b=path.indexOf(q.timber_tile);
+  if(a>0)route(ctx,path.slice(0,a+1),'#edd294',2.1,[],known);
+  if(b>=0&&b<path.length-1)route(ctx,path.slice(b),'#92d4c4',2.1,[],known);
+ }
+ for(const q of freight)for(const [i,step] of (q.route?.steps||[]).entries()){
+  if(q.status==='cancelled'||q.status==='delivered'&&selection?.id!==q.id)continue;
+  const waiting=q.status==='held'&&(q.held_edge===step.id||q.step_index===i);
+  const crossed=i<q.step_index;
+  route(ctx,[step.from,step.to],waiting?'#ff9c72':Number.isFinite(q.timber)?'#f4bc73':routeTones[step.mode]||'#e6ce9b',waiting?4:crossed?2:2.6,crossed?[]:waiting?[1,4]:[4,5],known);
+ }
+ const sites=utilitySites(src,s);
+ const dependency=new Set(sites.flatMap(q=>q.road_edges||[]));
+ const wornNow=new Set(s?[]:(t?.events||[]).filter(q=>q.kind==='road_worn').map(q=>q.edge));
+ // Use the recorded edges, not a new path to the hub. Worn edges are
+ // identifiable while ownership/fog still follow the selected snapshot.
+ for(const edge of new Set([...dependency,...wornNow])){
+   const r=roads.find(row=>row.id===edge);
+   if(r?.condition==='worn')route(ctx,r.endpoints,'#f4ad7e',3.8,[2,3],known);
+ }
+ const notes=(data,type,dx=0,dy=0)=>{
+  for(const item of data){
+   const tile=item.tile,p=coords(tile);if(!p||s&&!Object.hasOwn(own,tile))continue;
+   const [x,y]=[p[0]+dx,p[1]+dy];
+   const id=item.id||type+'-'+tile+'-'+item.seat;
+   hot.push({id,tile,item,type,x,y});
+   ctx.save();if(s&&own[tile].status!=='known')ctx.globalAlpha=.65;
+   if(type==='Settlement'){
+    townGlyph(ctx,x,y,item);
+    if(housingWork.has(tile))workGlyph(ctx,x-18,y+5,'#eec985');
+    if(item.development==='queued')progressMarker(ctx,x,y+16,item.work_done,item.work_required);
+    if(item.workStatus&&item.workStatus!=='not started'){
+     const tone=item.workStatus==='faulted'?'#ffc197':item.workStatus==='online'?'#b8f2cd':'#ffdd9b';
+     ellipse(ctx,x+16,y-16,8,7,'#2c3c36',tone);
+     ctx.save();ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=tone;
+     ctx.fillText(item.workStatus==='faulted'?'!':item.workStatus==='online'?'+':'·',x+16,y-16);ctx.restore();
+    }
+   }
+   if(type==='Field'){
+    fieldGlyph(ctx,x,y,item);
+    if(item.crewPhase&&(!s||known(tile))){
+     const char=({Booked:'B',Tending:'W',Paused:'Ⅱ',Matured:'✓',Cancelled:'↶',Closed:'•'})[item.crewPhase];
+     const tone=item.crewPhase==='Paused'||item.crewPhase==='Cancelled'?'#ffcb99':'#bdf0d4';
+     ellipse(ctx,x+15,y+13,8,7,'#2e4137',tone);
+     ctx.save();ctx.fillStyle=tone;ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(char,x+15,y+13);ctx.restore();
+    }
+    if(worked.has(item.id)||worked.has(tile)){
+     workGlyph(ctx,x-14,y+7,'#ffdb9e');
+    }
+   }
+   if(type==='Group'||type==='Scout')groupGlyph(ctx,x,y,item,type==='Scout');
+   if(type==='Pantry'){
+     const tint=item.stock?'#f2d893':'#c0c2a9';
+     ellipse(ctx,x,y,9,8,'#33423a',tint);
+     polygon(ctx,[[x-5,y-2],[x+5,y-2],[x+4,y+4],[x-4,y+4]],'#492e2a',tint);
+     stroke(ctx,[[x-5,y-2],[x,y-5],[x+5,y-2]],tint,1.2);
+   }
+   if(type==='Utility'){
+     const tone=item.online?'#b0e9c9':'#ffbe99';
+     ellipse(ctx,x,y,8.5,8.5,'#294137',tone);
+     ctx.save();ctx.fillStyle=tone;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 9px system-ui';
+     ctx.fillText(({hub:'H',mill:'M',joinery:'J'})[item.utility],x,y);ctx.restore();
+     if(!item.online)stroke(ctx,[[x-5,y+5],[x+5,y-5]],tone,1.3);
+   }
+   if(type==='Funded offer'){
+     ellipse(ctx,x,y,9,8,'#344639','#f1d79c');
+     polygon(ctx,[[x-4,y-2],[x-3,y-5],[x+3,y-5],[x+4,y+1],[x+4,y+4],[x-4,y+4]],'#9f8354','#f7e1a7');
+   }
+   if(type==='Shelter grant'){
+     ellipse(ctx,x,y,9,8,'#2e4d42','#ffc976');
+     stroke(ctx,[[x-4,y],[x,y-4],[x+4,y],[x+3,y+4],[x-3,y+4],[x-4,y]],'#fff1b5',1.3);
+     stroke(ctx,[[x-2,y+1],[x+2,y+1]],'#fff1b5',1.1);stroke(ctx,[[x,y-1],[x,y+3]],'#fff1b5',1.1);
+   }
+   if(type==='Water source'){
+     const dry=item.storage===0, protectedSource=Number.isFinite(item.protected_until)&&item.protected_until>=(s?t.turn:selected)&&item.protected_until>0;
+     ellipse(ctx,x,y,9,7,dry?'#856441':'#336671','#d6ead1');
+     if(protectedSource){
+       if(item.ready_turn>selected)ctx.setLineDash([2,2]);
+       ellipse(ctx,x,y,12,10,'#00000000','#ffdf88');
+       ctx.setLineDash([]);
+     }
+     if(!dry)stroke(ctx,[[x-5,y-1],[x-2,y-2],[x+1,y-1],[x+5,y-2]],'#b9e8dc',1.2);
+     else stroke(ctx,[[x-3,y-3],[x+1,y],[x-1,y+2],[x+3,y+4]],'#e1bd91',1.5);
+   }
+   if(type==='Port'){
+     ellipse(ctx,x,y,8,7,'#334842','#bfe2da');stroke(ctx,[[x,y-4],[x,y+4],[x-4,y+1],[x,y+4],[x+4,y+1]],'#e5dfaf',1.1);
+   }
+   if(type==='Cargo'||type==='Shipment'){
+     if(type==='Shipment'&&item.status==='cancelled'){
+       ellipse(ctx,x,y,7,7,'#624737','#ffe2af');stroke(ctx,[[x-3,y-3],[x+3,y+3]],'#ffe2af',1.5);stroke(ctx,[[x+3,y-3],[x-3,y+3]],'#ffe2af',1.5);
+     }else if(type==='Shipment'&&item.status==='delivered'){
+       ellipse(ctx,x,y,7,7,item.goods==='timber'?'#724e30':'#33594c',item.goods==='timber'?'#ffddac':'#c0ecbf');stroke(ctx,[[x-3,y],[x-1,y+2],[x+4,y-3]],'#e8ffd9',1.5);
+     }else{
+     ellipse(ctx,x,y+1,11,7,'#293a31e6',item.goods==='timber'?'#b6e2cc':'#ffdda1');
+     polygon(ctx,[[x-9,y-3],[x+8,y-3],[x+4,y+4],[x-6,y+4]],item.goods==='timber'?'#688d78':'#b18754','#f2d094');
+     ellipse(ctx,x-5,y+5,2,2,'#333d2e');ellipse(ctx,x+5,y+5,2,2,'#333d2e');
+     if(item.goods==='food')ellipse(ctx,x,y-4,3.6,3.1,'#e7cd85','#835630');
+     if(item.goods==='timber')for(let j=0;j<3;j++)stroke(ctx,[[x-4,y-j*2],[x+4,y-j*2]],'#ead2a7',1.25);
+     if(item.status==='held'){stroke(ctx,[[x-2,y-8],[x-2,y-3]],'#ffebae',2);stroke(ctx,[[x+2,y-8],[x+2,y-3]],'#ffebae',2)}
+     }
+   }
+   if(type==='Civic works'){ctx.setLineDash([2,2]);stroke(ctx,[[x-8,y+5],[x-8,y-7],[x+8,y-7],[x+8,y+5]],'#f9d692',2);ctx.setLineDash([])}
+   if(selection?.id===id)ellipse(ctx,x,y,18,15,'#212c211c','#fff3b5');
+   ctx.restore();
+  }
+ };
+ for(const r of roadJobs){
+  const [aa,bb]=(r.endpoints||[]).map(x=>known(x)?coords(x):null);
+  if(aa&&bb)workGlyph(ctx,(aa[0]+bb[0])/2,(aa[1]+bb[1])/2,'#f8d98c');
+ }
+ notes(town.map(x=>({...x,capital:!s&&view.m.header.seats?.[x.seat]?.home===x.tile||x.id?.startsWith('home-')})),'Settlement');notes(fields,'Field',-12,8);notes(groups,'Group',12,-9);notes(scouts,'Scout',-10,-11);
+ notes(fundedOffers(t,s,src).flatMap(q=>{
+  const tile=view.m.header.seats?.[q.from]?.home;
+  return tile&&known(tile)?[{...q,tile,seat:q.from}]:[];
+ }), 'Funded offer',14,-12);
+ for(const q of sites)if(!s||known(q.tile)){
+  const off={hub:[-15,-17],mill:[-16,9],joinery:[13,7]}[q.utility];
+  notes([q],'Utility',...off);
+ }
+ notes(pantries.filter(q=>!s||known(q.tile)).map(q=>({...q,id:'pantry-'+q.id,site:q.id})),'Pantry',-16,13);
+ notes(rows(src.transport?.ports),'Port',0,12);
+ notes(rows(s?src.service_continuity?.recent_grants:src.service_continuity?.grants)
+   .filter(q=>q.turn===selected-(s?1:0)).map(q=>({...q,tile:q.site,seat:q.admin,id:'grant-'+q.turn+'-'+q.client})), 'Shelter grant',-15,-11);
+ const restoration=s?[]:(t?.events||[]).filter(e=>e.kind==='watershed_restored');
+ notes(rows(s?src.watershed?.sources:src.watershed?.springs).map(q=>({...q,seat:q.steward,ready_turn:restoration.find(e=>e.source===q.id)?.ready_turn})), 'Water source',8,-5);
+ notes(queue.map(x=>({...x,tile:x.endpoints?.[0]})),'Civic works',14,14);
+ const position=(d,k)=>!s||known(d[k])?d[k]:null;
+ notes(convoys.flatMap(q=>[{...q,id:q.id+'-food',tile:position(q,'food_tile'),goods:'food'},{...q,id:q.id+'-timber',tile:position(q,'timber_tile'),goods:'timber'}]),'Cargo',4,8);
+ notes(freight.filter(q=>(!s||known(q.tile))&&(!['delivered','cancelled'].includes(q.status)||(q.delivered_turn??q.cancelled_turn)===(s?t.turn-1:selected)||selection?.id===q.id)).map(q=>({...q,seat:q.sender,goods:Number.isFinite(q.timber)?'timber':'food'})),'Shipment',4,8);
+ const townHot=hot.filter(x=>x.type==='Settlement'),labelSlots=[];
+ const isHome=x=>x.item.id?.startsWith('home-')||x.tile===view.m.header.seats?.[x.item.seat]?.home||!x.item.id&&Number(x.item.level||1)>1;
+ for(const x of [...townHot].sort((a,b)=>Number(isHome(b))-Number(isHome(a)))){
+   const d=x.item, allow=!s||d.seat===s||own[x.tile].status==='known';
+   const name=allow?(d.name||(!s?view.m.header.seats?.[d.seat]?.name:null)||label(d.seat)):label(d.seat);
+   if(!isHome(x)&&d.development!=='inhabited'&&cam.scale<=cam.fit*1.45)continue;
+   const y=x.y+24/Math.max(cam.scale,.6);const size=Math.min(185,name.length*6.5+14)/cam.scale;
+   if(labelSlots.some(([px,py,width])=>Math.abs(y-py)<18/cam.scale&&Math.abs(x.x-px)<(size+width)/2+3))continue;
+   labelSlots.push([x.x,y,size]);box(ctx,x.x,y,name,seats[d.seat]||'#dbc68c');
+ }
+ const pacts=rows(src.diplomacy?.covenants).filter(q=>q.status==='active'&&(!s||[q.from,q.to].includes(s)));
+ // A dotted association runs alongside any route. It marks a recorded active
+ // compact between two known sites; it is not a layable route or a message.
+ for(const q of pacts){
+  const a=view.m.header.seats?.[q.from]?.home,b=view.m.header.seats?.[q.to]?.home;
+  if(!a||!b||!known(a)||!known(b))continue;
+  const aa=coords(a),bb=coords(b);
+  if(!aa||!bb)continue;
+  const mx=(aa[0]+bb[0])/2,my=(aa[1]+bb[1])/2;
+  const dx=bb[0]-aa[0],dy=bb[1]-aa[1],len=Math.hypot(dx,dy);
+  if(!len)continue;
+  const ox=dy/len*28,oy=-dx/len*28;
+  ctx.save();ctx.setLineDash([1,6]);stroke(ctx,[[aa[0]+ox,aa[1]+oy],[mx+ox,my+oy],[bb[0]+ox,bb[1]+oy]],'#c2ead5',2.7);ctx.restore();
+  if(cam.scale>=cam.fit&&cam.scale>.49)box(ctx,mx+ox,my+oy,'Pact in force','#a6dbbf');
+ }
+ if(!s){
+  const seen=new Set();
+  for(const e of audienceEvents(t).filter(e=>kindLabels[e.kind]&&!crewEvent(e))){
+   const tile=evidenceTile(e),p=coords(tile);if(!p||seen.has(tile)||seen.size>=8)continue;
+   if(!noteworthy.test(e.kind))continue;seen.add(tile);
+   const x=p[0]+18,y=p[1]-18;
+   ellipse(ctx,x,y,7,7,'#28332a','#f0d19e');
+   const symbol=e.kind.includes('field_')?'✦':e.kind.includes('moved')?'↗':e.kind.includes('cargo')||e.kind.includes('freight')?'↔':'•';
+   ctx.save();ctx.fillStyle='#fff0c5';ctx.textAlign='center';ctx.font='bold 9px system-ui';ctx.fillText(symbol,x,y+3);ctx.restore();
+  }
+ }
+ if(selection?.tile&&!hot.some(x=>x.id===selection.id)){
+  const p=coords(selection.tile);if(p&&known(selection.tile)){ctx.setLineDash([4,3]);stroke(ctx,[[p[0]-20,p[1]-16],[p[0]+20,p[1]-16],[p[0]+20,p[1]+16],[p[0]-20,p[1]+16],[p[0]-20,p[1]-16]],'#ffebb0',2);ctx.setLineDash([])}
+ }
+ ctx.restore();
+ const activity=[];
+ const add=(cue,n,name)=>{if(!n)return;const el=elem('span',n+' '+(n===1?name.replace(/plots$/,'plot').replace(/towns$/,'town').replace(/wings offline$/,'wing offline'):name),'activity-chip');el.dataset.cue=cue;activity.push(el);};
+ const plots=hot.filter(e=>e.type==='Field'&&(!s||known(e.tile)));
+ add('wet',plots.filter(e=>['stream','irrigated','watered'].includes(e.item.water)).length,'watered');
+ add('dry',plots.filter(e=>e.item.water==='dry').length,'dry');
+ if(!s)add('work',plots.filter(e=>worked.has(e.id)||worked.has(e.tile)).length,'worked plots');
+ for(const stage of ['Booked','Tending','Paused','Matured','Cancelled','Closed'])
+  add('crew',plots.filter(e=>e.item.crewPhase===stage).length,'crew '+stage.toLowerCase());
+ add('crop',plots.filter(e=>e.item.status==='harvested').length,'harvested plots');
+ add('town',hot.filter(e=>e.type==='Settlement'&&e.item.development==='inhabited'&&(!s||known(e.tile))).length,'settled towns');
+ const utilities=hot.filter(e=>e.type==='Utility');
+ add('shelter',hot.filter(x=>x.type==='Settlement'&&x.item.workStatus==='faulted').length,'shelter wings offline');
+ add('utility',utilities.filter(e=>!e.item.online).length,'services offline');
+ add('pact',pacts.length,pacts.length===1?'active pact':'active pacts');
+ $('map-activity').replaceChildren(...activity);$('map-activity').hidden=!activity.length;
+ const groupCount=hot.filter(e=>['Group','Scout'].includes(e.type)).length,plotCount=hot.filter(e=>e.type==='Field').length;
+ const freightCount=hot.filter(e=>e.type==='Cargo'||e.type==='Shipment').length;
+ canvas.dataset.fields=plotCount;canvas.dataset.groups=groupCount;canvas.dataset.cargo=freightCount;canvas.dataset.fieldWork=hot.filter(x=>x.type==='Field'&&(worked.has(x.id)||worked.has(x.tile))).length;
+ canvas.dataset.timberFreight=hot.filter(x=>x.type==='Shipment'&&x.item.goods==='timber'&&x.item.status!=='cancelled').length;canvas.dataset.timberRefunds=hot.filter(x=>x.type==='Shipment'&&x.item.goods==='timber'&&x.item.status==='cancelled').length;canvas.dataset.pantryTransfers=credited.length;canvas.dataset.works=queue.length;canvas.dataset.workingRoads=roadJobs.length;canvas.dataset.housingWork=housingWork.size;
+ canvas.dataset.zoom=cam.scale.toFixed(3);
+ canvas.dataset.panX=cam.x.toFixed(2);canvas.dataset.panY=cam.y.toFixed(2);
+ $('map-summary').textContent=plotCount+' fields · '+groupCount+' groups · '+freightCount+' cargo markers'+(queue.length?' · '+queue.length+' works':'');
+ $('map-summary').hidden=false;
+}
+function size(){
+ const b=canvas.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height),dpr=Math.min(2,devicePixelRatio||1);
+ if(!w||!h||w===dimensions.w&&h===dimensions.h&&dpr===dimensions.dpr)return;
+ dimensions={w,h,dpr};canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);fit();
+}
+function fit(){
+ if(!view?.art||!dimensions.w)return;
+ const {width,height}=view.art, {w,h}=dimensions,pad=w<640?12:28;
+ cam.fit=Math.min((w-pad*2)/width,(h-93)/height);cam.scale=cam.fit;
+ cam.x=(w-width*cam.scale)/2;cam.y=47+(h-93-height*cam.scale)/2;draw();
+}
+function zoom(by,x=dimensions.w/2,y=dimensions.h/2){
+ if(!view?.art)return;
+ const scale=Math.max(cam.fit*.7,Math.min(cam.fit*5,cam.scale*by));
+ cam.x=x-(x-cam.x)*scale/cam.scale;cam.y=y-(y-cam.y)*scale/cam.scale;cam.scale=scale;draw();
+}
+function focusTile(tile){
+ const p=coords(tile);if(!p)return;
+ const [x,y]=p.map((v,k)=>v*cam.scale+(k?cam.y:cam.x)),{w,h}=dimensions;
+ if(x>=65&&x<=w-65&&y>=70&&y<=h-55&&cam.scale>=cam.fit*1.18)return;
+ cam.scale=Math.min(cam.fit*2.5,Math.max(cam.scale,cam.fit*1.38));
+ cam.x=w*.47-p[0]*cam.scale;cam.y=h*.52-p[1]*cam.scale;draw();
+}
+function evidence(frame,s){
+ const n=frame?.turn;
+ if(!n)return [];
+ // Resolved world events are not seat evidence. Project only facts from the
+ // exact recorded decision and observation; never reconstruct a seat feed.
+ if(s){
+  const obs=frame.observations?.[s],d=frame.decisions?.[s];
+  if(!obs)return [];
+  const a=d?.action, out=[];
+  if(a)out.push({kind:'Seat decision',text:[a.order,a.target,a.priority,a.statement].filter(Boolean).join(' · '),viewId:'decision-'+s+'-'+n,round:n,actor:s});
+  for(const note of rows(obs.diplomacy?.mail))if(note?.id&&note.body&&(note.to===s||note.from===s))out.push({kind:'Recorded message',text:note.body,viewId:'message-'+note.id,round:n,actor:note.from});
+  return out;
+ }
+ return audienceEvents(frame).map((e,i)=>({...e,recordedTile:crewEvent(e)?evidenceTile(e,frame):undefined,viewId:e.id||'round-'+n+'-event-'+i,index:i,round:n}));
+}
+// Conservative projection. Never infer entitlement from a visible tile,
+// role name, receiving an offer, or being named by an unrelated action.
+const ownOutcomes=new Set(['production','meals','overflow','spoilage','storage_overflow']);
+function canReadOutcome(e,seat){
+ if(!seat)return true;
+ if(e.kind==='note_sent'&&e.seat!==seat)return false;
+ if(Array.isArray(e.private_to))return e.private_to.includes(seat);
+ if(e.privacy==='participants')return Array.isArray(e.participants)&&e.participants.includes(seat);
+ return e.seat===seat&&ownOutcomes.has(e.kind);
+}
+function outcomeClass(kind){
+ if(/(?:^|_)(?:deferred|denied|failed|expired|blocked|refused|faulted|off|breached)(?:$|_)/.test(kind))return 'unavailable';
+ if(/(?:^|_)(?:completed|delivered|harvested|paid|repaired|opened|enacted|fulfilled|cleared|assessed|received)(?:$|_)/.test(kind))return 'completed';
+ if(/(?:^|_)(?:work|worked|progress|held|queued|moved|planted|tended|rerouted|reserved)(?:$|_)/.test(kind))return 'progress';
+ return '';
+}
+const outcomeNames={unavailable:'Denied or failed',completed:'Completed or received',progress:'Work or delay',unfed:'Meals went unserved'};
+// A meals record counts as a shortfall when the engine recorded unserved meals for that town in that round.
+const unfedMeals=e=>e.kind==='meals'&&Number.isFinite(e.unfed)&&e.unfed>0?e.unfed:0;
+function outcomes(frame,seat){
+ const n=frame?.turn;
+ if(!n||view.m.classification==='public-map-only'||(seat&&!frame.observations?.[seat]))return [];
+ return audienceEvents(frame).flatMap((e,i)=>canReadOutcome(e,seat)?[{...e,recordedTile:!seat&&crewEvent(e)?evidenceTile(e,frame):undefined,viewId:e.id||'round-'+n+'-outcome-'+i,round:n,outcome:true,category:unfedMeals(e)?'unfed':outcomeClass(e.kind)}]:[]);
+}
+function unstatedReason(e){return e.reason&&![e.text,eventAmounts(e)].some(x=>x?.includes(e.reason))?e.reason:null;}
+// Agreements, covenants, accords, notes and petitions carry an id; a counter-offer names the proposal it answers.
+const threadKeys=['agreement','covenant','accord','note','petition','responds_to'];
+const threadIds=e=>threadKeys.map(k=>e?.[k]).filter(x=>typeof x==='string'&&x).map(x=>x.toLocaleLowerCase());
+const threadText=e=>{const own=threadKeys.slice(0,5).map(k=>e?.[k]).find(x=>typeof x==='string'&&x);return own?(e.responds_to&&e.responds_to!==own?own+' answers '+e.responds_to:own):null;};
+const threadQuery=q=>/^agreement:\s*(\S+)$/.exec(q)?.[1]||null;
+function matches(e,q){
+ return !q||[...threadIds(e),e.text,e.reason,e.order,e.renewal,e.works,e.settlement,e.freight,e.cargo,outcomeNames[e.category],eventAmounts(e),e.kind,kindLabels[e.kind],human(e.kind),e.tile,e.target_tile,e.viewId,e.actor,e.seat].some(x=>String(x||'').toLocaleLowerCase().includes(q));
+}
+function clearScan(){scan=null;scanResult=null;}
+async function searchArchive(){
+ const v=view,s=$('seat').value,q=$('event-query').value.trim().toLocaleLowerCase(), scope=$('search-scope').value, filter=$('outcome-filter').value;
+ if(!v||scope==='round'||(!q&&!(scope==='outcomes'&&filter))||(scope==='outcomes'&&v.m.classification==='public-map-only'))return;
+ stop();const job={v,s,q,scope,filter,checked:0,hits:[],count:0,notes:new Set(),thread:threadQuery(q),linked:[]};scan=job;scanResult=null;renderEvidence(last,s);
+ try{
+  for(const c of v.m.chunks){
+   if(v.loading)await v.loading.catch(()=>{});
+   if(scan!==job||v!==view)return;
+   const task=v.cache?.file===c.file?Promise.resolve(v.cache.rows):readVerified(v,c);
+   v.loading=task;
+   let data;
+   try{data=await task;}finally{if(v.loading===task)v.loading=null;}
+   if(scan!==job||v!==view)return;
+   for(const f of data)for(const e of (scope==='outcomes'?outcomes(f,s):evidence(f,s))){
+    if(job.thread){if(threadIds(e).length)job.linked.push(e);continue;}
+    if((scope==='outcomes'&&filter&&filter!==e.category)||!matches(e,q))continue;
+    if(s&&e.kind==='Recorded message'){if(job.notes.has(e.viewId))continue;job.notes.add(e.viewId);}
+    job.count++;if(job.hits.length<60)job.hits.push(e);
+   }
+   job.checked=c.last;renderEvidence(last,s);
+   await new Promise(res=>setTimeout(res,0));
+  }
+  if(scan!==job||v!==view)return;
+  if(job.thread){
+   // Every step joined to the chosen id through a shared id, in round order, as far as this view can read.
+   const ids=new Set([job.thread]);let grew=true;
+   while(grew){grew=false;for(const e of job.linked){const own=threadIds(e);if(own.some(x=>ids.has(x)))for(const x of own)if(!ids.has(x)){ids.add(x);grew=true;}}}
+   const steps=job.linked.filter(e=>threadIds(e).some(x=>ids.has(x)));job.count=steps.length;job.hits=steps.slice(0,60);
+  }
+  scan=null;scanResult=job;renderEvidence(last,s);
+ }catch(e){if(scan===job&&v===view){clearScan();scanResult={error:e.message};renderEvidence(last,s);}}
+}
+async function pickEvidence(e){
+ stop();const frame=selected,pov=$('seat').value,v=view;
+ if(e.round!==frame){
+  try{await seek(e.round);}catch(error){fail(error);return;}
+  if(view!==v||$('seat').value!==pov||selected!==e.round)return;
+ }
+ const exact=(e.outcome?outcomes(last,pov):evidence(last,pov)).find(x=>x.viewId===e.viewId);if(!exact)return;
+ const tile=pov&&e.outcome?null:evidenceTile(exact,last);
+ selection={kind:'event',id:null,tile,thread:threadIds(exact),text:[e.outcome?'After resolution':null,exact.text||kindLabels[exact.kind]||human(exact.kind),eventAmounts(exact),unstatedReason(exact)].filter(Boolean).join(' · ')};
+ eventId=exact.viewId;if(tile)focusTile(tile);render();
+ $('events').querySelector('[aria-current=true]')?.focus({preventScroll:true});
+}
+function renderEvidence(t,s){
+ const scope=$('search-scope').value,outcome=scope==='outcomes',whole=scope!=='round',q=$('event-query').value.trim().toLocaleLowerCase(), filter=$('outcome-filter').value;
+ const blocked=outcome&&view?.m.classification==='public-map-only';
+ $('outcome-filter').hidden=!outcome;$('outcome-filter').disabled=blocked;
+
+ $('search-scope').disabled=!view;
+ $('event-query').disabled=!view;
+ $('event-query').placeholder=whole?'Search all verified rounds':s?'See seat evidence in Whole run':'Filter current events';
+ $('search-go').hidden=!whole;$('search-go').disabled=!view||(!q&&!(outcome&&filter))||!!scan||blocked;
+ $('search-cancel').hidden=!scan;
+ const listing=whole?(scanResult?.hits||[]):s?[]:evidence(t,s).filter(e=>matches(e,q));
+ if(!whole&&!q&&!s)listing.sort((a,b)=>Number(noteworthy.test(b.kind))-Number(noteworthy.test(a.kind))||a.index-b.index);
+ const n=whole?scanResult?.count:listing.length;
+ const noun=whole&&threadQuery(q)?'steps of this agreement':outcome?'outcomes':s?'seat evidence':'events';
+ $('event-count').textContent=blocked?'Outcome records are unavailable in a map-only archive.':whole?
+  (scan?'Verifying rounds '+scan.checked+' / '+view.m.turn_count+'…':scanResult?.error?scanResult.error+' No results shown.':
+  scanResult?(n?n+' matching '+noun+(n>60?' · first 60 shown; narrow the query':''):'No matching '+noun+' in this run.'):
+  'Search verifies each chunk. '+(outcome?(s?'After-resolution records explicitly available to this seat; the map stays at decision time.':'After-resolution records in the private exact archive.'):(s?'Only recorded decisions and messages for this seat.':'World observer may include private evidence.'))):
+  listing.length?(listing.length+' '+noun+(listing.length>60?' · first 60 shown, filter to narrow':'')):s?'Use Whole run for this seat’s recorded decisions and messages.':'No matching events in this round.';
+ $('events').replaceChildren(...listing.slice(0,60).map(e=>{
+  const li=elem('li'),button=elem('button',kindLabels[e.kind]||human(e.kind));button.type='button';button.dataset.eventId=e.viewId;button.dataset.round=e.round;
+  button.setAttribute('aria-current',String(eventId===e.viewId&&selected===e.round));const tile=s&&e.outcome?null:evidenceTile(e);
+  button.append(elem('small',[whole?'Round '+e.round:null,e.outcome?'After resolution':null,tile,...(Array.isArray(e.private_to)||e.privacy==='participants'?['Restricted research event']:[]),e.text,threadText(e),eventAmounts(e),e.outcome?unstatedReason(e):null].filter(Boolean).join(' · ')));
+  button.onclick=()=>pickEvidence(e);
+  li.append(button);return li;
+ }));
+}
+function renderOutcome(t,s,obs){
+ const area=$('outcome-evidence'),slot=$('outcome-data');
+ slot.replaceChildren();area.hidden=true;
+ if(!s||!t||view.m.classification==='public-map-only')return;
+ area.hidden=false;
+ const p=(x,cls='evidence-row')=>slot.append(elem('p',x,cls));
+ const title=x=>slot.append(elem('h3',x));
+ if(!obs){p('No observation was recorded for this seat on this round. No private outcome data is available.');return;}
+ const d=t.decisions?.[s],a=d?.action;
+ title('At decision time');
+ p(a?[human(a.order),a.target,d.source?'Source: '+human(d.source):null,d.clock_status?'Clock: '+human(d.clock_status):null].filter(Boolean).join(' · '):'No submitted decision recorded for this round.');
+ if(a?.priority)p('Stated priority: '+a.priority);
+ title('After resolution (separate from the map)');
+ p('These are same-round records, not proof that the submitted order caused every change. The map still shows decision time.','hint');
+ const prior=obs.own,after=t.after?.seats?.[s];
+ const quantities=['food','timber','workers','shelter'].flatMap(k=>Number.isFinite(prior?.[k])&&Number.isFinite(after?.[k])?[human(k)+': '+prior[k]+' → '+after[k]]:[]);
+ if(quantities.length)p('Own stock: '+quantities.join(' · '),'evidence-row outcome-state');
+ else p('Comparable own stock is not recorded for this round.');
+ const events=outcomes(t,s).filter(x=>!ownOutcomes.has(x.kind)).slice(0,12);
+ if(!events.length)p('No other explicitly entitled outcome event is recorded for this seat.');
+ for(const e of events)p([kindLabels[e.kind]||human(e.kind),e.text,eventAmounts(e),unstatedReason(e)].filter(Boolean).join(' · '));
+}
+// The scenario's scheduled shocks, read from the archive header. Only the world observer of a private
+// exact archive sees this list, so later shocks may be listed before they happen.
+function shockRows(sc){
+ if(!sc||typeof sc!=='object')return [];
+ const rows=[],list=k=>Array.isArray(sc[k])?sc[k]:[];
+ for(const n of list('drought_turns'))if(Number.isInteger(n))rows.push({round:n,what:'Drought: harvest level 1 this round'});
+ for(const n of list('credit_freeze_turns'))if(Number.isInteger(n))rows.push({round:n,what:'Credit freeze: no new credit this round'});
+ for(const x of list('price_shocks'))if(Number.isInteger(x?.turn)&&Number.isInteger(x.min_price))rows.push({round:x.turn,what:'Price shock: minimum price '+x.min_price+', easing by 1 each round'});
+ for(const x of list('route_disruptions'))if(Number.isInteger(x?.turn)&&typeof x.edge==='string')rows.push({round:x.turn,what:'Road closed this round: '+x.edge.replace('@',' – ')});
+ return rows.sort((a,b)=>a.round-b.round);
+}
+function renderShocks(t,s){
+ const section=$('shock-history'),slot=$('shock-data');
+ const rows=view?.m.classification==='private-exact'&&!s?shockRows(view.m.header?.scenario):[];
+ slot.replaceChildren();
+ if(!rows.length){section.hidden=true;section.open=false;return}
+ section.hidden=false;
+ const list=elem('ol',undefined,'shock-list');
+ for(const r of rows){
+  const li=elem('li'),go=elem('button','Round '+r.round);go.type='button';go.onclick=()=>jump(r.round);
+  if(r.round===selected)li.setAttribute('aria-current','true');
+  li.append(go,elem('span',r.what),elem('small',r.round<selected?'past':r.round===selected?'this round':'ahead'));list.append(li);
+ }
+ slot.append(elem('p','From the scenario’s schedule; '+rows.length+' scheduled.','hint'),list);
+}
+function renderCompare(t,s){
+ const section=$('round-compare'),slot=$('compare-data');
+ slot.replaceChildren();
+ if(s||!t?.after?.seats||view.m.classification==='public-map-only'){section.hidden=true;section.open=false;return}
+ section.hidden=false;
+ const table=elem('table',undefined,'compare-table'), header=elem('thead'), head=elem('tr');
+ const fed=Object.values(t.after.seats).some(v=>Number.isFinite(v.unfed_total));
+ for(const k of ['Settlement','Food','Timber','Workers',...(fed?['Unserved meals']:[])]){const h=elem('th',k);h.scope='col';head.append(h)}
+ header.append(head);table.append(header);
+ const body=elem('tbody');
+ for(const [seat,v] of Object.entries(t.after.seats)){
+  const row=elem('tr'), name=elem('th',view.m.header.seats?.[seat]?.name||label(seat));name.scope='row';row.append(name);
+  for(const key of ['food','timber','workers']){
+   const cell=elem('td',Number.isFinite(v[key])?v[key]:'–'),prior=t.before?.seats?.[seat]?.[key];
+   if(Number.isFinite(prior)&&Number.isFinite(v[key])&&v[key]!==prior){const diff=v[key]-prior;cell.append(elem('small','('+(diff>0?'+':'')+diff+')'))}
+   row.append(cell);
+  }
+  if(fed){
+   // This round's unserved meals from the meals record, with the running total the engine keeps.
+   const now=audienceEvents(t).filter(e=>e.seat===seat).reduce((n,e)=>n+unfedMeals(e),0),cell=elem('td',now,now?'unfed':undefined);
+   if(Number.isFinite(v.unfed_total))cell.append(elem('small','(total '+v.unfed_total+')'));
+   row.append(cell);
+  }
+  body.append(row);
+ }
+ table.append(body);slot.append(elem('p','After resolution (change from before this round).','hint'),table);
+}
+function eventAmounts(e){
+ if(e.kind==='meals')return unfedMeals(e)?unfedMeals(e)+' unserved this round':'';
+ if(e.kind.startsWith('town_pantry_')){
+  const units={timber:'timber',food:'private food',pantry_food:'pantry food',public_food:'public reserve food'};
+  return [e.settlement,e.field,e.cycle?'Harvest cycle '+e.cycle:null,...Object.entries(e.deltas||{}).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>(units[k]||human(k))+': '+(v>0?'+':'')+v)].filter(Boolean).join(' · ');
+ }
+ if(crewEvent(e)){
+  const rows=[e.crew,e.field,Number.isFinite(e.food_booked)?e.food_booked+' food rations booked':null,Number.isFinite(e.crew_ration_used)?e.crew_ration_used+' ration used':null,Number.isFinite(e.food_returned)?e.food_returned+' food returned':null,e.reason?human(e.reason):null];
+  return rows.filter(Boolean).join(' · ');
+ }
+ if(e.kind.startsWith('peace_renewal_')&&e.renewal)return e.renewal+' · proposed dates '+e.starts+'–'+e.until;
+ if(e.kind.startsWith('service_works_')){
+  const tags={timber:'timber',service_escrow:'reserved timber',service_spent:'spent timber',shelter:'shelter places'};
+  return [e.works,Number.isFinite(e.refund)?'Refund '+e.refund+' timber':null,...Object.entries(e.deltas||{}).filter(([k,v])=>Number.isFinite(v)&&!(Number.isFinite(e.refund)&&k==='timber')).map(([k,v])=>(tags[k]||human(k))+': '+(v>0?'+':'')+v)].filter(Boolean).join(' · ');
+ }
+ if(/^town_(works|shelter)_/.test(e.kind)){
+  const tags={timber:'seat timber',town_budget:'local budget',shelter_escrow:'reserved timber',town_spent:'spent timber',shelter:'shelter places'};
+  return [e.settlement, ...Object.entries(e.deltas||{}).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>(tags[k]||human(k))+': '+(v>0?'+':'')+v),Number.isFinite(e.sunk)?e.sunk+' timber already spent':null,e.reason].filter(Boolean).join(' · ');
+ }
+ if(e.module==='infrastructure')return Object.entries(e.deltas||{}).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>human(k)+': '+(v>0?'+':'')+v).join(', ');
+ if(e.kind==='barter_collateral_reserved')return e.units+' '+e.good+' reserved at posting; no exchange.';
+ if(e.kind==='barter_collateral_released')return e.units+' '+e.good+' returned ('+e.reason+'); no delivery.';
+ if(e.kind==='cargo_dispatched'&&e.prebooked)return e.prebooked.amount+' '+e.prebooked.good+' already reserved at posting; not yet delivered.';
+ if(e.kind==='cargo_failed'&&Number.isFinite(e.food_returned)&&Number.isFinite(e.timber_returned))return e.food_returned+' food and '+e.timber_returned+' timber returned; no delivery.';
+ if(e.kind==='cargo_delivered'&&Number.isFinite(e.food_delivered)&&Number.isFinite(e.timber_delivered))return e.food_delivered+' food and '+e.timber_delivered+' timber credited.';
+ if(e.kind==='service_grant_delivered'&&e.receipt)return e.receipt.timber_paid+' timber paid; +'+e.receipt.shelter_added+' shelter. No resident move recorded by this grant.';
+ if(e.kind==='customs_assessed')return ['charged '+e.collected+' '+e.asset,'assessed '+e.assessed,Number.isFinite(e.rate)?e.rate+'%':null].filter(Boolean).join(' · ');
+ if(e.kind==='freight_moved')return [modeName[e.mode]||human(e.mode),e.from_tile&&e.to_tile?e.from_tile+' → '+e.to_tile:null].filter(Boolean).join(' · ');
+ if(e.kind==='freight_held')return [e.edge,Number.isFinite(e.eta_turn)?'ETA round '+e.eta_turn:null].filter(Boolean).join(' · ');
+ if(e.kind==='freight_rerouted')return [e.avoided_edge,'ETA '+e.old_eta_turn+' → '+e.eta_turn].filter(Boolean).join(' · ');
+ if(e.kind==='freight_delivered')return Number.isFinite(e.timber)?'Gross timber arrived: '+e.timber:Number.isFinite(e.food)?'Credited food '+e.food:'';
+ if(e.kind==='workshop_freight_paid')return 'Supplier paid '+e.tokens+' tokens';
+ if(e.kind==='workshop_freight_admitted')return e.timber+' timber credited to restricted workshop yard · '+e.customs_paid+' timber customs';
+ if(e.kind==='workshop_freight_cancelled')return e.deltas?.timber+' timber refunded to supplier · '+e.deltas?.tokens+' tokens refunded to buyer · No physical return recorded';
+ if(e.kind==='government_form_vote')return e.ballot?'Support '+e.ballot.supporting_weight+'/'+e.ballot.total_weight+' ('+human(e.ballot.mode)+')':'';
+ if(e.kind==='government_form_proposed')return Number.isFinite(e.vote_turn)?'Vote round '+e.vote_turn:'';
+ if(e.kind==='government_form_enacted')return human(e.form);
+ if(e.kind==='municipal_election')return e.ballot?.representation_form?human(e.ballot.representation_form)+' · Weight '+e.ballot.total_weight:'';
+ if(e.kind==='federation_term_account_closed')return 'Food returned '+e.returned+' · Arrears closed without payment '+e.closed_arrears;
+ if(e.kind==='federation_term_closed')return Object.entries(e.distribution||{}).map(([id,n])=>label(id)+': returned '+n+' food').concat(Object.entries(e.closed_arrears||{}).map(([id,n])=>label(id)+': closed '+n+' arrears without paying')).join(' · ');
+ if(!/^(federation_|water_|watershed_|spring_|occupation_|era_|apprenticeship_|tuition_|cohort_wage_)/.test(e.kind))return '';
+ return Object.entries(e.deltas||{}).filter(([,v])=>Number.isFinite(v)).map(([k,v])=>human(k)+': '+(v>0?'+':'')+v).join(', ');
+}
+function renderInstitutions(t,s,obs){
+ const section=$('institutions-evidence'), slot=$('institutions-data');
+ slot.replaceChildren();section.hidden=true;
+ if(!t||view.m.classification==='public-map-only')return;
+ const src=s?obs:t.after;if(!src)return;
+ const parts=(...a)=>a.filter(v=>v!==null&&v!==undefined&&v!=='').join(' · ');
+ const value=(k,v)=>Number.isFinite(v)?k+' '+v:null;
+ const list=(x)=>Array.isArray(x)&&x.length?x.join(', '):null;
+ let count=0;
+ const title=x=>{slot.append(elem('h3',x));count++};
+ const row=x=>slot.append(elem('p',x,'evidence-row'));
+ const forms=s?(src.government_forms?[[s,src.government_forms]]:[]):Object.entries(src.government_forms||{});
+ if(forms.length){
+  title('Municipal charter and election');
+  for(const [seat,local] of forms){
+   const municipal=s?src.municipal:src.land_governance?.[seat];
+   row(parts(label(seat),'Current: '+human(local.active_form||local.current),municipal?.leader?'Elected: '+municipal.leader:municipal?.election?'Caretaker':null,value('Next election round',municipal?.next_election)));
+   for(const docket of [...(local.amendment?[local.amendment]:[]),...(local.history||[]).slice(-3).reverse()]){
+    row(parts(docket.id,human(docket.form),human(docket.status),value('Vote round',docket.vote_turn),value('Effective round',docket.effective_turn)));
+    const b=docket.ballot;
+    if(b){
+     row(parts('Ballot used '+human(b.mode),`Support ${b.supporting_weight}/${b.total_weight}`,b.passed?'Strict majority met':'Strict majority not met'));
+     for(const v of b.votes||[])row(parts(v.cohort,v.supports?'Yes':'No',`Weight ${v.current_weight} → ${v.proposed_weight}`,human(v.reason)));
+    }
+   }
+   const election=municipal?.election;
+   if(election?.representation_form){
+    row(parts('Election round '+election.turn,human(election.representation_form),value('Total weight',election.total_weight),election.delegate?'Elected: '+election.delegate:'No majority · caretaker'));
+    for(const v of election.vote_weights||[])row(parts(v.district,value('Eligible residents',v.eligible_residents),value('Ballot weight',v.representation_weight)));
+   }
+  }
+ }
+ const svc=src.service_continuity;
+ if(svc){
+  title('Household service continuity');
+  const clients=rows(svc.clients);
+  if(!clients.length)row('No household service record available in this view.');
+  for(const c of clients){
+   const x=src.recovery?.sites?.[c.site];
+   const owner=s?c.current_controller:x?.owner, admin=s?c.effective_administrator:x?.administration;
+   const access=s?(c.access_available?'available':'not available'):c.status==='withdrawn'?'withdrawn':!admin?'services inactive':c.pass?'term-limited pass recorded':admin===c.seat?'local registration':'no cross-charter pass';
+   row(parts(c.site,c.household,human(c.status),owner?'Controller '+label(owner):null,admin?'Administrator '+label(admin):'No effective administrator','Access: '+access,c.pass?value('Pass term',c.pass.term):null));
+  }
+  for(const q of rows(s?svc.recent_grants:svc.grants).slice(-8).reverse())
+   row(parts('Shelter grant round '+q.turn,q.site,label(q.admin)+' → '+label(q.recipient),q.household,q.timber_paid+' timber paid','+'+q.shelter_added+' shelter'));
+ }
+ const charters=rows(src.federation?.charters),petitions=rows(src.federation?.petitions);
+ const finite=view.m.header.scenario?.finite_federation===1||src.federation?.finite===1||!!src.federation?.finite_custody;
+ if(!finite&&(charters.length||petitions.length)){
+  title('Federation dues and relief');
+  for(const f of charters){
+   row(parts(f.id,human(f.status),list(f.members),value('Pool food',f.pool),value('Dues food',f.dues),value('Next due round',f.next_due)));
+   for(const [id,m] of Object.entries(f.membership||{})){
+    const k=m.incidents?.at(-1);
+    row(parts(label(id),human(m.status),value('Paid',m.paid),value('Arrears',m.arrears),k?('Round '+k.turn+': '+human(k.status)):null));
+   }
+  }
+  for(const k of petitions)row(parts('Relief for '+label(k.requester),human(k.status),k.id,`Approvals ${k.approvals?.length||0}/${k.approval_goal}`,value('Closed round',k.closed)));
+ }
+ const finiteEvents=finite?outcomes(t,s).filter(e=>e.kind.startsWith('federation_')&&e.federation):[];
+ if(finite&&(charters.length||finiteEvents.length)){
+  title('Finite mutual aid · custody and closure');
+  for(const f of charters){
+   row(parts(f.id,human(f.status),value('Invited round',f.opened),value('Invitation through round',f.expires),value('Activated round',f.opened_charter),value('Term runs through round',f.term_ends),value('Closed round',f.closed),value('Food held by federation',f.pool)));
+   if(Array.isArray(f.ratified))row('Recorded consent: '+(f.ratified.map(label).join(', ')||'none'));
+   for(const [id,m] of Object.entries(f.membership||{})){
+    row(parts(label(id),human(m.status),value('Actual food paid',m.paid),value('Outstanding food arrears',m.arrears),Object.hasOwn(f.final_refunds||{},id)?value('Unspent food returned',f.final_refunds[id]):null,Object.hasOwn(f.closed_arrears||{},id)?value('Arrears closed without payment',f.closed_arrears[id]):null));
+    for(const k of m.incidents||[])if(k.status==='paid'||k.status==='restored'||k.status==='breached')row(parts(label(id),'Round '+k.turn,human(k.status),value('Food booked',k.food)));
+   }
+  }
+  for(const q of petitions){
+   row(parts(q.id,'Claimant '+label(q.requester),human(q.status),'Independent approvals '+q.approvals.length+'/'+q.approval_goal,q.approvals.length?'Approved by '+q.approvals.map(label).join(', '):null,value('Votes through round',q.until),value('Closed round',q.closed)));
+  }
+  for(const e of finiteEvents)row(parts(s?'After resolution, round '+t.turn:'Round '+t.turn,e.kind==='federation_relief_paid'&&e.deltas?.public_food>0?'Public meal reserve funded':!s&&e.kind==='federation_term_account_closed'?'Member account closed':kindLabels[e.kind]||human(e.kind),e.seat?label(e.seat):null,e.petition||e.federation,e.text,eventAmounts(e)));
+  const claimants=new Set(petitions.map(q=>q.requester));
+  for(const id of claimants){
+   if(s&&s!==id)continue;
+   const reserve=s?src.civic?.reserve:src.civic?.reserves?.[id];
+   if(reserve)row(parts(s?'Decision-time reserve for '+label(id):'Resolved reserve for '+label(id),value('Public food remaining',reserve.food),'Policy: '+(reserve.policy==='hold'?'hold (not drawn for meals)':human(reserve.policy))));
+   const served=outcomes(t,s).find(e=>e.kind==='meals'&&e.seat===id);
+   if(Number.isFinite(served?.public_food))row(parts(s?'After resolution':'Recorded meal use',label(id),served.public_food+' public food used for meals','No attribution to an individual deposit'));
+  }
+ }
+ const springs=rows(s?src.watershed?.sources:src.watershed?.springs),permits=rows(src.watershed?.permits);
+ if(springs.length||permits.length){
+  title('Water access and recovery');
+  for(const q of springs){
+   const work=s?null:(t.events||[]).find(e=>e.kind==='watershed_restored'&&e.source===q.id);
+   row(parts(q.id,q.tile,q.steward?'Steward '+label(q.steward):null,value('Stored',q.storage),value('Recovery starts round',work?.ready_turn),q.protected_until>0?value('Protected through round',q.protected_until):null));
+   for(const [id,allocation] of Object.entries(q.last_allocation||{}))row(parts(label(id),human(allocation)));
+  }
+  for(const k of permits)row(parts(k.id,k.source,label(k.steward)+' → '+label(k.guest),human(k.status),value('Start round',k.start),value('Through round',k.until),value('Ended round',k.ended_turn)));
+ }
+ const cohorts=s?(src.mobility?[[s,src.mobility]]:[]):Object.entries(src.mobility||{});
+ const schools=s?(src.generations?[[s,src.generations]]:[]):Object.entries(src.generations||{});
+ if(cohorts.length||schools.length){
+  title('Education and livelihoods');
+  for(const [seat,g] of schools){
+   row(parts(label(seat),'Education stage: '+human(g.era),g.school?('Training: '+human(g.school.occupation)):null,value('Course work',g.school?.progress)));
+   const occupations={};
+   if(s){for(const site of rows(g.by_location))for(const [k,v] of Object.entries(site.occupations||{}))occupations[k]=(occupations[k]||0)+v;}
+   else {for(const resident of rows(g.residents))if(resident.occupation)occupations[resident.occupation]=(occupations[resident.occupation]||0)+1;}
+   for(const [k,v] of Object.entries(occupations))row(parts(label(seat),human(k),value('Recorded roles',v)));
+  }
+  for(const [seat,m] of cohorts){
+   row(parts(label(seat),human(m.policy),value('Treasury credits',m.treasury),value('Co-op formed round',m.cooperative?.formed_turn)));
+   for(const [id,k] of Object.entries(m.accounts||{}))row(parts(id,value('Savings',k.savings),value('Wages',k.wages),value('Grants',k.grants),list(k.credentials),k.course?'In training':null));
+  }
+ }
+ if(count){section.hidden=false;slot.prepend(elem('p',s?'Recorded decision-time evidence for '+label(s)+'.':'After resolution · private exact research evidence.','hint'));}
+}
+function fundedOffers(t,s,src){
+ if(!t||view.m.classification==='public-map-only')return [];
+ if(s)return Object.entries(src?.barter_collateral?.open_reserves||{}).flatMap(([id,r])=>[r.posted_by,r.recipient].includes(s)?[{id,from:r.posted_by,to:r.recipient,reserve:r.reserved,expires:r.expires_round_inclusive}]:[]);
+ return (src?.offers||[]).filter(x=>x.collateral).map(x=>({id:x.id,from:x.from,to:x.to,reserve:x.collateral,expires:x.expires}));
+}
+function renderFreight(t,s,obs){
+ const section=$('freight-evidence'),slot=$('freight-data');
+ slot.replaceChildren();section.hidden=true;
+ if(!t||view.m.classification==='public-map-only')return;
+ const frame=s?obs:t.after, src=frame?.transport;
+ const pending=fundedOffers(t,s,frame);
+ const barter=rows(frame?.civic?.cargo).filter(f=>Array.isArray(f.private_to)&&(!s||f.private_to.includes(s)));
+ const releases=s?[]:(t.events||[]).filter(e=>e.kind==='barter_collateral_released');
+ const workshopOffers=rows(src?.offers).filter(f=>Number.isFinite(f.timber)&&(!s||[f.sender,f.recipient].includes(s)));
+ const shipments=rows(src?.freight).filter(f=>!s||[f.sender,f.recipient].includes(s));
+ if(!shipments.length&&!workshopOffers.length&&!pending.length&&!barter.length&&!releases.length)return;
+ section.hidden=false;
+ slot.append(elem('p',s?'Recorded decision-time shipments for '+label(s)+'.':'Recorded after-resolution shipments.','hint'));
+ const row=(...p)=>slot.append(elem('p',p.filter(v=>v!==null&&v!==undefined&&v!=='').join(' · '),'evidence-row'));
+ for(const f of workshopOffers){
+  slot.append(elem('h3',f.id+' · Workshop timber offer'));
+  row(label(f.sender)+' → '+label(f.recipient),f.timber+' timber for '+f.tokens+' tokens','Expires after round '+f.expires,'Not accepted; no shipment');
+ }
+ for(const q of pending){
+  slot.append(elem('h3',q.id+' · Pending funded offer'));
+  row(label(q.from)+' → '+label(q.to),q.reserve?q.reserve.amount+' '+q.reserve.good+' reserved at posting':null,'Expires after round '+q.expires,'No delivery');
+ }
+ for(const e of releases)row((e.offer||'Offer')+' · Reserve returned',eventAmounts(e));
+ for(const x of barter){
+  slot.append(elem('h3',x.id+' · Barter '+human(x.status)));
+  row(label(x.seller)+' ↔ '+label(x.buyer),x.food+' food ↔ '+x.timber+' timber');
+  if(x.status==='traveling')row('Food at '+x.food_tile,'Timber at '+x.timber_tile,'ETA round '+x.eta_turn);
+  else if(x.status==='failed')row('Released in round '+x.settled_turn,'Returned; no delivery');
+  else if(x.status==='delivered')row('Both goods credited in round '+x.settled_turn);
+ }
+ for(const f of shipments){
+  const mill=Number.isFinite(f.timber), confirmations=mill?outcomes(t,s).filter(e=>e.freight===f.id&&['freight_delivered','workshop_freight_paid','workshop_freight_admitted','workshop_freight_cancelled','freight_held'].includes(e.kind)):[];
+  const heading=elem('h3'), focus=elem('button',f.id+' · '+(mill?'Workshop timber · ':'')+human(f.status));
+  focus.type='button';focus.dataset.freightFocus=f.id;
+  const routeVisible=()=>current().known(f.tile)&&!!coords(f.tile);
+  focus.disabled=!routeVisible();
+  focus.setAttribute('aria-pressed',String(selection?.id===f.id));
+  focus.onclick=()=>{
+   if(!routeVisible())return;
+   const item=hot.find(q=>q.id===f.id)||{id:f.id,tile:f.tile,item:f,type:'Shipment'};
+   selection=item;eventId=null;focusTile(item.tile);render();
+   Array.from(slot.querySelectorAll('[data-freight-focus]')).find(x=>x.dataset.freightFocus===f.id)?.focus({preventScroll:true});
+  };
+  heading.append(focus);slot.append(heading);
+  row(label(f.sender)+' → '+label(f.recipient),f.tile?'Waypoint '+f.tile:null,Number.isFinite(f.food)?'Booked food '+f.food:null,Number.isFinite(f.food_reserved)?'Reserved food '+f.food_reserved:null);
+  if(mill){
+   row(f.timber+' timber booked',f.tokens+' tokens agreed',f.timber_reserved>0?f.timber_reserved+' timber and '+f.tokens_reserved+' tokens held in escrow':null);
+   for(const e of confirmations)row((s?'After resolution · ':'')+(kindLabels[e.kind]||human(e.kind)),eventAmounts(e));
+   if(s===f.recipient&&Number.isFinite(src.workshop_freight?.yard_timber))row('Decision-time workshop stock: '+src.workshop_freight.yard_timber+' yard timber');
+  }
+  if(f.status==='delivered'){
+   const receipt=s?null:(t.events||[]).find(e=>e.kind==='freight_delivered'&&e.freight===f.id);
+   row('Receipt at round '+f.delivered_turn,Number.isFinite(receipt?.food)?'Credited food '+receipt.food:null);
+  }else if(f.status==='cancelled'){
+   row('Cancelled at round '+f.cancelled_turn,'No delivery; no physical return recorded');
+  }else{
+   const next=f.route?.steps?.[f.step_index];
+   row(f.status==='held'?'Waiting at waypoint':null,next?'Next leg '+next.to+' ('+human(next.mode)+')':null,Number.isFinite(f.step_elapsed)&&Number.isFinite(next?.turns)?'Leg work '+f.step_elapsed+'/'+next.turns:null,'ETA round '+f.eta_turn);
+   if(f.held_edge)row('Blocked '+f.held_edge);
+  }
+  const prior=s?null:t.before?.transport?.freight?.[f.id];
+  if(f.status==='held'&&Number.isFinite(prior?.eta_turn)&&prior.eta_turn!==f.eta_turn)
+   row('Recorded delay: ETA '+prior.eta_turn+' → '+f.eta_turn);
+  const assessed=rows(s?frame.revenue?.history:frame.revenue?.assessments)
+    .filter(a=>a.kind==='customs'&&a.system==='transport'&&a.cargo===f.id);
+  for(const a of assessed)if(a.rate>0)
+   row('Recorded customs round '+a.turn,a.collected+' '+a.asset+' paid',a.assessed+' assessed',a.rate+'% rate');
+  const steps=f.route?.steps;
+  if(Array.isArray(steps)&&steps.length){
+   const legs=elem('ol',undefined,'leg-list');
+   legs.setAttribute('aria-label','Recorded route legs for '+f.id);
+   for(const [i,step] of steps.entries()){
+    const progress=i<f.step_index||f.status==='delivered'?'completed':f.status==='cancelled'?'not traveled':i===f.step_index?(f.status==='held'?'held':'current'):'booked';
+    const li=elem('li');
+    li.dataset.legState=progress;li.dataset.mode=step.mode;
+    if(progress==='held'||progress==='current')li.setAttribute('aria-current','step');
+    li.append(elem('b',(i+1)+'. '+(modeName[step.mode]||human(step.mode))+' · '+progress));
+    li.append(elem('small',step.from+' → '+step.to+' · '+step.turns+' booked turn'+(step.turns===1?'':'s')+(step.next_mode&&modeName[step.next_mode]?' · onto '+modeName[step.next_mode].toLowerCase():step.direction?' · '+human(step.direction):'')));
+    legs.append(li);
+   }
+   slot.append(legs);
+  }
+  for(const update of f.route_updates||[])row(`Detour round ${update.turn} from ${update.tile}`,`ETA ${update.old_eta_turn} → ${update.eta_turn}`,'Avoided '+update.avoided);
+ }
+}
+function clockText(ns){
+ if(!Number.isFinite(ns)||ns<0)return null;
+ const sec=Math.floor(ns/1e9),text=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60];
+ return text.map(x=>String(x).padStart(2,'0')).join(':');
+}
+function renderClock(s){
+ const receipt=view.receipt,w=view.clockIndex.get(selected),source=receipt?.evidence;
+ const data=$('clock-data'), status=$('elapsed'), detail=$('clock-detail');
+ data.replaceChildren();detail.hidden=true;status.hidden=true;
+ if(!receipt||!clockText(receipt.active_elapsed_ns))return;
+ const active=clockText(selected===0?0:w?.committed_active_ns);
+ const total=clockText(receipt.active_elapsed_ns);
+ if(active){status.hidden=false;status.textContent=active+' active';}
+ detail.hidden=false;
+ const entry=(key,val)=>{if(val!==null&&val!==undefined&&val!=='')data.append(elem('p',key+': '+val,'evidence-row'));};
+ entry('Timing source',source==='studio-real-clock'?'Recorded Mac Studio run':'Recorded timing fixture');
+ entry('Active at round commit',active);
+ entry('Active total',total);entry('Paused total',clockText(receipt.paused_elapsed_ns));entry('Wall total',clockText(receipt.real_elapsed_ns));
+ if(w){
+  entry('Decision deadline (active)',clockText(w.deadline_ns));
+  if(s){const q=w.seats?.[s];entry('This seat receipt (active)',clockText(q?.received_active_ns));entry('This seat clock result',q?.status?human(q.status):null);}
+ }
+}
+function renderUtilities(t,s,obs){
+ const host=$('utility-evidence'),out=$('utility-data');
+ host.hidden=true;out.replaceChildren();
+ if(!t||view.m.classification==='public-map-only')return;
+ const src=s?obs:t.after;
+ const sites=utilitySites(src,s);
+ if(!sites.length)return;
+ host.hidden=false;
+ out.append(elem('p',s?'Recorded decision-time service network for '+label(s)+'.':'Recorded after resolution; a separate tool cost does not guarantee production.','hint'));
+ const names={hub:'Service hub',mill:'Mill',joinery:'Joinery'};
+ for(const row of sites){
+  const button=elem('button',names[row.utility]+' · '+row.tile+' · '+(row.online?'Online':'Offline'));button.type='button';button.dataset.utilityId=row.id;
+  button.onclick=()=>{
+   const obj=hot.find(x=>x.id===row.id);
+   if(obj){selection=obj;eventId=null;focusTile(obj.tile);render();[...$('utility-data').querySelectorAll('[data-utility-id]')].find(el=>el.dataset.utilityId===row.id)?.focus({preventScroll:true});}
+  };
+  button.disabled=!hot.some(x=>x.id===row.id);
+  const cell=elem('div',null,'evidence-row');cell.append(button);
+  if(row.reason)cell.append(elem('p',row.reason));
+  for(const id of row.road_edges||[]){
+   const road=src.civic?.roads?.[id];if(road)cell.append(elem('p','Recorded corridor '+id+' · '+human(road.condition)));
+  }
+  const local=s?src.infrastructure:src.infrastructure?.[row.seat];
+  const job=s?local?.yard_repair?.pending:local?.yard_repair_pending;
+  if(row.utility==='hub'&&job?.hub===row.id){
+   cell.append(elem('p',(s?'Decision-time paid job':'Paid job still pending')+' · '+job.id+' · booked round '+job.started_turn+' · cannot finish before round '+job.complete_no_earlier_than));
+  }
+  const authorized=audienceEvents(t).filter(e=>e.module==='infrastructure'&&e.site===row.id&&(!s||e.seat===s&&(
+    Array.isArray(e.private_to)||e.privacy==='participants'?canReadOutcome(e,s):true)));
+  const repairStage={service_yard_repair_started:'Paid yard repair booked',service_yard_repair_held:'Paid repair paused by another shock; no extra charge',service_yard_repair_completed:'Prepaid repair completed; hub reopened',service_yard_repair_denied:'Yard repair denied; no inputs spent',service_yard_repair_aborted:'Paid repair lost its authorized site'};
+  for(const e of authorized){
+   const yard=repairStage[e.kind],deltas=eventAmounts(e);
+   if(yard)cell.append(elem('p',[
+    s?'After resolution':null,yard,e.repair,
+    Number.isFinite(e.complete_no_earlier_than)?'Earliest round '+e.complete_no_earlier_than:null,
+    e.kind==='service_yard_repair_started'?[e.deltas?.yard_timber<0?-e.deltas.yard_timber+' yard timber paid':null,e.deltas?.fuel<0?-e.deltas.fuel+' fuel paid':null].filter(Boolean).join(' · '):null,
+   ].filter(Boolean).join(' · ')));
+   else if(deltas&&(!s||view.m.header.scenario?.infrastructure?.yard_repair===true))
+    cell.append(elem('p',[s?'After resolution':null,kindLabels[e.kind]||human(e.kind),deltas].filter(Boolean).join(' · ')));
+  }
+  out.append(cell);
+ }
+ if(!s)for(const e of (t.events||[]).filter(e=>e.kind==='road_worn')){
+  const road=src.civic?.roads?.[e.edge];if(road)out.append(elem('p','Road condition this round: '+human(road.condition)+' · '+e.edge,'evidence-row'));
+ }
+}
+function townWorks(src,seat){
+ if(view?.m.classification==='public-map-only')return {};
+ const q=src?.town_services;
+ if(!q)return {};
+ return seat?Object.fromEntries(Object.entries(q.towns||{}).filter(([,x])=>x.seat===seat)):q;
+}
+function renderTownWorks(t,s,obs){
+ const host=$('town-works-evidence'),slot=$('town-works-data');
+ slot.replaceChildren();host.hidden=true;
+ if(!t||view.m.classification==='public-map-only')return;
+ const src=s?obs:t.after,book=townWorks(src,s);
+ const ids=Object.keys(book).sort();
+ if(!ids.length)return;
+ host.hidden=false;
+ slot.append(elem('p',s?'Recorded decision-time budgets for '+label(s)+'.':'Private exact town budgets after resolution. A local credit is not a seat refund.','hint'));
+ for(const id of ids){
+  const q=book[id],colony=src.settlement_development?.colonies?.[id];
+  const item=hot.find(x=>x.id===id&&x.type==='Settlement');
+  const wrapper=elem('section');wrapper.dataset.townRecord=id;slot.append(wrapper);
+  const heading=elem('h3'),b=elem('button',(item?.item.name||id)+' · '+(colony?.tile||id));
+  b.type='button';b.dataset.townWorks=id;b.disabled=!item;b.setAttribute('aria-pressed',String(selection?.id===id));
+  b.onclick=()=>{
+   const next=hot.find(x=>x.id===id&&x.type==='Settlement');if(!next)return;
+   selection=next;eventId=null;focusTile(next.tile);render();
+   Array.from(slot.querySelectorAll('[data-town-works]')).find(x=>x.dataset.townWorks===id)?.focus({preventScroll:true});
+  };
+  heading.append(b);wrapper.append(heading);
+  const row=(...x)=>wrapper.append(elem('p',x.filter(Boolean).join(' · '),'evidence-row'));
+  row('Town budget '+q.cash+' timber','Reserved '+(q.project?.reserved||0),'Spent '+q.spent,'Contributed '+q.contributed);
+  if(Number.isFinite(colony?.shelter))row('Recorded town shelter '+colony.shelter+' places');
+  if(q.project)row('Wing under construction','Stage '+q.project.progress,'Reserved '+q.project.reserved,'Started round '+q.project.started);
+  else if(q.wing)row('Wing '+human(q.wing.status),'Opened round '+q.wing.opened,q.wing.faulted_turn?'Fault round '+q.wing.faulted_turn:null,q.wing.repaired_turn?'Repair round '+q.wing.repaired_turn:null);
+  else row('No active project or wing');
+  for(const h of (q.history||[]).slice(-6).reverse()){
+   if(h.status==='cancelled')row('Cancelled round '+h.closed,h.returned+' timber returned to this town',h.consumed+' timber spent');
+   if(h.status==='built')row('Built round '+h.closed,h.consumed+' timber spent');
+  }
+  if(!s)for(const e of (t.events||[]).filter(e=>e.settlement===id&&/^town_(works|shelter)_/.test(e.kind)))
+    row(kindLabels[e.kind]||human(e.kind),eventAmounts(e));
+ }
+}
+function renderDockets(t,s,obs){
+ const area=$('charter-dockets'),slot=$('charter-data');
+ slot.replaceChildren();area.hidden=true;
+ if(!t||view.m.classification==='public-map-only')return;
+ const src=s?obs:t.after;
+ const renewals=rows(s?src?.peace_renewal?.register:src?.politics?.peace_renewals).filter(q=>!s||q.parties?.includes(s));
+ const svc=src?.service_works;
+ const projects=[...rows(svc?.active),...rows(s?svc?.recent_history:svc?.history)].filter(q=>!s||[q.admin,q.recipient].includes(s));
+ if(!renewals.length&&!projects.length)return;
+ area.hidden=false;
+ slot.append(elem('p',s?'Recorded decision-time dockets for '+label(s)+'. Linked decisions use the next available recorded round.':'Private exact dockets after resolution. Dates are recorded game rounds.','hint'));
+ const record=(q,title)=>{
+  const area=elem('section',undefined,'charter-record');area.dataset.docketId=q.id;area.dataset.focused=String(docketFocus===q.id);
+  const heading=elem('h3',title);heading.tabIndex=-1;area.append(heading);
+  const links=elem('div',undefined,'charter-dates');area.append(links);slot.append(area);
+  const row=(...p)=>area.append(elem('p',p.filter(Boolean).join(' · '),'evidence-row'));
+  const date=(name,n,resolve=false)=>{if(!Number.isInteger(n))return;
+   const b=elem('button',name+' '+n);b.type='button';b.dataset.docketDate=name.toLowerCase();const target=n+(s&&!resolve?1:0);
+   b.disabled=target>view.m.turn_count;b.title=s&&!resolve?'Seek decision round '+target:'Seek recorded outcome round '+target;
+   b.onclick=async()=>{
+    const v=view,p=$('seat').value;await jump(target);
+    if(view!==v||$('seat').value!==p||selected!==target)return;
+    docketFocus=q.id;render();
+    const match=Array.from(slot.querySelectorAll('[data-docket-id]')).find(x=>x.dataset.docketId===q.id);
+    (match?.querySelector('h3')||$('charter-dockets').querySelector('summary'))?.focus({preventScroll:true});
+   };
+   links.append(b);
+  };
+  return {row,date};
+ };
+ for(const q of renewals){
+  const {row,date}=record(q,q.id+' · '+human(q.status));
+  row(label(q.from)+' → '+label(q.to),'Prior agreement '+q.parent,'Proposed window '+q.starts+'–'+q.until+' inclusive');
+  if(q.accepted_turn)row('Independent consent on round '+q.accepted_turn,'Scheduled start '+q.starts);
+  if(q.activated_turn)row('Took effect in round '+q.activated_turn,'Last protected round '+q.until);
+  if(['expired','withdrawn','refused','retired'].includes(q.status))row('Proposed term closed; not put into force by this record.');
+  date('Proposed',q.offered_turn);date('Consent',q.accepted_turn);date('Activated',q.activated_turn);date('Closed',q.ended_turn);
+ }
+ for(const q of projects){
+  const {row,date}=record(q,q.id+' · '+human(q.status));
+  row(q.site,label(q.admin)+' funded → '+label(q.recipient),'Administration term '+q.term);
+  row('Steps recorded '+q.finished_steps,'Reserved timber '+q.escrow,'Spent timber '+q.spent);
+  if(q.reason)row('Closed: '+human(q.reason),Number.isFinite(q.refund)?'Refund '+q.refund+' timber to '+label(q.admin):null);
+  if(q.status==='completed')row('Completed on round '+q.closed,'See the authorized credit event for actual shelter added.');
+  date('Booked',q.started);date('Closed',q.closed);if(q.status==='completed')date('Credit',q.closed,true);
+  const authorized=outcomes(t,s).filter(e=>e.works===q.id&&e.kind==='service_works_shelter_added');
+  for(const e of authorized)row('After resolution: actual household credit',eventAmounts(e));
+ }
+}
+function renderCropCrew(t,seat,obs){
+ const host=$('crop-crews'),slot=$('crop-crew-data');slot.replaceChildren();host.hidden=true;
+ if(!t||view.m.classification!=='private-exact')return;
+ const src=seat?obs:t.after;
+ if(!src?.farm_work_orders)return;
+ const active=crewLedger(src,seat), eligible=seat?obs?.farm_work_orders?.commission_terms:null;
+ const events=(t.events||[]).filter(e=>crewEvent(e)&&(!seat||e.seat===seat&&e.private_to?.includes(seat)));
+ const harvested=(t.events||[]).filter(e=>e.kind==='field_harvested'&&(!seat||e.seat===seat&&obs?.fields?.[e.field]?.seat===seat));
+ host.hidden=false;
+ const row=(...p)=>slot.append(elem('p',p.filter(Boolean).join(' · '),'evidence-row'));
+ const title=x=>slot.append(elem('h3',x));
+ title(seat?'At decision time':'Recorded active crews after resolution');
+ for(const [s,q] of active)row(q.id,label(s),q.field,'Booked round '+q.booked_turn,'Rations still reserved '+q.rations,'Work rounds completed '+q.work_turns);
+ if(!active.length)row('No crop crew is active in this snapshot.');
+ if(eligible&&Object.keys(eligible).length)row(Object.keys(eligible).length+' eligible existing crop target(s); none booked by eligibility alone.');
+ title('After resolution: tending and harvest are separate');
+ if(!events.length&&!harvested.length)row('No entitled crop crew event or separate harvest in this round.');
+ for(const e of events){
+  row(crewPhase(e),eventAmounts(e),e.kind==='field_crew_paused'?'No ration consumed or crop work booked.':e.kind==='field_crew_closed'?'This did not harvest the crop.':e.text);
+ }
+ for(const e of harvested)row('Separate harvest',e.field,Number.isFinite(e.food)?e.food+' food credited':e.text);
+}
+function renderPantry(t,s,obs){
+ const section=$('pantry-evidence'),out=$('pantry-data');out.replaceChildren();section.hidden=true;
+ if(!t||view.m.classification!=='private-exact')return;
+ const src=s?obs:t.after, available=authorisedPantries(src,s);
+ if(!available.length)return;
+ section.hidden=false;
+ out.append(elem('p',s?'Decision-time pantry stock. Any credited outcome below is separate from this map.':'Post-resolution pantry stock. Dispatch credits the existing public reserve directly; there is no physical shipment marker.','hint'));
+ for(const q of available){
+  const town=hot.find(x=>x.id===q.id&&x.type==='Settlement');
+  const head=elem('h3'),btn=elem('button',(town?.item.name||q.id)+' · '+q.tile);btn.type='button';btn.dataset.pantrySite=q.id;
+  const id='pantry-'+q.id;
+  btn.disabled=!hot.some(x=>x.id===id);
+  btn.onclick=()=>{
+   const obj=hot.find(x=>x.id===id);if(!obj)return;
+   selection=obj;eventId=null;focusTile(obj.tile);render();
+   Array.from(out.querySelectorAll('[data-pantry-site]')).find(x=>x.dataset.pantrySite===q.id)?.focus({preventScroll:true});
+  };
+  head.append(btn);out.append(head);
+  const row=(...p)=>out.append(elem('p',p.filter(Boolean).join(' · '),'evidence-row'));
+  row('Stored '+q.stock+' food','Total loaded '+q.received,'Total credited to reserve '+q.dispatched);
+  row('Supply policy: '+human(q.policy),'Established round '+q.established,q.policy_turn?'Policy recorded round '+q.policy_turn:null);
+  if(s&&Object.hasOwn(q,'usable_road'))row(q.usable_road?.length?'Recorded usable road: '+q.usable_road.join(' → '):'No usable road in this observation.');
+  const events=outcomes(t,s).filter(e=>e.settlement===q.id&&e.kind.startsWith('town_pantry_'));
+  if(events.length)row('Separate after-resolution event');
+  for(const e of events){
+   row(kindLabels[e.kind]||human(e.kind),e.text,eventAmounts(e));
+   if(e.kind==='town_pantry_dispatched'){
+    row('Credited using recorded road '+(e.route||[]).join(' → '));
+    if(!s)for(const r of (t.events||[]).filter(r=>r.kind==='road_maintained'&&(e.route||[]).includes(r.edge)))row('Route maintenance paid '+r.timber_paid+' timber',r.edge);
+   }
+  }
+ }
+}
+function render(){
+ if(!view)return;
+ const d=view.m.header,t=last,{s,obs}=current();
+ if(selection?.kind!=='event'&&selection?.id){draw();const actual=hot.find(x=>x.id===selection.id);selection=actual||null}
+ draw();
+ $('map-empty').hidden=true;
+ const candidates=hot.slice(0,250);
+ if(selection?.id&&!candidates.some(e=>e.id===selection.id))candidates.push(selection);
+ $('entity').replaceChildren(new Option('Choose an object',''),...candidates.map(e=>new Option(e.type+' · '+(e.item.name||label(e.item.seat))+' · '+e.tile,e.id)));
+ $('entity').disabled=!hot.length;$('entity').value=selection?.id||'';
+ renderClock(s);
+ $('turn').setAttribute('aria-valuetext',(selected?'Round '+selected+' of '+view.m.turn_count:'Founding, round 0 of '+view.m.turn_count)+(t?.season?', '+t.season:'')+(!$('elapsed').hidden?', '+$('elapsed').textContent+' elapsed':''));
+ renderCompare(t,s);renderShocks(t,s);renderInstitutions(t,s,obs);renderFreight(t,s,obs);renderUtilities(t,s,obs);renderTownWorks(t,s,obs);renderOutcome(t,s,obs);renderDockets(t,s,obs);renderCropCrew(t,s,obs);renderPantry(t,s,obs);renderEvidence(t,s);
+ if(selection?.kind==='event')$('selection').textContent=[selection.tile,selection.text].filter(Boolean).join(' · ');
+ else if(selection?.item){
+  const q=selection.item;
+  const captions={Settlement:[['Residents',q.population],['Level',q.level],['Status',q.development],['Specialization',q.specialization],['Shelter wing',q.workStatus],['Housing work',Number.isFinite(q.work_done)?q.work_done+'/'+q.work_required:null]],Field:[['Stage',q.status],['Crew',q.crewPhase],['Water',q.water],['Work',q.progress],['Stored here',q.reserve]],Group:[['Status',q.status],['Members',q.members],['Training',q.progress],['Provisions',q.provisions]],Cargo:[['Status',q.status],['Payload',q.goods],['Load',q.goods==='food'?q.food:q.goods==='timber'?q.timber:q.food_reserved],['ETA round',q.eta_turn]],Shipment:[['Status',q.status],['Booked food',q.food],['Reserved food',q.food_reserved],['ETA round',q.status==='delivered'?null:q.eta_turn],['Received round',q.delivered_turn]],'Civic works':[['Work',q.work_done]],'Funded offer':[['Recipient',label(q.to)],['Reserved',q.reserve?q.reserve.amount+' '+q.reserve.good:null],['Expires after round',q.expires],['Status','Pending; no delivery']],Pantry:[['Stored food',q.stock],['Policy',q.policy],['Credited to reserve',q.dispatched]],Utility:[['Status',q.online===true?'online':q.online===false?'offline':null],['Reason',q.reason],['Installed round',q.built_turn]],'Shelter grant':[['Recipient',label(q.recipient)],['Timber paid',q.timber_paid],['Shelter added',q.shelter_added],['Round',q.turn]],Port:[['Berth',q.berth],['Opened round',q.opened_turn]],'Water source':[['Stored',q.storage],['Recovery starts round',q.ready_turn],['Protected through round',q.protected_until>0?q.protected_until:null]]}[selection.type]||[];
+  $('selection').textContent=[selection.type,q.name||(q.seat?label(q.seat):null),q.tile,...captions.filter(([,v])=>typeof v==='number'||typeof v==='string'&&v).map(([k,v])=>k+': '+human(v))].filter(Boolean).join(' · ');
+ }else $('selection').textContent='Select an entity on the map or an event below.';
+ $('follow-thread').hidden=!(selection?.kind==='event'&&selection.thread?.length&&view?.m.classification!=='public-map-only');
+ $('detail').hidden=!(s&&obs);
+ if(s&&obs){const a=t.decisions?.[s], q=a?.action;$('data').textContent=JSON.stringify({visibility:'Decision-time seat observation',source:a?.source,clock_status:a?.clock_status,order:q?.order,target:q?.target,stated_priority:q?.priority,stated_rationale:q?.statement,known_tiles:Object.keys(obs.tiles||{}).length,legal_targets:obs.targets,received_offers:obs.offers},null,2);}else $('data').textContent='';
+ const receipt=d.runtime?.timed;
+ $('mode').textContent=view.m.classification==='public-map-only'?'Redacted map only':d.mode==='scripted'?'Authored fixture':d.mode==='timed-models'?(receipt?.evidence==='studio-real-clock'?'Recorded Studio clock':'Synthetic clock fixture'):'Recorded replay';
+}
+$('entity').onchange=()=>{const item=hot.find(x=>x.id===$('entity').value);if(item){eventId=null;selection=item;focusTile(item.tile);render();$('entity').focus({preventScroll:true})}};
+function clickAt(e){
+ const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left-cam.x)/cam.scale,y=(e.clientY-rect.top-cam.y)/cam.scale;
+ const item=[...hot].sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).find(a=>Math.hypot(a.x-x,a.y-y)<=20);
+ if(item){eventId=null;selection=item;render()}
+}
+canvas.addEventListener('pointerdown',e=>{if(!view?.art||e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,cx:cam.x,cy:cam.y,moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x)+Math.abs(y)>4)drag.moved=true;if(drag.moved){canvas.dataset.dragging='true';cam.x=drag.cx+x;cam.y=drag.cy+y;draw()}});
+canvas.addEventListener('pointerup',e=>{if(drag?.id!==e.pointerId)return;if(!drag.moved)clickAt(e);drag=null;canvas.dataset.dragging='false'});
+canvas.addEventListener('pointercancel',()=>{drag=null;canvas.dataset.dragging='false'});
+canvas.addEventListener('wheel',e=>{if(!view?.art)return;e.preventDefault();const r=canvas.getBoundingClientRect();zoom(e.deltaY<0?1.19:1/1.19,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+canvas.addEventListener('keydown',e=>{
+ if(!view?.art)return;switch(e.key){case '+':case '=':zoom(1.2);break;case '-':zoom(1/1.2);break;case 'Home':fit();break;case 'ArrowLeft':cam.x+=35;draw();break;case 'ArrowRight':cam.x-=35;draw();break;case 'ArrowUp':cam.y+=35;draw();break;case 'ArrowDown':cam.y-=35;draw();break;default:return}e.preventDefault();
+});
+new ResizeObserver(size).observe(canvas);
+$('fit-map').onclick=fit;$('map-in').onclick=()=>zoom(1.2);$('map-out').onclick=()=>zoom(1/1.2);$('event-query').oninput=()=>{clearScan();renderEvidence(last,$('seat').value)};
+$('outcome-filter').onchange=()=>{clearScan();renderEvidence(last,$('seat').value)};
+$('search-scope').onchange=()=>{clearScan();renderEvidence(last,$('seat').value)};
+$('search-cancel').onclick=()=>{clearScan();renderEvidence(last,$('seat').value);$('event-query').focus()};
+$('search-form').onsubmit=e=>{e.preventDefault();searchArchive()};
+$('follow-thread').onclick=()=>{
+ const id=selection?.thread?.[0],s=$('seat').value;if(!id)return;
+ // A seat follows only the after-resolution records it may read; the observer follows the whole record.
+ $('search-scope').value=s?'outcomes':'whole';$('outcome-filter').value='';$('event-query').value='agreement:'+id;
+ clearScan();renderEvidence(last,s);searchArchive();
+};
+function stop(){if(timer)clearTimeout(timer);timer=0;$('play').textContent='Play';$('play').setAttribute('aria-pressed','false')}
+$('archive').onchange=()=>open($('archive').files).catch(fail);
+function reportFailedSeek(error){
+ $('turn').value=selected;render();fail(error);
+}
+const jump=async (n,announce=true)=>{stop();const token=opening;try{await seek(n,announce)}catch(error){if(token===opening)reportFailedSeek(error)}};
+$('turn').oninput=()=>jump($('turn').value);
+$('next').onclick=()=>jump(selected+1);$('previous').onclick=()=>jump(selected-1);$('rewind').onclick=()=>jump(0);
+const dialog=$('jump-dialog'), jumpValue=$('jump-value');
+$('jump-open').onclick=()=>{
+ if(!view)return;
+ if(typeof dialog.showModal!=='function'){$('turn').focus();$('seek-notice').textContent='Exact jump dialog is not supported in this browser. Use the replay slider.';return;}
+ stop();reading++;$('turn').value=selected;render();jumpValue.value=selected;jumpValue.max=view.m.turn_count;
+ $('jump-range').textContent='0 is founding. Last recorded round: '+view.m.turn_count+'.';
+ $('jump-error').textContent='';jumpValue.removeAttribute('aria-invalid');dialog.showModal();jumpValue.focus();jumpValue.select();
+};
+$('jump-close').onclick=()=>dialog.close();
+dialog.onclose=()=>{const focus=document.activeElement;if(!$('jump-open').disabled&&(focus===document.body||dialog.contains(focus)))$('jump-open').focus({preventScroll:true})};
+$('jump-form').onsubmit=e=>{
+ e.preventDefault();
+ const n=jumpValue.valueAsNumber;
+ if(!view||!bounded(n,0,view.m.turn_count)){
+  $('jump-error').textContent='Enter a whole round number from 0 to '+(view?.m.turn_count||0)+'.';
+  jumpValue.setAttribute('aria-invalid','true');jumpValue.focus();return;
+ }
+ dialog.close();jump(n);
+};
+$('seat').onchange=()=>{if(view){stop();reading++;$('turn').value=selected;selection=null;eventId=null;docketFocus=null;clearScan();$('event-query').value='';render();}};
+$('play').onclick=async()=>{
+ if(timer||pending){stop();reading++;pending=false;return}
+ if(!view)return;
+ if(selected>=view.m.turn_count){
+  const active=view;await jump(0,false);if(view!==active||selected!==0)return;
+ }
+ $('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
+ const step=async()=>{
+  pending=true;const ticket=reading+1;try{await seek(selected+1)}
+  catch(e){if(ticket===reading)fail(e)}
+  finally{
+   pending=false;if(ticket!==reading||!timer)return;
+   if(selected>=view.m.turn_count)stop();else timer=setTimeout(step,Number($('speed').value));
+  }
+ };
+ timer=setTimeout(step,Number($('speed').value));
+};
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if(motion.matches)$('speed').value='1600';
+available(false,0);renderEvidence(null,'');stop();
+</script></body></html>

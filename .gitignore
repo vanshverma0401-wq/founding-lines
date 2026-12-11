@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+models/
+*.gguf
+*.safetensors
+.env*
+*.log
+*.lock
+*.checkpoint.json
+src/dist/
+src/replays/live*.json
+src/replays/smoke*.json
+private-runs/
+tmp/

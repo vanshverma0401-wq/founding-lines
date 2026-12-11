@@ -1,0 +1,32 @@
+{
+  "crop": "One polygon (Iceland) fully contained by the region. Original ring coordinates unchanged.",
+  "crop_bbox": [
+    -27,
+    62,
+    -11,
+    68
+  ],
+  "crop_file_sha256": "7cf6854c7581c378bd70bdc2ecc62fc6a9e60ab18b1f221c089c835ec3886194",
+  "grid_file_sha256": "cc844ca650b02f82421600b487bdb7090c5d8b0331fe392630b07a03aba7603b",
+  "grid_sha256": "49b41c24b20ff489d6432fe2aea5a3018ceef5ddc36dad143da0ffdfdfa1e26e",
+  "grid_size": [
+    32,
+    20
+  ],
+  "host": "Mac-Studio.local",
+  "license": "Public domain",
+  "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "retrieved_utc": "2026-12-08T09:33:26Z",
+  "s3_alternate_internal_layer_version": "4.1.0",
+  "s3_alternate_last_modified_utc": "2021-03-24T06:27:26Z",
+  "s3_alternate_sha256": "1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de",
+  "s3_alternate_url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
+  "source_manifest_version": 1,
+  "upstream_landing": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+  "used_geojson": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_110m_land.geojson",
+  "used_geojson_commit": "f1890d9f152c896d250a77557a5751a93d494776",
+  "used_geojson_commit_date": "2022-05-13T23:22:31Z",
+  "used_geojson_release_tag": "v5.1.2",
+  "used_geojson_sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+  "verify_full_source_grid_equal": true
+}

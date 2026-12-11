@@ -1,0 +1,34 @@
+{
+  "schema": "founding-lines/public-demo/2",
+  "scope": "authored-mechanics-only",
+  "baseline_source_revision": "79861b70349292a8d6c05b689a6ea062d0fdd597",
+  "public_source_sha256": "235d1bc2958f88db0a44e8b6f301cdd54e493069775598049bcf632a597a43e9",
+  "inference_executed": false,
+  "replays": [
+    {
+      "file": "scripted-economic-openings.json",
+      "file_sha256": "38fa5a70a69a2cb2aef38fa1bcb3dd06232f4b657c32681af296bf9ffe909424",
+      "replay_sha256": "21786fbb58494b41ec75b5b90c882067a3f3e8370c7c532f31d30ac615ebbda3",
+      "turns": 36,
+      "decisions": 144,
+      "mode": "scripted"
+    },
+    {
+      "file": "scripted-watershed-rights.json",
+      "file_sha256": "2be64fcc7c26cc27bd9c367cdad2ec445c2eb6c4389cdecdc1f9f0c5dd126cd8",
+      "replay_sha256": "447d1a850b4edabcf70a80344232c969085c7aac0270f6f2c0cabc564b40bcd8",
+      "turns": 23,
+      "decisions": 92,
+      "mode": "scripted"
+    },
+    {
+      "file": "scripted-government-forms.json",
+      "file_sha256": "63f7400174e31fc4ebbda5d2aa06ccc32c2519b15fdec20b70fed758b87e3541",
+      "replay_sha256": "91742f17a59225800409cd8dc157e4e95455afc7f8967f7a980a31159171146b",
+      "turns": 22,
+      "decisions": 88,
+      "mode": "scripted"
+    }
+  ],
+  "viewer_sha256": "872d977a881eff9ff53a9c8dce684676702f327245cba88a333dd5a6b084e37e"
+}

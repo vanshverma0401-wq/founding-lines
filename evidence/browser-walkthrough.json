@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-11",
+  "surface": "Codex in-app browser",
+  "status": "limited_localhost_smoke_passed",
+  "url": "http://127.0.0.1:8765/Founding-Lines-V1.html",
+  "checks_executed": [
+    "Initial economic authored replay loaded at turn 1 of 36",
+    "Next advanced to turn 2 of 36 with changed resources and events",
+    "Finite Spring Rights selection reset to turn 1 of 23",
+    "Alderbank inspector showed authored label, scripted order, before/after and outcomes",
+    "Inspector closed and economic recording reset",
+    "Default narrow side-panel screenshot inspected",
+    "Console error log empty"
+  ],
+  "direct_file_browser_acceptance": false,
+  "direct_file_note": "The in-app browser policy blocked file URLs; this was not a runtime test of file-open playback.",
+  "safari_acceptance": false,
+  "wide_layout_acceptance": false,
+  "Studio_A5_accepted": false,
+  "limits": "This smoke does not certify full playback, every control, every viewpoint, a full browser regression suite, direct-file operation or the private Studio archive."
+}

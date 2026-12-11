@@ -1,0 +1,483 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario editor · Founding Lines Studio</title>
+<style>
+:root{color-scheme:dark;background:#14211d;color:#f4ead5;font:16px system-ui}body{margin:0 auto;max-width:1160px;padding:20px}a{color:#f0c271}h1{margin:.35em 0}p{line-height:1.45}section{background:#20302a;border:1px solid #60726a;border-radius:12px;padding:16px;margin:14px 0}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}label{display:inline-flex;gap:6px;align-items:center}input,select,button,textarea{font:inherit;color:inherit;background:#121e1a;border:1px solid #728479;border-radius:6px;padding:6px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fdca6f;outline-offset:2px}button:disabled{opacity:.45}.map-wrap{overflow:auto;padding:5px}#map{display:grid;gap:2px;width:max-content}#map button{width:26px;height:26px;padding:0;color:#fff;font:bold 13px system-ui;text-shadow:0 1px 2px #000;border-color:#ffffff39}.plains{background:#67602d}.forest{background:#2a6542}.ridge{background:#65565e}.river{background:#295d72}#map button[data-chart]{box-shadow:inset 0 -4px #79d4dc}#map button[data-route-pending]{box-shadow:inset 0 0 0 2px #f7ad5a}#map button[data-home]{outline:2px solid #ffc96f;outline-offset:-2px}
+#map button[data-candidate]{box-shadow:inset 0 0 0 3px #8fe3b0}textarea{width:100%;box-sizing:border-box}#status{min-height:24px;color:#ffd096}details{margin-top:16px}summary{cursor:pointer}small{color:#d1dfd3}
+#lineage-view{border-collapse:collapse;margin:8px 0;max-width:100%}#lineage-view caption{text-align:left;font-weight:bold;padding:4px 0}#lineage-view th,#lineage-view td{border:1px solid #60726a;padding:4px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;font-weight:normal}#lineage-view th{color:#d1dfd3}
+</style>
+<body><a href="/">Back to New match</a><h1>Scenario editor</h1>
+<p>Build a map draft without changing a match or replay. Edits validate against the same engine the Studio runs.</p>
+<p id="status" role="status" aria-live="polite">Loading Studio baseline…</p>
+<section>
+<h2>Terrain and founding seats</h2>
+<div class="tools"><label>Base <select id="base"><option value="scenario-timed-neutral.json">Timed neutral</option><option value="scenario-full-scope-candidate.json">Full-scope timed reference</option><option value="scenario-full-scope-development.json">Advanced development preview</option><option value="scenario-timed-sandbox.json">Timed sandbox</option><option value="scenario-full-sandbox.json">Full sandbox</option><option value="scenario-linked-histories.json">Linked histories</option><option value="scenario.json">Simple basin for custom starts</option><option value="scenario-studio-release-acceptance.json">December release acceptance</option><option value="scenario-study-fair-start.json">Four-model study, fair start</option><option value="scenario-study-founding-choice-symmetric.json">Founding-choice study, symmetric sites</option><option value="scenario-study-founding-choice-asymmetric.json">Founding-choice study, asymmetric sites</option><option value="scenario-study-optional-rules.json">Optional-rules study, every opt-in rule on</option></select></label><button id="load-base">Load base</button></div>
+<div class="tools"><label>Brush <select id="brush"><option>plains</option><option>forest</option><option>ridge</option><option>river</option><option value="restore">Restore seed terrain</option><option value="a">Seat A start</option><option value="b">Seat B start</option><option value="c">Seat C start</option><option value="d">Seat D start</option><option value="candidate">Founding candidate site (add or remove)</option><option value="chart">Add public land chart</option><option value="closure">Schedule a land closure</option></select></label>
+<button id="validate">Validate draft</button><button id="export" disabled>Export validated JSON</button><button id="prepare-match" disabled>Use in New match</button><label>Import draft <input id="import" type="file" accept=".json"></label></div>
+<small>Map tiles show P plains, F forest, R river and ▲ ridge. Gold outlines mark seats. Use arrows to move across tiles and Enter to paint.</small>
+<p id="choice-note" class="help" hidden></p>
+<div class="map-wrap"><div id="map" role="group" aria-label="Scenario map"></div></div>
+<details><summary>Land charts and scheduled route closures</summary>
+<p class="help">Choose the chart brush and click adjacent land tiles from one founding seat to another. Or choose the closure brush and pick two adjacent land tiles.</p>
+<div class="tools"><label>Closure turn <input id="closure-turn" type="number" min="1" max="100" value="1"></label><button id="apply-route">Validate selected route</button><button id="clear-route">Clear selection</button></div>
+<p id="route-info" aria-live="polite"></p><div id="existing-routes"></div>
+</details>
+<div class="tools"><label>Title <input id="title" maxlength="80"></label><label>Seed <input id="seed" type="number" min="0" max="2147483647"></label><label>Turns <input id="turns" type="number" min="1" max="100"></label><label>Drought turns <input id="drought" placeholder="3, 12, 21"></label><button id="apply-fields">Apply fields</button></div>
+<details><summary>Starting stocks, town names, credit freezes and price floors</summary>
+<p class="help">Every town starts with the same stocks. A price floor is written as round:price, for example 16:5. The engine checks every value when you apply.</p>
+<div class="tools"><label>Workers <input id="founding-workers" type="number" min="4" max="40"></label><label>Food <input id="founding-food" type="number" min="0" max="1000"></label><label>Timber <input id="founding-timber" type="number" min="0" max="1000"></label><label>Storage capacity <input id="founding-capacity" type="number" min="5" max="1000"></label></div>
+<div class="tools"><label>Seat A town <input id="name-a" maxlength="48"></label><label>Seat B town <input id="name-b" maxlength="48"></label><label>Seat C town <input id="name-c" maxlength="48"></label><label>Seat D town <input id="name-d" maxlength="48"></label></div>
+<div class="tools"><label>Credit freeze turns <input id="credit-freezes" placeholder="6, 18"></label><label>Price floors <input id="price-floors" placeholder="16:5, 40:7"></label><button id="apply-starts">Apply starting conditions</button></div>
+</details>
+<details><summary>Food policy and technology costs (rule profile)</summary>
+<p class="help">Leave a field empty to use the engine's value. Soil study normally costs 4 timber, 2 effort and 2 turns; the learning house 5 timber, 2 effort and 3 turns. A technology can need the other one first, but not both ways round. These need the household rules.</p>
+<div class="tools"><label>Starting food policy <select id="profile-policy"><option value="">Engine default (balanced)</option><option value="balanced">Balanced</option><option value="reserve_first">Reserve first</option></select></label><label>Reserve floor <input id="profile-reserve" type="number" min="0" max="30"></label></div>
+<div class="tools"><span>Soil study</span><label>Timber <input id="tech-soil_study-timber" type="number" min="0" max="100"></label><label>Effort <input id="tech-soil_study-effort" type="number" min="1" max="40"></label><label>Turns <input id="tech-soil_study-turns" type="number" min="1" max="20"></label><label>Bonus <input id="tech-soil_study-bonus" type="number" min="1" max="6"></label><label>Needs first <select id="tech-soil_study-requires"><option value="">Nothing</option><option value="learning_house">Learning house</option></select></label></div>
+<div class="tools"><span>Learning house</span><label>Timber <input id="tech-learning_house-timber" type="number" min="0" max="100"></label><label>Effort <input id="tech-learning_house-effort" type="number" min="1" max="40"></label><label>Turns <input id="tech-learning_house-turns" type="number" min="1" max="20"></label><label>Bonus <input id="tech-learning_house-bonus" type="number" min="1" max="6"></label><label>Needs first <select id="tech-learning_house-requires"><option value="">Nothing</option><option value="soil_study">Soil study</option></select></label><button id="apply-profile-fields">Apply policy and technology</button></div>
+</details>
+<details><summary>Generate dated droughts from a seed</summary><p>Materialize a list of dates for this scenario. The same seed and range produce the same new dates when the existing schedule matches.</p>
+<div class="tools"><label>First round <input id="drought-first" type="number" min="1" value="1"></label><label>Last round <input id="drought-last" type="number" min="1" value="20"></label><label>New dates <input id="drought-count" type="number" min="1" value="3"></label><label>Seed <input id="drought-seed" type="number" min="0" value="511"></label><label><input id="drought-merge" type="checkbox" checked>Keep existing dates</label><button id="seed-droughts">Generate and validate dates</button></div></details>
+<details><summary>Advanced gameplay settings</summary><p>These optional systems add choices, not objectives. The engine checks prerequisites.</p><div id="profiles" class="tools"></div><button id="apply-profiles">Apply gameplay settings</button></details>
+<details><summary>Rules, stocks and other scenario settings (JSON)</summary><textarea id="raw" rows="16" spellcheck="false" aria-label="Scenario configuration JSON"></textarea><button id="apply-raw">Validate JSON edits</button></details>
+</section>
+<section><h2>Verify a future-only fork</h2><p>Select an exact replay, a committed turn before its end, and edits strictly after that turn. Scripted replays are for non-live analysis only. This validates parent and prefix and prepares the fork configuration; it does not start a match. Keep the exact parent file. Preview and export do not start a match. An eligible sealed Studio timed replay can instead be pinned for a short local continuation below.</p>
+<div class="tools"><label>Exact replay <input id="parent" type="file" accept=".json"></label><label>Committed turn <input id="ancestor" type="number" min="1" value="1"></label><button id="fork">Verify fork</button><button id="export-fork" disabled>Export scenario JSON</button><button id="export-fork-plan" disabled>Save verified fork plan</button>
+<label>Reopen saved plan <input id="import-fork-plan" type="file" accept=".json"></label></div>
+<p>A saved plan contains only the future edits and verification checksums. To reopen it, also select the original exact replay.</p>
+<label for="future">Future droughts, credit freezes, route disruptions or prices</label><textarea id="future" rows="4" spellcheck="false">{"drought_turns":[]}</textarea>
+<div class="tools"><label><input type="checkbox" id="future-droughts-on" checked> Change droughts <input id="future-droughts" placeholder="none, or 20, 22"></label>
+<label><input type="checkbox" id="future-freezes-on"> Change credit freezes <input id="future-freezes" placeholder="none, or 30" disabled></label>
+<label><input type="checkbox" id="future-floors-on"> Change price floors <input id="future-floors" placeholder="none, or 40:7" disabled></label>
+<label><input type="checkbox" id="future-closures-on"> Change route closures <input id="future-closures" size="30" placeholder="none, or 20:t-06-04@t-06-05" disabled></label></div>
+<p class="help">These fields write the box above. Tick a schedule to replace its dates after the committed turn; leave its field empty to remove them. An unticked schedule stays as the parent has it. A route closure is written as round:tile@tile for two neighbouring land tiles; point at a tile on the map above to read its ID. Closures need a parent that plays with roads and routes. Price floors can be changed only when the parent scenario already has a price-floor schedule; otherwise the fork is refused, because the first rounds would no longer match.</p>
+<p id="lineage"></p>
+<table id="lineage-view" hidden><caption>Lineage of the verified fork</caption><tbody></tbody></table>
+<details><summary>Short local timed child</summary>
+  <p>This separate tool uses the original four Studio model seats. Pinning checks the exact uploaded file, current installed weights and the new scenario, with no model calls. Source changes are listed in the private launch pin; any new turns use the current code era. This is not a regular preset match.</p>
+  <p id="native-access" role="status">Checking whether this private Studio panel permits local starts…</p>
+  <div class="tools"><label>New seconds <input type="number" id="native-seconds" min="60" max="180" value="120"></label>
+  <label>Seconds per window <input type="number" id="native-cadence" min="10" max="180" value="60"></label>
+  <button id="native-prepare" disabled>Pin exact parent and local seats</button></div>
+  <div class="tools"><label>Prepared Studio fork ID <input id="native-run" autocomplete="off" spellcheck="false" placeholder="fork-…"></label>
+  <button id="native-open" disabled>Open prepared fork</button></div>
+  <p id="native-state" role="status" aria-live="polite"></p>
+  <div class="tools"><button id="native-start" disabled>Start short local child</button>
+  <button id="native-resume" disabled>Resume interrupted child</button>
+  <button id="native-private" disabled>Download private exact ZIP</button>
+  <button id="native-redacted" disabled>Download redacted map JSON</button></div>
+  <p>The private ZIP contains the exact parent and child with all model perspectives. Keep it private. The redacted map has no prompts, correspondence, model notes, or private perspectives. Neither download uploads or shares anything.</p>
+</details></section>
+<script>
+const $=id=>document.getElementById(id), KEY='founding-lines.studio-scenario.v1';
+const STOCKS=['workers','food','timber','capacity'],SEAT_IDS=['a','b','c','d'];
+const TECHS=['soil_study','learning_house'],TECH_COSTS=['timber','effort','turns','bonus'],TECH_IDS=TECHS.flatMap(t=>[...TECH_COSTS,'requires'].map(k=>'tech-'+t+'-'+k));
+const TEXT_FIELDS=['title','seed','turns','drought','raw',...STOCKS.map(k=>'founding-'+k),...SEAT_IDS.map(s=>'name-'+s),'credit-freezes','price-floors','profile-policy','profile-reserve',...TECH_IDS];
+const SETTING_VALUES=['choice-surface-version','town-service-faults','mail-window','choice-rounds','choice-order'];
+let valid=null,forked=null,forkPlan=null,forkRevision=0,rev=0,dirty=false,profileDirty=false,routeTiles=[];
+const profiles={choice_text_v2:'Optional public notes with more space',bounded_choice_notes:'Validate optional note length while decoding',affordance_profile:'Trade and farm choice facts',barter_collateral:'Optional funded barter offers',expansion_contract:'Expansion cost details',watershed_rights:'Water rights and restoration',civic_network:'Civic education and relief',network_endowment:'Fund road-backed Reading Room upkeep',guild_placements:'Local skilled workshop jobs',portable_guild_jobs:'Portable artisan jobs and voluntary return',resident_mentorship:'Local resident-to-resident mentorship',archive_succession:'Preserve a trained artisan’s skills for a later generation',guild_advancement:'Promotions after paid skilled work',town_services:'Separate town shelter works',town_budget_compacts:'Consensual grants from a named town budget',town_tuition:'Receipt-backed tuition support between towns',municipal_customs:'Use collected timber customs for town works',federation:'Federated agreements',federation_continuity:'Federation duties stop when authority ends',finite_federation:'Dated mutual aid from finite member dues',town_pantry:'Town pantries with road supply to public meals',town_care:'Use a town pantry for its own household care',resource_extraction_order:'Mirror grove extraction for a controlled study',ecology_authority:'Equal watershed authority',government_forms:'Constitutional representation',service_continuity:'Household services after changes in control',service_works:'Fund multi-stage civilian shelter work',peace_renewal:'Optional consensual peace renewal',civic_appeal:'Invite outside civic review of local title appeals',farm_work_orders:'Optional paid crew for an already-sown field',transport_rerouting:'Held freight detours',transport_reserve_freight:'Opt-in food delivery to public reserves',transport_workshop_freight:'Paid timber freight for home workshops',transport_workshop_recall:'Refund held workshop freight by participant choice',infrastructure_yard_repair:'Paid hub repair from delivered workshop timber',household_levy:'Household levy on savings above a protected floor',energy_sources:'River and wind power beside paid fuel',season_food_facts:'Food facts for the season in each town’s view',claim_cost_records:'Expansion records state what the claim cost',event_privacy:'Tag each record with the towns that may see it',founding_choice:'Towns choose their own homes before the first season',founding_text_limits:'State the text limits in the founding prompt'};
+for(const [id,text] of Object.entries(profiles)){
+ const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.id=id;
+ l.append(i,text);$('profiles').append(l);
+}
+const nestedProfiles={transport_rerouting:['transport','rerouting'],transport_reserve_freight:['transport','reserve_freight'],
+ transport_workshop_freight:['transport','workshop_freight'],transport_workshop_recall:['transport','workshop_recall'],
+ infrastructure_yard_repair:['infrastructure','yard_repair'],
+ founding_text_limits:['founding_choice','text_limits']};
+const versionOne=new Set(['expansion_contract','barter_collateral','federation_continuity','peace_renewal','civic_appeal','municipal_customs','finite_federation','town_budget_compacts','town_care','event_privacy']);
+const labels={1:'1 · Opening choice facts',2:'2 · Labor and workability',3:'3 · Costs and timing before the map'};
+const choiceLabel=document.createElement('label'),choiceSelect=document.createElement('select');
+choiceSelect.id='choice-surface-version';choiceLabel.textContent='Choice facts detail ';
+for(const [value,label] of Object.entries(labels)){
+ const option=document.createElement('option');option.value=value;option.textContent=label;choiceSelect.append(option);
+}
+choiceLabel.append(choiceSelect);$('profiles').append(choiceLabel);
+$('affordance_profile').addEventListener('change',()=>{choiceSelect.disabled=!$('affordance_profile').checked;});
+const faultsLabel=document.createElement('label'),faultsInput=document.createElement('input');
+faultsLabel.textContent='Town service fault rounds (comma-separated) ';faultsInput.id='town-service-faults';
+faultsInput.placeholder='Optional, e.g. 19, 35';faultsLabel.append(faultsInput);$('profiles').append(faultsLabel);
+$('town_services').addEventListener('change',()=>{faultsInput.disabled=!$('town_services').checked;});
+const mailLabel=document.createElement('label'),mailInput=document.createElement('input');
+mailLabel.textContent='Letters leave view after this many rounds (blank = never) ';mailInput.id='mail-window';
+mailInput.type='number';mailInput.min=1;mailInput.max=100;mailInput.placeholder='e.g. 8';mailLabel.append(mailInput);$('profiles').append(mailLabel);
+const roundsLabel=document.createElement('label'),roundsInput=document.createElement('input');
+roundsLabel.textContent='Founding rounds (blank = 3) ';roundsInput.id='choice-rounds';roundsInput.type='number';roundsInput.min=1;roundsInput.max=4;
+roundsLabel.append(roundsInput);$('profiles').append(roundsLabel);
+const orderLabel=document.createElement('label'),orderSelect=document.createElement('select');
+orderLabel.textContent='Candidate sites are listed ';orderSelect.id='choice-order';
+for(const [value,text] of [['nearest','nearest first'],['seeded','in a seeded order']]){const o=document.createElement('option');o.value=value;o.textContent=text;orderSelect.append(o);}
+orderLabel.append(orderSelect);$('profiles').append(orderLabel);
+function choiceControls(){const off=!$('founding_choice').checked;roundsInput.disabled=off;orderSelect.disabled=off;$('founding_text_limits').disabled=off;}
+$('founding_choice').addEventListener('input',choiceControls);
+function changedProfiles(){profileDirty=true;rev++;$('export').disabled=true;$('prepare-match').disabled=true;say('Apply the gameplay profile edits before exporting.');preserve();}
+for(const k of [...Object.keys(profiles),...SETTING_VALUES])$(k).addEventListener('input',changedProfiles);
+
+const say=x=>{$('status').textContent=x};
+function mark(){dirty=true;rev++;$('export').disabled=true;$('prepare-match').disabled=true;say('Unvalidated edits. Apply before exporting.');}
+async function api(path,data){
+ const opt=data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)};
+ const r=await fetch(path,opt),j=await r.json();
+ if(!r.ok)throw Error(j.error||'Studio validation request failed');
+ return j;
+}
+function download(d,n){const u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function preserve(){try{localStorage.setItem(KEY, JSON.stringify({fields:Object.fromEntries(TEXT_FIELDS.map(k=>[k,$(k).value])),scenario:valid?.scenario,dirty,profileDirty,
+ settings:profileDirty?{checks:Object.fromEntries(Object.keys(profiles).map(k=>[k,$(k).checked])),values:Object.fromEntries(SETTING_VALUES.map(k=>[k,$(k).value]))}:null}));}catch{}}
+function render(p,focus){
+ valid=p;dirty=false;profileDirty=false;
+ $('title').value=p.scenario.title;$('seed').value=p.scenario.seed;$('turns').value=p.scenario.turns;$('drought').value=p.scenario.drought_turns.join(', ');
+ for(const k of Object.keys(profiles))$(k).checked=k in nestedProfiles?!!p.scenario[nestedProfiles[k][0]]?.[nestedProfiles[k][1]]:!!p.scenario[k];
+ choiceSelect.value=String(p.scenario.affordance_profile||2);choiceSelect.disabled=!$('affordance_profile').checked;
+ faultsInput.value=(p.scenario.town_services?.fault_turns||[]).join(', ');faultsInput.disabled=!$('town_services').checked;
+ mailInput.value=p.scenario.mail_window??'';
+ roundsInput.value=p.scenario.founding_choice?.rounds??'';orderSelect.value=p.scenario.founding_choice?.candidate_order||'nearest';choiceControls();
+ for(const k of STOCKS)$('founding-'+k).value=p.scenario.founding[k];
+ for(const s of SEAT_IDS)$('name-'+s).value=p.scenario.names[s];
+ $('credit-freezes').value=(p.scenario.credit_freeze_turns||[]).join(', ');$('credit-freezes').disabled=!p.scenario.finance;
+ $('price-floors').value=(p.scenario.price_shocks||[]).map(x=>x.turn+':'+x.min_price).join(', ');$('price-floors').disabled=!p.scenario.market;
+ const rules=p.scenario.rule_profile||{};$('profile-policy').value=rules.initial_policy||'';$('profile-reserve').value=rules.reserve_floor??'';
+ for(const t of TECHS){for(const k of TECH_COSTS)$('tech-'+t+'-'+k).value=rules.technologies?.[t]?.[k]??'';$('tech-'+t+'-requires').value=rules.technologies?.[t]?.requires?.[0]||'';}
+ for(const k of ['profile-policy','profile-reserve',...TECH_IDS])$(k).disabled=!p.scenario.society;
+ $('raw').value=JSON.stringify(p.scenario,null,2);$('export').disabled=false;$('prepare-match').disabled=!!p.scenario.lineage||!!p.scenario.founding_choice;
+ const choice=p.founding_choice,sites=new Set(choice?.candidates||[]),note=$('choice-note');
+ note.hidden=!choice;note.textContent=choice?'Towns choose their own homes before the first season: '+choice.candidates.length+' candidate sites (green inner outline), up to '+choice.rounds+' founding rounds. Seat letters mark where each town arrives. Use the candidate brush to add or remove a site. This scenario runs in the live runner, not in a timed New match.':'';
+ const g=$('map'),homes=Object.fromEntries(Object.entries(p.foundings).map(([k,v])=>[v,k]));
+ g.style.gridTemplateColumns='repeat('+p.width+',26px)';
+ g.replaceChildren(...p.tiles.map((tile,i)=>{
+  const b=document.createElement('button'),seat=homes[tile.id];b.className=tile.terrain;b.dataset.tile=tile.id;
+  b.textContent=seat?seat.toUpperCase():{plains:'P',forest:'F',river:'R',ridge:'▲'}[tile.terrain]||'·';
+  if(seat)b.dataset.home=seat;
+  if(sites.has(tile.id))b.dataset.candidate='1';
+  b.setAttribute('aria-label',tile.id+' '+tile.terrain+(seat?' seat '+seat.toUpperCase()+(choice?' arrival':' founding'):'')+(sites.has(tile.id)?' founding candidate':''));b.title=tile.id+' '+tile.terrain;
+  b.tabIndex=i===0?0:-1;b.onclick=()=>brush(tile.id);b.onkeydown=e=>{
+   const next={ArrowLeft:tile.x>0?i-1:i,ArrowRight:tile.x<p.width-1?i+1:i,ArrowUp:i>=p.width?i-p.width:i,ArrowDown:i+p.width<p.tiles.length?i+p.width:i}[e.key];
+   if(next!==undefined){e.preventDefault();b.tabIndex=-1;g.children[next].tabIndex=0;g.children[next].focus();}
+  };return b;
+ }));
+ if(focus){const b=g.querySelector('[data-tile="'+focus+'"]');if(b){g.firstChild.tabIndex=-1;b.tabIndex=0;b.focus({preventScroll:true});}}
+ updateRoutes();preserve();
+}
+async function validate(d,focus,clearRoute=false){
+ const token=++rev;
+ try{const p=await api('/api/scenario/validate',d);if(token!==rev)return;if(clearRoute)routeTiles=[];render(p,focus);say('Studio engine accepted the draft. Original scenario unchanged.');}
+ catch(e){if(token===rev)say(e.message);}
+}
+function brush(tile){
+ if(!valid)return;
+ if(dirty||profileDirty){say('Apply your text and gameplay edits before painting the map.');return;}
+ const d=structuredClone(valid.scenario), mode=$('brush').value;
+ if(mode==='chart'||mode==='closure'){pickRoute(tile,mode);return;}
+ if(['a','b','c','d'].includes(mode)&&valid.founding_choice){say('Towns choose their own homes in this scenario, so it has no fixed seat starts. Untick “Towns choose their own homes” in the gameplay settings to place seats.');return;}
+ if(mode==='candidate'){
+  if(!valid.founding_choice){say('Turn on “Towns choose their own homes” in the gameplay settings first.');return;}
+  const sites=new Set(valid.founding_choice.candidates);if(!sites.delete(tile))sites.add(tile);
+  d.founding_choice={...d.founding_choice,candidate_set:'listed',candidates:[...sites].sort()};validate(d,tile);return;
+ }
+ if(['a','b','c','d'].includes(mode))d.founding_positions={...valid.foundings,[mode]:tile};
+ else{d.terrain_overrides={...(d.terrain_overrides||{})};if(mode==='restore')delete d.terrain_overrides[tile];else d.terrain_overrides[tile]=mode;}
+ validate(d,tile);
+}
+const renderSeat=t=>Object.entries(valid?.foundings||{}).find(([,v])=>v===t)?.[0];
+function adjacent(a,b){
+ const p=valid.tiles.find(t=>t.id===a),q=valid.tiles.find(t=>t.id===b);
+ return !!p&&!!q&&Math.abs(p.x-q.x)+Math.abs(p.y-q.y)===1;
+}
+function updateRoutes(){
+ if(!valid)return;
+ const d=valid.scenario, charts=d.economic_play?.public_land_charts||[], closures=d.route_disruptions||[];
+ const charted=new Set(charts.flatMap(c=>c.path)),pending=new Set(routeTiles);
+ for(const b of $('map').children){
+  b.toggleAttribute('data-chart',charted.has(b.dataset.tile));
+  b.toggleAttribute('data-route-pending',pending.has(b.dataset.tile));
+ }
+ $('route-info').textContent=routeTiles.length?'Selected: '+routeTiles.join(' → '):'No route selection.';
+ const list=$('existing-routes');list.replaceChildren();
+ function entry(text,remove){
+  const line=document.createElement('div');line.className='tools';const span=document.createElement('span');span.textContent=text;
+  const b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{if(dirty){say('Apply text edits first.');return;}const edit=structuredClone(d);remove(edit);validate(edit,null,true);};
+  b.setAttribute('aria-label','Remove '+text);line.append(span,b);list.append(line);
+ }
+ charts.forEach((c,i)=>entry('Chart '+c.parties.join(' ↔ ').toUpperCase()+' · '+c.path.length+' tiles',e=>e.economic_play.public_land_charts.splice(i,1)));
+ closures.forEach((c,i)=>entry('Closure round '+c.turn+' · '+c.edge,e=>e.route_disruptions.splice(i,1)));
+}
+function pickRoute(tile,mode){
+ const last=routeTiles.at(-1);
+ if(last===tile){routeTiles.pop();updateRoutes();return;}
+ if(routeTiles.includes(tile)||last&&!adjacent(last,tile)){say('Choose an adjacent tile that is not already selected.');return;}
+ if(mode==='chart'&&!routeTiles.length&&!renderSeat(tile)){say('Start a public chart at a founding seat.');return;}
+ if(mode==='closure'&&routeTiles.length>=2){say('A closure uses just two tiles. Clear the selection to start another.');return;}
+ if(routeTiles.length>=40){say('A public chart supports up to 40 tiles.');return;}
+ routeTiles.push(tile);updateRoutes();
+}
+$('brush').addEventListener('change',()=>{routeTiles=[];updateRoutes();});
+$('clear-route').onclick=()=>{routeTiles=[];updateRoutes();};
+$('apply-route').onclick=()=>{
+ if(!valid||dirty){say('Apply pending text edits first.');return;}
+ const d=structuredClone(valid.scenario),mode=$('brush').value;
+ if(mode==='chart'&&routeTiles.length>=2){
+  const a=renderSeat(routeTiles[0]),b=renderSeat(routeTiles.at(-1));
+  if(!a||!b||a===b){say('End a public chart at a different founding seat.');return;}
+  d.economic_play ||= {};d.economic_play.public_land_charts ||= [];
+  const rest=d.economic_play.public_land_charts.filter(c=>!c.parties.includes(a)||!c.parties.includes(b));
+  d.economic_play.public_land_charts=[...rest,{parties:[a,b],path:[...routeTiles]}];
+ }else if(mode==='closure'&&routeTiles.length===2){
+  d.route_disruptions ||= [];
+  d.route_disruptions.push({turn:$('closure-turn').valueAsNumber,edge:[...routeTiles].sort().join('@')});
+ }else{say('Select a complete chart or the two ends of a closure.');return;}
+ validate(d,null,true);
+};
+$('load-base').onclick=async()=>{if(valid&&!confirm('Replace the browser draft with this base? Export anything you want to keep first.'))return;const token=++rev;try{const p=await api('/api/scenario/base',$('base').value);if(token===rev){routeTiles=[];render(p);say('Loaded a fresh draft.');}}catch(e){if(token===rev)say(e.message);}};
+const acceptedJson=()=>JSON.stringify(valid?.scenario,null,2);
+function applyText(d){const number=x=>x.trim()?Number(x):null,list=v=>v.trim()?v.split(',').map(number):[];
+ Object.assign(d,{title:$('title').value,seed:$('seed').valueAsNumber,turns:$('turns').valueAsNumber,drought_turns:list($('drought').value)});
+ d.founding=Object.fromEntries(STOCKS.map(k=>[k,$('founding-'+k).valueAsNumber]));
+ d.names=Object.fromEntries(SEAT_IDS.map(s=>[s,$('name-'+s).value.trim()]));
+ if(d.finance)d.credit_freeze_turns=list($('credit-freezes').value);
+ const floors=$('price-floors').value.trim();
+ if(floors)d.price_shocks=floors.split(',').map(x=>{const [turn,price,...rest]=x.split(':');return {turn:number(turn||''),min_price:rest.length?null:number(price||'')};});else delete d.price_shocks;
+ if(d.society){
+  const rules={...(d.rule_profile||{})},techs={};
+  if($('profile-policy').value)rules.initial_policy=$('profile-policy').value;else delete rules.initial_policy;
+  if($('profile-reserve').value.trim())rules.reserve_floor=Number($('profile-reserve').value);else delete rules.reserve_floor;
+  for(const t of TECHS){const v={...(rules.technologies?.[t]||{})};
+   for(const k of TECH_COSTS){const x=$('tech-'+t+'-'+k).value.trim();if(x)v[k]=Number(x);else delete v[k];}
+   const first=$('tech-'+t+'-requires').value;
+   // "Nothing" leaves an explicit empty list as it is, so applying another field never rewrites the scenario.
+   if(first)v.requires=[first];else if(!(Array.isArray(v.requires)&&!v.requires.length))delete v.requires;
+   if(Object.keys(v).length)techs[t]=v;}
+  if(Object.keys(techs).length)rules.technologies=techs;else delete rules.technologies;
+  if(Object.keys(rules).length||'rule_profile' in d)d.rule_profile=rules;
+ }
+}
+function applySettings(d){
+ for(const k of Object.keys(profiles)){
+  if(k in nestedProfiles){
+   const [section,option]=nestedProfiles[k];
+   if(section==='founding_choice'&&!$('founding_choice').checked)continue; // switched off together with the founding choice
+   if($(k).checked&&!d[section]){say('Choose a base with '+section+' before enabling '+profiles[k]+'.');return false;}
+   if(d[section]&&($(k).checked||option in d[section]))d[section][option]=$(k).checked;
+  }
+  else if(k==='town_services'&&$(k).checked)d[k]={fault_turns:faultsInput.value.trim()?faultsInput.value.split(',').map(x=>x.trim()?Number(x):null):[]};
+  else if(k==='founding_choice'){
+   if(!$(k).checked){delete d[k];continue;}
+   const choice={...(d[k]||{version:1})};
+   if(roundsInput.value.trim())choice.rounds=Number(roundsInput.value);else delete choice.rounds;
+   if(orderSelect.value==='seeded')choice.candidate_order='seeded';else delete choice.candidate_order;
+   d[k]=choice;
+  }
+  else if($(k).checked)d[k]=k==='ecology_authority'?'equal_charts':k==='resource_extraction_order'?'mirrored_study_v1':k==='affordance_profile'?Number(choiceSelect.value):k.endsWith('_profile')||versionOne.has(k)?1:true;else delete d[k];
+ }
+ if(mailInput.value.trim())d.mail_window=Number(mailInput.value);else delete d.mail_window;
+ return true;
+}
+// Each button applies its own kind of edit, and any gameplay settings still pending go with it, so nothing is left stuck.
+function raw(){let d;try{d=JSON.parse($('raw').value);}catch(e){say('Invalid JSON: '+e.message);return;}if(profileDirty&&!applySettings(d))return;validate(d);}
+function fields(){if(!valid)return;const d=structuredClone(valid.scenario);applyText(d);if(profileDirty&&!applySettings(d))return;validate(d);}
+$('validate').onclick=()=>$('raw').value===acceptedJson()?fields():raw();
+$('apply-fields').onclick=fields;$('apply-starts').onclick=fields;$('apply-profile-fields').onclick=fields;$('apply-raw').onclick=raw;
+$('seed-droughts').onclick=async()=>{
+ if(!valid||dirty){say('Apply pending text edits first.');return;}
+ const token=++rev,q={scenario:valid.scenario,merge:$('drought-merge').checked};
+ for(const k of ['first','last','count','seed'])q[k]=$('drought-'+k).valueAsNumber;
+ try{const p=await api('/api/scenario/seed-droughts',q);if(token===rev){render(p);say('Generated and validated drought rounds: '+p.generated_droughts.join(', '));}}
+ catch(e){if(token===rev)say(e.message);}
+};
+
+$('apply-profiles').onclick=()=>{if(!valid)return;
+ let d;
+ if(dirty&&$('raw').value!==acceptedJson()){try{d=JSON.parse($('raw').value);}catch(e){say('Invalid JSON: '+e.message);return;}}
+ else{d=structuredClone(valid.scenario);if(dirty)applyText(d);}
+ changedProfiles();if(applySettings(d))validate(d);
+};
+for(const k of TEXT_FIELDS)$(k).addEventListener('input',()=>{mark();preserve()});
+$('export').onclick=()=>{if(valid&&!dirty&&!profileDirty)download(valid.scenario,'founding-lines-scenario.json')};
+$('prepare-match').onclick=async()=>{if(!valid||dirty||profileDirty)return;const token=rev;try{const s=await api('/api/scenario/register',valid.scenario);if(token===rev&&!dirty)location.assign('/?scenario='+encodeURIComponent(s.file));}catch(e){say(e.message);}};
+$('import').onchange=async()=>{const f=$('import').files[0];if(!f)return;if(valid&&!confirm(dirty||profileDirty?'Discard the pending edits and replace the browser draft with this file?':'Replace the browser draft with this file? Export anything you want to keep first.')){$('import').value='';return;}try{if(f.size>131072)throw Error('Scenario file exceeds the Studio editor limit');await validate(JSON.parse(await f.text()),null,true);}catch(e){say(e.message)}finally{$('import').value=''}};
+function clearFork(){
+ forkRevision++;forked=null;forkPlan=null;$('export-fork').disabled=true;$('export-fork-plan').disabled=true;$('lineage').textContent='';
+ $('lineage-view').hidden=true;$('lineage-view').tBodies[0].replaceChildren();
+}
+function showLineage(parent,p){
+ // What the fork keeps from its parent and what it changes. Text only; the file's own words are never read as markup.
+ const body=$('lineage-view').tBodies[0],rows=[
+  ['Parent',String(parent.scenario?.title??'untitled')+' · '+parent.turns.length+' rounds played'],
+  ['Parent replay',p.lineage.parent_replay],['Parent scenario',p.lineage.parent_scenario],
+  ['Branches after round',p.lineage.committed_turn+' of '+p.scenario.turns+' · '+p.inherited_rounds+' rounds kept unchanged'],
+  ['Checkpoint at that round',p.lineage.parent_checkpoint],['Fork scenario',p.fork_plan.scenario_sha256],
+  ...Object.keys(FUTURE_FIELDS).map(key=>{const was=scheduleText(key,parent.scenario?.[key]),now=scheduleText(key,p.scenario[key]);
+   return [FUTURE_NAMES[key],was===now?now+' (unchanged)':'parent '+was+' → fork '+now];}),
+ ];
+ body.replaceChildren(...rows.map(([name,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+  th.scope='row';th.textContent=name;td.textContent=value;tr.append(th,td);return tr;}));
+ $('lineage-view').hidden=false;
+}
+for(const k of ['parent','ancestor','future'])$(k).addEventListener('input',clearFork);
+// A fork's future schedules as fields. The JSON box stays the single source that is verified and saved.
+const FUTURE_FIELDS={drought_turns:'droughts',credit_freeze_turns:'freezes',price_shocks:'floors',route_disruptions:'closures'},FORK_KEY='founding-lines.studio-fork-inputs.v1';
+const FUTURE_NAMES={drought_turns:'Droughts',credit_freeze_turns:'Credit freezes',price_shocks:'Price floors',route_disruptions:'Route closures'};
+function scheduleText(key,list){
+ if(!Array.isArray(list)||!list.length)return 'none';
+ return list.map(x=>key==='price_shocks'?(x?.turn+':'+x?.min_price):key==='route_disruptions'?(x?.turn+':'+x?.edge):x).join(', ');
+}
+let futureSync=false;
+function saveForkInputs(){try{localStorage.setItem(FORK_KEY,JSON.stringify({turn:$('ancestor').value,future:$('future').value}));}catch{}}
+function futureFromFields(){
+ const d={};
+ for(const [key,id] of Object.entries(FUTURE_FIELDS)){
+  if(!$('future-'+id+'-on').checked)continue;
+  d[key]=$('future-'+id).value.split(',').map(x=>x.trim()).filter(Boolean).map(x=>{
+   if(key==='route_disruptions'){
+    // round:tile@tile. The two tile IDs are put in the engine's order, so either way round is accepted.
+    const at=x.indexOf(':'),ends=(at<0?'':x.slice(at+1)).split('@').map(t=>t.trim());
+    return {turn:Number(at<0?x:x.slice(0,at)),edge:ends.length===2?ends.sort().join('@'):ends.join('@')};
+   }
+   if(key!=='price_shocks')return Number(x);
+   const [turn,price,...rest]=x.split(':');return {turn:Number(turn),min_price:rest.length||price===undefined||!price.trim()?null:Number(price)};});
+ }
+ futureSync=true;$('future').value=JSON.stringify(d,null,2);$('future').dispatchEvent(new Event('input'));futureSync=false;
+}
+function futureToFields(){
+ let d;try{d=JSON.parse($('future').value);}catch{return;}
+ if(!d||typeof d!=='object'||Array.isArray(d))return;
+ for(const [key,id] of Object.entries(FUTURE_FIELDS)){
+  const on=Array.isArray(d[key]);$('future-'+id+'-on').checked=on;$('future-'+id).disabled=!on;
+  $('future-'+id).value=on&&d[key].length?scheduleText(key,d[key]):'';
+ }
+}
+for(const id of Object.values(FUTURE_FIELDS)){
+ $('future-'+id+'-on').addEventListener('input',()=>{$('future-'+id).disabled=!$('future-'+id+'-on').checked;futureFromFields();});
+ $('future-'+id).addEventListener('input',futureFromFields);
+}
+$('future').addEventListener('input',()=>{if(!futureSync)futureToFields();saveForkInputs();});
+$('ancestor').addEventListener('input',saveForkInputs);
+try{const f=JSON.parse(localStorage.getItem(FORK_KEY));if(f&&typeof f.future==='string'&&f.future.length<=32768){$('future').value=f.future;if(/^[0-9]{1,3}$/.test(f.turn))$('ancestor').value=f.turn;}}catch{}
+futureToFields();
+async function verifyFork(imported=null){
+ clearFork();const turn=forkRevision,file=$('parent').files[0];
+ try{
+  if(!file||file.size>63*1024*1024)throw Error('Choose an exact replay smaller than 63 MiB.');
+  const parent=JSON.parse(await file.text());
+  if(turn!==forkRevision)return;
+  const input=imported===null?{parent,turn:$('ancestor').valueAsNumber,future:JSON.parse($('future').value)}:{parent,plan:imported};
+  const p=await api('/api/scenario/fork',input);
+  if(turn!==forkRevision)return;
+  forked=p.scenario;forkPlan=p.fork_plan;
+  if(imported!==null){
+   $('ancestor').value=String(forkPlan.turn);$('future').value=JSON.stringify(forkPlan.future,null,2);futureToFields();saveForkInputs();nativeUnselect();
+  }
+  $('export-fork').disabled=false;$('export-fork-plan').disabled=false;
+  $('lineage').textContent='Verified '+p.inherited_rounds+' unchanged rounds; parent '+p.lineage.parent_replay.slice(0,12)+
+   ', checkpoint '+p.lineage.parent_checkpoint.slice(0,12)+'. '+p.continuation+'.';
+  showLineage(parent,p);
+  say(imported===null?'Fork verified. No match started.':'Saved plan reopened and verified. No match started.');
+ }catch(e){if(turn===forkRevision)say(e.message);}
+}
+$('fork').onclick=()=>verifyFork();
+$('export-fork').onclick=()=>{if(forked)download(forked,'founding-lines-fork.json')};
+$('export-fork-plan').onclick=()=>{if(forkPlan)download(forkPlan,'founding-lines-fork-plan.json')};
+$('import-fork-plan').onchange=async()=>{
+ const el=$('import-fork-plan'),file=el.files[0];if(!file)return;
+ clearFork();const turn=forkRevision;
+ try{
+  if(file.size>32768)throw Error('Saved fork plan must be smaller than 32 KiB.');
+  const plan=JSON.parse(await file.text());
+  if(!plan||typeof plan!=='object'||Array.isArray(plan))throw Error('Invalid saved fork plan.');
+  if(turn===forkRevision)await verifyFork(plan);
+ }catch(e){if(turn===forkRevision)say(e.message);}
+ finally{if(el.files[0]===file)el.value='';}
+};
+const NATIVE_KEY='founding-lines.studio-fork-run.v1';
+let nativeAvailable=false,nativeRun=null,nativeBusy=false,nativeRevision=0,nativeTimer=null;
+function nativeButtons(){
+ const live=nativeRun&&$('native-run').value===nativeRun.run;
+ $('native-prepare').disabled=!nativeAvailable||nativeBusy;
+ $('native-open').disabled=!nativeAvailable||nativeBusy;
+ $('native-start').disabled=!live||nativeBusy||!nativeRun.can_start;
+ $('native-resume').disabled=!live||nativeBusy||!nativeRun.can_resume;
+ $('native-private').disabled=!live||nativeBusy||!nativeRun.can_download;
+ $('native-redacted').disabled=$('native-private').disabled;
+}
+function nativeRender(run){
+ nativeRun=run;$('native-run').value=run.run;
+ try{localStorage.setItem(NATIVE_KEY,run.run)}catch{}
+ $('native-state').textContent=run.status+'. '+run.inherited_rounds+' unchanged rounds, '+run.new_committed_rounds+
+  ' new committed. New clock: '+run.duration_seconds+'s, '+run.cadence_seconds+'s per window. Parent '+
+  run.parent_replay_sha256.slice(0,12)+', checkpoint '+run.parent_checkpoint_sha256.slice(0,12)+
+  '. New code era ('+run.source_changes_count+' source differences). Seats: '+Object.values(run.models).join(' / ')+'.';
+ nativeButtons();clearTimeout(nativeTimer);
+ if(run.status==='running')nativeTimer=setTimeout(()=>nativeOpen(run.run),2000);
+}
+async function nativeOpen(id){
+ const token=++nativeRevision;
+ try{const result=await api('/api/timed-fork/status',{run:id});
+  if(token===nativeRevision)nativeRender(result);
+ }catch(e){if(token===nativeRevision){$('native-state').textContent=e.message;nativeButtons();}}
+}
+function nativeUnselect(){
+ nativeRevision++;nativeRun=null;clearTimeout(nativeTimer);nativeButtons();
+ $('native-state').textContent='No saved pin selected. Changing this draft does not change an existing pin.';
+}
+$('native-run').oninput=nativeUnselect;
+for(const id of ['parent','ancestor','future','native-seconds','native-cadence'])$(id).addEventListener('input',nativeUnselect);
+$('native-open').onclick=()=>nativeOpen($('native-run').value.trim());
+$('native-prepare').onclick=async()=>{
+ const f=$('parent').files[0];if(!f||f.size>64*1024*1024){$('native-state').textContent='Choose the exact replay file (up to 64 MiB).';return;}
+ clearTimeout(nativeTimer); const token=++nativeRevision;
+ nativeBusy=true;nativeRun=null;nativeButtons();$('native-state').textContent='Verifying exact archive and installed local weights; no models running…';
+ try{
+  const metadata=JSON.stringify({turn:$('ancestor').valueAsNumber,future:JSON.parse($('future').value),
+      seconds:$('native-seconds').valueAsNumber,cadence:$('native-cadence').valueAsNumber});
+  const r=await fetch('/api/timed-fork/prepare',{method:'POST',headers:{'Content-Type':'application/octet-stream',
+       'X-Founding-Lines-Fork':encodeURIComponent(metadata)},body:f});
+  const d=await r.json();if(!r.ok)throw Error(d.error||'Studio refused to pin this fork');
+  if(token===nativeRevision)nativeRender(d);
+ }catch(e){if(token===nativeRevision)$('native-state').textContent=e.message;}
+ finally{nativeBusy=false;nativeButtons();}
+};
+for(const kind of ['start','resume']){
+ $('native-'+kind).onclick=async()=>{
+  if(!nativeRun||nativeBusy||!confirm((kind==='resume'?'Resume':'Start')+' this '+nativeRun.duration_seconds+
+   's timed child after inherited round '+nativeRun.inherited_rounds+', parent '+nativeRun.parent_replay_sha256.slice(0,12)+
+   ', using only the installed local models?'))return;
+  const token=++nativeRevision;clearTimeout(nativeTimer);
+  nativeBusy=true;nativeButtons();$('native-state').textContent='Rechecking saved source and weight pins…';
+  try{
+   const run=await api('/api/timed-fork/'+kind,{run:nativeRun.run,challenge:nativeRun.challenge,confirmed:true});
+   if(token===nativeRevision)nativeRender(run);
+  }catch(e){if(token===nativeRevision)$('native-state').textContent=e.message;}
+  finally{nativeBusy=false;nativeButtons();}
+ };
+}
+for(const [id,classification] of [['private','private-exact'],['redacted','public-map-only']]){
+ $('native-'+id).onclick=async()=>{
+  if(!nativeRun||nativeBusy||!confirm(id==='private'?'Download the exact private parent and child replay, including all model perspectives? Keep this ZIP private.':'Download the map-only redacted replay?'))return;
+  nativeBusy=true;nativeButtons();
+  try{
+   const r=await fetch('/api/timed-fork/artifact',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run:nativeRun.run,challenge:nativeRun.challenge,confirmed:true,classification})});
+   if(!r.ok)throw Error((await r.json()).error||'Could not verify the requested artifact');
+   const url=URL.createObjectURL(await r.blob());const link=document.createElement('a');link.href=url;
+   link.download=id==='private'?'founding-lines-fork-PRIVATE-exact.zip':'founding-lines-fork-map-only.json';
+   link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(e){$('native-state').textContent=e.message;}
+  finally{nativeBusy=false;nativeButtons();}
+ };
+}
+(async()=>{
+ try{
+  nativeAvailable=(await api('/api/status')).can_launch_short_fork===true;
+  $('native-access').textContent=nativeAvailable?'Local launch enabled. No hosted model calls.':'Preflight panel only. Local timed launch requires the Studio operator panel started with launch enabled.';
+  nativeButtons();
+  const saved=localStorage.getItem(NATIVE_KEY);if(nativeAvailable&&saved){$('native-run').value=saved;await nativeOpen(saved);}
+ }catch(e){$('native-access').textContent='Unable to check local fork availability.';}
+})();
+(async()=>{try{
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY));}catch{}
+ const p=saved?.scenario ? await api('/api/scenario/validate',saved.scenario) : await api('/api/scenario/base');render(p);
+ if(saved?.dirty){for(const [k,v] of Object.entries(saved.fields||{}))if($(k))$(k).value=v;mark();preserve();}
+ if(saved?.profileDirty&&saved.settings){
+  for(const [k,v] of Object.entries(saved.settings.checks||{}))if(k in profiles)$(k).checked=!!v;
+  for(const k of SETTING_VALUES)if(k in (saved.settings.values||{}))$(k).value=saved.settings.values[k];
+  choiceSelect.disabled=!$('affordance_profile').checked;faultsInput.disabled=!$('town_services').checked;choiceControls();changedProfiles();
+ }
+ if(!dirty&&!profileDirty)say('Studio editor is ready.');
+ }catch(e){say(e.message);}})();
+</script></body></html>

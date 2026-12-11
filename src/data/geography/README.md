@@ -1,0 +1,13 @@
+# Illustrative coast profile and separate fictional freight
+
+**Made with Natural Earth.** This regional illustration uses the Natural Earth 1:110m Land layer from the repository's v5.1.2 pin. The layer is public domain. See the [publisher landing page](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), [terms](https://www.naturalearthdata.com/about/terms-of-use/), and provenance.json for the exact source commit, UTC retrieval, and SHA-256 values. The landing page displayed an older release label and its linked WordPress artifact returned HTTP 500 when checked. We used the successful official repository GeoJSON; the official S3 alternate was verified separately but not used to create the sample.
+
+The file iceland-land.geojson is a selection of one unchanged polygon fully inside the illustrative region. It is not a general-purpose shape-clipping tool. The 32×20 illustrative grid was independently rasterized from the original full GeoJSON and the selective sample; the profiles matched exactly. The file iceland-profile.json contains equirectangular cell-center classifications, square coordinates and a shoreline marker. The "plains" class here is only a placeholder for land, not a claim about ecology or elevation. The "sea" class here means outside the source land polygon; the importer cannot distinguish ocean from inland water without a trusted extra layer. Grid SHA-256 covers the profile except the separately listed source hash and the grid hash itself. Expect no navigation accuracy or historical calibration.
+
+Regenerate from repository root:
+
+    python3 geography.py data/geography/iceland-land.geojson /tmp/iceland-profile.json --bbox -27 62 -11 68 --width 32 --height 20
+    cmp /tmp/iceland-profile.json data/geography/iceland-profile.json
+    python3 -m unittest discover -s tests -p 'test_geography.py'
+
+The file freight-basin.json is **separate fictional geography**. It tests an opt-in route quote over recorded roads, direction-marked river reaches and adjacent sea cells. Transfers require an open authored port on land with an adjacent usable berth. Route costs vary by season and road terrain; winter closes river freight and raises overland/sea costs. A returned steps list has route IDs, endpoints, mode and duration. Closing an edge can force rerouting or cause an unavailable route. Give quote explicit known tile, edge and port IDs for a perspective-safe quote. There is no connection to hypothetical travel on Iceland, unit movement, shipment simulation, port building, or the current Riven Vale run. The adapter can later freeze the quoted steps when committing cargo; this standalone module does not change or replace the live runner.

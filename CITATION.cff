@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this public research prototype and its technical report."
+title: "Founding Lines: A Replayable Environment for Inspecting Language-Model Decisions"
+type: software
+authors:
+  - family-names: Verma
+    given-names: Vansh
+version: 1.0.0
+date-released: 2026-12-11
+url: "https://github.com/vanshverma0401-wq/founding-lines"
+repository-code: "https://github.com/vanshverma0401-wq/founding-lines"
+abstract: "A fictional strategy environment with deterministic replay, inspectable decisions, authored mechanics demonstrations and explicit limits on exploratory model claims. Developed collaboratively with AI assistance."
+license: MIT

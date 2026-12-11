@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Says and does · Founding Lines</title>
+<style>
+:root{color-scheme:dark;--gold:#eccc91;--paper:#ece6d9;--muted:#b3c5ba;--border:#4e6158;--surface:#1b2924;--base:#14201c;--refused:#dc3c3d;
+--t-food:#338ced;--t-growth_housing:#e76624;--t-expansion:#00a888;--t-trade:#d28e05;--t-defence_conflict:#e24d8b;--t-diplomacy:#0aac23;--t-knowledge_culture:#9887ef;--t-welfare:#eb6263;--t-infrastructure:#338ced;--t-other:#8a948f;--t-unmapped:#8a948f;--t-nothing_chosen:transparent}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;line-height:1.5;background:var(--base);color:var(--paper);margin:0}
+main{max-width:1260px;padding:20px clamp(14px,5vw,64px) 50px;margin:auto}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:4px 0}h2{font-family:Georgia,serif;margin:0 0 6px}h3{margin:14px 0 4px;font-size:1rem}
+.cap{color:var(--gold);text-transform:uppercase;font-size:.72rem;letter-spacing:.19em;font-weight:bold}p,dd,li{color:var(--muted)}
+section{background:var(--surface);border:1px solid var(--border);padding:16px;border-radius:8px;margin-top:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:13px;align-items:flex-end}label{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
+input,select,button{background:#15211d;border:1px solid var(--border);border-radius:5px;font:inherit;color:var(--paper);max-width:100%;padding:6px}button{cursor:pointer}
+label.inline{flex-direction:row;align-items:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{padding:5px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.notice{border-left:4px solid var(--gold);padding-left:10px;color:var(--paper)}[hidden]{display:none!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px;padding:0;list-style:none}.legend li{display:flex;align-items:center;gap:6px;color:var(--paper);font-size:.85rem}
+.chip{display:inline-flex;width:20px;height:20px;border-radius:4px;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#0b1210;flex:none}
+.strip{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 12px}
+.cell{width:22px;height:22px;padding:0;border-radius:4px;border:0;font-size:.72rem;font-weight:700;color:#0b1210;position:relative;line-height:22px;text-align:center}
+.cell[data-theme=nothing_chosen],.chip[data-theme=nothing_chosen]{background:transparent;box-shadow:inset 0 0 0 1px #6b7a73;color:var(--muted)}
+.cell[data-theme=infrastructure],.chip[data-theme=infrastructure]{background-image:repeating-linear-gradient(45deg,rgba(11,18,16,.55) 0 2px,transparent 2px 6px)}
+.cell.notmodel,.chip.notmodel{background:repeating-linear-gradient(135deg,#3b4843 0 3px,#26332e 3px 6px)!important;color:var(--muted);box-shadow:none}
+.cell.refused,.chip.refused{box-shadow:0 0 0 2px var(--refused)}
+.cell.refused::after,.chip.refused::after{content:'✕';position:absolute;top:-7px;right:-5px;font-size:9px;line-height:11px;width:11px;height:11px;border-radius:50%;background:var(--refused);color:#fff}
+.chip.refused{position:relative}
+.cell.tick::before,.chip.tick::before{content:'';position:absolute;left:3px;right:3px;bottom:-3px;height:2px;background:var(--gold);border-radius:1px}.chip.tick{position:relative}
+.cell.dim{opacity:.22}.cell[aria-pressed=true]{outline:2px solid var(--paper);outline-offset:1px}
+.seathead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.seathead strong{color:var(--paper)}.seathead span{color:var(--muted);font-size:.85rem}
+#detail{border:1px solid var(--border);border-radius:6px;padding:10px 12px;background:#15211d;min-height:4em}#detail dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0}#detail dt{color:var(--gold);font-size:.8rem}#detail dd{margin:0;overflow-wrap:anywhere}
+.quote{color:var(--paper);white-space:pre-wrap}
+.multiples{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.panel{border:1px solid var(--border);border-radius:6px;padding:8px}.panel h3{margin:0 0 2px;display:flex;gap:6px;align-items:center}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font-size:10px;font-family:system-ui,sans-serif}
+.grid line{stroke:#33433c;stroke-width:1}
+#tip{position:fixed;pointer-events:none;background:#0d1512;border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:.8rem;max-width:280px;z-index:5;color:var(--paper)}#tip b{font-size:.95rem}
+.key{display:inline-block;width:18px;height:0;border-top:2px solid var(--paper);vertical-align:middle;margin-right:4px}.key.dash{border-top-style:dashed}
+.bar{height:12px;background:#338ced;border-radius:0 4px 4px 0;min-width:1px}.barcell{min-width:120px}
+.stack{display:flex;gap:2px;height:22px;margin:2px 0 6px;max-width:640px}.seg{height:100%;border-radius:0;min-width:2px;font-size:.7rem;font-weight:700;color:#0b1210;text-align:center;line-height:22px;overflow:hidden;border:0;padding:0}
+.seg:first-child{border-radius:4px 0 0 4px}.seg:last-child{border-radius:0 4px 4px 0}.seg:only-child{border-radius:4px}
+.stacklabel{font-size:.85rem;color:var(--paper)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--gold)}
+@media(max-width:470px){main{padding:12px 10px 40px}section{padding:10px}fieldset{flex-direction:column;align-items:stretch}fieldset select,fieldset input{width:100%}th,td{padding:4px 5px;font-size:.82rem}#detail dl{grid-template-columns:1fr}.multiples{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.cell,.chip,.seg{forced-color-adjust:none;border:1px solid CanvasText}}
+</style></head><body><main>
+<div class="cap">Founding Lines · research tools</div><h1>What players say and do</h1>
+<p>Open a report written by <code>mind_report.py</code>. It sets each seat's public priority and statement beside the order it chose and what happened to that order. Nothing is uploaded: the file is read in this page only.</p>
+<p class="notice"><strong>Interpretation layer.</strong> Theme tags come from a fixed keyword table applied to the players' text, and from a fixed order-to-theme table. A tag means a topic is mentioned, not that the player favours it, and the text is what the player chose to write, not hidden reasoning. Only accepted model decisions count as model behaviour; scripted, fallback, inactive and manual turns are shown hatched and never credited to a model. Descriptive only: one replay is one game, not a ranking or a causal result.</p>
+<section aria-labelledby="controls-h"><h2 id="controls-h" class="cap">Report</h2>
+<fieldset aria-label="Report controls"><label>Report JSON<input id="file" type="file" accept=".json,application/json"></label>
+<label>Recording<select id="run" disabled></select></label>
+<label>Seat<select id="seat"><option value="all">All seats</option><option value="a">A</option><option value="b">B</option><option value="c">C</option><option value="d">D</option></select></label>
+<label>Highlight rounds<select id="focus"><option value="">Every round</option><option value="match">Order theme mentioned</option><option value="mismatch">Order theme not mentioned</option><option value="broad_only">Mentioned only in the broad reading</option><option value="no_stated_theme">No tagged theme in text</option><option value="refused">Refused orders</option><option value="nothing_chosen">Nothing chosen</option><option value="notmodel">Not model behaviour</option></select></label></fieldset>
+<p id="status" class="notice" aria-live="polite">No report loaded.</p><div id="runinfo"></div><p id="runnotice" class="notice" hidden></p></section>
+
+<section aria-labelledby="time-h" id="s-time" hidden><h2 id="time-h">Each player, round by round</h2>
+<p>Each square is one round: its colour and letter give the theme of the chosen order. Use Tab to reach a seat, then the arrow keys to move between rounds (Up and Down change seat, Home and End jump to the ends). The selected round's text and outcome appear below.</p>
+<ul class="legend" id="legend-themes" aria-label="Order themes"></ul>
+<ul class="legend" aria-label="Outcome markers"><li><span class="chip refused" data-theme="other" style="background:var(--t-other)" aria-hidden="true">O</span>Refused by the engine (red ring and ✕)</li><li><span class="chip notmodel" aria-hidden="true">–</span>Not model behaviour (scripted, fallback, inactive, manual, or not accepted)</li><li><span class="chip tick" data-theme="nothing_chosen" aria-hidden="true">·</span>Gold underline: every tenth round</li></ul>
+<div id="strips"></div>
+<h3 id="detail-h">Selected round</h3><div id="detail" aria-live="polite" aria-labelledby="detail-h"><p>Select a round.</p></div></section>
+
+<section aria-labelledby="share-h" id="s-share" hidden><h2 id="share-h">Theme share over time</h2>
+<p><span class="key"></span>share of model decisions whose order has this theme &nbsp; <span class="key dash"></span>share whose text mentions it (text can mention several themes). Each point is one bin of rounds; hover for values, or open the table view.</p>
+<p id="share-note"></p><div class="multiples" id="multiples"></div>
+<details><summary>Table view</summary><div class="scroll"><table id="share-table"></table></div></details></section>
+
+<section aria-labelledby="says-h" id="s-says" hidden><h2 id="says-h">Says versus does</h2>
+<p>A decision <em>matches</em> when its order's theme is among the themes its text mentions. The agreement rate is matches out of matches plus mismatches; rounds with no tagged text, no order, or an order outside the nine themes are counted but left out of the rate.</p>
+<p>Two readings use the same denominator. <strong>Strict:</strong> each order has one theme, so a food offer is trade. <strong>Broad:</strong> a barter order (offer, pledge or counter-offer of food or timber, or accepting a food or timber offer) also matches when the text names food, because every barter swaps food for timber. It matches the topic, not the direction: a food offer sends food away, yet it matches text asking for more food. Other orders that move food keep one theme in both readings. The counts columns and the matrix use the strict reading.</p>
+<div class="scroll"><table id="says-table"></table></div>
+<h3>By writing script</h3><p>The keyword tables cover English and Chinese. Rates by script show how much the text language affects coverage.</p>
+<div class="scroll"><table id="script-table"></table></div>
+<h3>Stated theme against chosen order theme</h3><p>Model decisions with an order only. A decision whose text mentions two themes counts once in each of those rows.</p>
+<div class="scroll"><table id="matrix"></table></div></section>
+
+<section aria-labelledby="ladder-h" id="s-ladder" hidden><h2 id="ladder-h">Follow-through by order kind</h2>
+<p><strong>Shown</strong>: model decision rounds where the order was available with a listed target. <strong>Completed</strong>: no refusal recorded that round (not proof of a lasting effect). <strong>Chain</strong> columns come from the decision-chain audit, for the orders it tracks, only when the replay reproduces exactly; <em>right_censored</em> means still open at the last round.</p>
+<p id="chain-note"></p><label class="inline"><input type="checkbox" id="never"> Also list orders that were shown but never chosen</label>
+<div class="scroll"><table id="ladder"></table></div></section>
+
+<section aria-labelledby="shock-h" id="s-shock" hidden><h2 id="shock-h">Reactions to shocks</h2>
+<p>Orders in the 3 decision rounds before a shock became visible to the seat, against the round it became visible and the next 2. A drought is visible in its own round; an event becomes visible the round after it. Windows can be cut short at the ends of the game and can overlap other shocks, so a change here is not evidence that the shock caused it.</p>
+<div id="shock-summary"></div>
+<details><summary>Every shock</summary><div class="scroll"><table id="shock-table"></table></div></details></section>
+
+<section aria-labelledby="def-h" id="s-def" hidden><h2 id="def-h">Definitions and tables</h2><dl id="defs"></dl>
+<details><summary>Keyword and order-to-theme tables</summary><p id="matching"></p><p id="revisions"></p><div class="scroll"><table id="kw-table"></table></div><div class="scroll"><table id="order-table"></table></div></details></section>
+<div id="tip" role="tooltip" hidden></div>
+</main><script>
+'use strict';
+const SCHEMA='founding-lines/mind-report/1';
+const SEATS=['a','b','c','d'];
+const THEMES=['food','growth_housing','expansion','trade','defence_conflict','diplomacy','knowledge_culture','welfare','infrastructure'];
+const ALL=[...THEMES,'other','unmapped','nothing_chosen'];
+const CODE={food:'F',growth_housing:'G',expansion:'E',trade:'T',defence_conflict:'C',diplomacy:'D',knowledge_culture:'K',welfare:'W',infrastructure:'I',other:'O',unmapped:'?',nothing_chosen:'·'};
+const LABEL={food:'Food',growth_housing:'Growth and housing',expansion:'Expansion',trade:'Trade',defence_conflict:'Defence and conflict',diplomacy:'Diplomacy',knowledge_culture:'Knowledge and culture',welfare:'Welfare',infrastructure:'Infrastructure',other:'Other',unmapped:'Not in table',nothing_chosen:'Nothing chosen',no_stated_theme:'No tagged theme'};
+const AGREE={match:'Order theme mentioned',mismatch:'Order theme not mentioned',no_stated_theme:'No tagged theme in text',order_outside_themes:'Order outside the nine themes',nothing_chosen:'No order chosen'};
+const RAMP=['#0e3d7e','#0f4a96','#1757ac','#1b64be','#2370cd','#338ced','#519ced','#84b9f3'];
+const $=id=>document.getElementById(id);
+let report=null,run=null,selected=null;
+const isObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const txt=(x,max=600)=>typeof x==='string'?x.slice(0,max):'';
+const nat=x=>Number.isInteger(x)&&x>=0?x:0;
+const theme=x=>ALL.includes(x)?x:'unmapped';
+const pct=x=>typeof x==='number'&&isFinite(x)?(100*x).toFixed((x>0&&x<0.1)||(x>0.99&&x<1)?1:0)+'%':'—';
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v===undefined||v===null)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,String(v));}for(const k of kids)if(k!==null&&k!==undefined&&k!==false)e.append(k);return e;}
+const NS='http://www.w3.org/2000/svg';
+function sv(tag,attrs){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs||{}))e.setAttribute(k,String(v));return e;}
+function chip(t,extra){const c=el('span',{class:'chip'+(extra?' '+extra:''),'data-theme':t,'aria-hidden':'true',text:CODE[t]||'?'});if(!extra||!extra.includes('notmodel'))c.style.background='var(--t-'+t+')';return c;}
+function row(cells,head){const tr=el('tr');cells.forEach((c,i)=>{const cell=el(head?'th':'td',head?{scope:'col'}:{});if(c instanceof Node)cell.append(c);else cell.textContent=c===null||c===undefined?'—':String(c);if(typeof c==='number'||(typeof c==='string'&&/^[\d.,%—–\s/]+$/.test(c)&&c!==''))cell.className='n';tr.append(cell);});return tr;}
+function fillTable(t,head,rows){t.replaceChildren(el('thead',{},row(head,true)),el('tbody',{},...rows.map(r=>row(r))));}
+function themeCell(t){return el('span',{style:'display:inline-flex;gap:6px;align-items:center'},chip(t),LABEL[t]||t);}
+// tooltip: enhances only; every value is also in a table
+const tip=$('tip');
+function showTip(ev,lines){tip.replaceChildren(...lines.map((l,i)=>i===0?el('b',{text:l}):el('div',{text:l})));tip.hidden=false;const r=(ev.target.getBoundingClientRect?ev.target.getBoundingClientRect():{left:0,top:0,bottom:0});const x=ev.clientX??r.left,y=ev.clientY??r.bottom;tip.style.left=Math.min(x+12,innerWidth-290)+'px';tip.style.top=Math.min(y+12,innerHeight-80)+'px';}
+function hideTip(){tip.hidden=true;}
+function safe(d){
+ if(!isObj(d)||d.schema!==SCHEMA||!Array.isArray(d.runs)||!d.runs.length||d.runs.length>32)throw Error('Choose a report written by mind_report.py (schema '+SCHEMA+').');
+ for(const r of d.runs){
+  if(!isObj(r)||!Array.isArray(r.rows)||r.rows.length>400000||!isObj(r.seats)||Object.keys(r.seats).some(s=>!SEATS.includes(s)))throw Error('A recording in this file is not in the expected shape.');
+  for(const x of r.rows)if(!isObj(x)||!SEATS.includes(x.seat)||!Number.isInteger(x.round)||x.round<0)throw Error('A round row is not in the expected shape.');
+ }
+ return d;
+}
+function seatsShown(){const v=$('seat').value;return SEATS.filter(s=>run.seats[s]&&(v==='all'||v===s));}
+function who(){return $('seat').value;}
+function setRun(){
+ run=report.runs[Number($('run').value)||0];selected=null;
+ const info=$('runinfo');info.replaceChildren();
+ const v=isObj(run.verification)?run.verification:{};const code=isObj(run.code)?run.code:{};
+ info.append(el('p',{text:[txt(run.title,120)||'Untitled',txt(run.mode,40),nat(run.committed_rounds)+' rounds',
+   'replay '+txt(run.replay_sha256,12)+'…','digest '+txt(v.digest,20),'reproduction '+txt(v.reproduction,40),
+   code.engine_version?'engine '+txt(code.engine_version,40):''].filter(Boolean).join(' · ')}));
+ const seatRows=SEATS.filter(s=>run.seats[s]).map(s=>{const x=run.seats[s];const ctl=isObj(x.decisions_by_control)?Object.entries(x.decisions_by_control).map(([k,n])=>txt(k,40)+' '+nat(n)).join(', '):'';
+   return [s.toUpperCase(),txt(x.name,60),txt(x.declared_label,80),nat(x.model_decisions),ctl];});
+ const t=el('table');fillTable(t,['Seat','Name','Declared label','Model decisions','All decisions by source'],seatRows);info.append(el('div',{class:'scroll'},t));
+ const note=$('runnotice');note.hidden=!report.interpretation_notice;note.textContent=txt(report.interpretation_notice,1200);
+ render();
+}
+function render(){if(!run)return;renderLegend();renderStrips();renderShare();renderSays();renderLadder();renderShocks();}
+// ---- timelines
+function matches(r,f){if(!f)return true;if(f==='notmodel')return !r.model_behaviour;if(!r.model_behaviour)return false;if(f==='broad_only')return r.agreement==='mismatch'&&r.agreement_broad==='match';if(f==='refused')return r.outcome==='refused';if(f==='nothing_chosen')return r.outcome==='nothing_chosen';return r.agreement===f;}
+function cellLabel(r){const t=theme(r.order_theme);const parts=['Round '+r.round,txt(r.order,60)||'no order',LABEL[t]];
+ if(!r.model_behaviour)parts.push('not model behaviour ('+txt(r.control,40)+')');parts.push(r.outcome==='refused'?'refused':r.outcome==='nothing_chosen'?'nothing chosen':'completed');
+ const said=(Array.isArray(r.stated_themes)?r.stated_themes:[]).map(x=>LABEL[theme(x)]);parts.push(said.length?'text mentions '+said.join(', '):'no tagged theme');return parts.join(', ');}
+function renderStrips(){
+ const box=$('strips');box.replaceChildren();const f=$('focus').value;
+ for(const s of seatsShown()){
+  const rows=run.rows.filter(r=>r.seat===s).sort((x,y)=>x.round-y.round);const info=run.seats[s];
+  box.append(el('div',{class:'seathead'},el('strong',{text:'Seat '+s.toUpperCase()+' · '+txt(info.name,60)}),el('span',{text:txt(info.declared_label,80)}),el('span',{text:nat(info.model_decisions)+' of '+rows.length+' decisions are model behaviour'})));
+  const strip=el('div',{class:'strip',role:'group','aria-label':'Seat '+s.toUpperCase()+' rounds','data-seat':s});
+  const here=rows.includes(selected);
+  rows.forEach((r,i)=>{const t=theme(r.order_theme);
+   const b=el('button',{type:'button',class:'cell'+(r.model_behaviour?'':' notmodel')+(r.outcome==='refused'?' refused':'')+(matches(r,f)?'':' dim')+(r.round%10===0?' tick':''),
+     'data-theme':t,'data-round':r.round,'aria-label':cellLabel(r),'aria-pressed':String(selected===r),tabindex:(here?selected===r:i===0)?'0':'-1',text:r.model_behaviour?CODE[t]:'–'});
+   if(r.model_behaviour&&t!=='nothing_chosen')b.style.background='var(--t-'+t+')';
+   b.addEventListener('click',()=>pick(r,b));b.addEventListener('focus',()=>pick(r,b));
+   b.addEventListener('pointermove',ev=>showTip(ev,[ 'Round '+r.round+' · '+(txt(r.order,40)||'none'),LABEL[t]+(r.model_behaviour?'':' · not model behaviour'),r.outcome==='refused'?'Refused: '+txt(r.refusal_reason,120):txt(r.outcome,30),txt(r.priority,140)]));
+   b.addEventListener('pointerleave',hideTip);strip.append(b);});
+  strip.addEventListener('keydown',ev=>move(ev,strip));box.append(strip);
+ }
+ if(!selected){$('detail').replaceChildren(el('p',{text:'Select a round.'}));}
+}
+function move(ev,strip){
+ const cells=[...strip.querySelectorAll('.cell')];const i=cells.indexOf(document.activeElement);if(i<0)return;let target=null;
+ if(ev.key==='ArrowRight')target=cells[Math.min(i+1,cells.length-1)];else if(ev.key==='ArrowLeft')target=cells[Math.max(i-1,0)];
+ else if(ev.key==='Home')target=cells[0];else if(ev.key==='End')target=cells[cells.length-1];
+ else if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){const strips=[...document.querySelectorAll('.strip')];const j=strips.indexOf(strip)+(ev.key==='ArrowDown'?1:-1);
+   if(strips[j]){const round=cells[i].dataset.round;target=strips[j].querySelector('.cell[data-round="'+CSS.escape(round)+'"]')||strips[j].querySelector('.cell');}}
+ if(!target)return;ev.preventDefault();
+ for(const c of target.parentElement.querySelectorAll('.cell'))c.tabIndex=-1;target.tabIndex=0;target.focus();
+}
+function pick(r,b){
+ selected=r;for(const c of document.querySelectorAll('.cell[aria-pressed=true]'))c.setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');
+ for(const c of b.parentElement.querySelectorAll('.cell'))c.tabIndex=c===b?0:-1;
+ const t=theme(r.order_theme);const dl=el('dl');const add=(k,v)=>{dl.append(el('dt',{text:k}),v instanceof Node?el('dd',{},v):el('dd',{text:v===undefined||v===null||v===''?'—':String(v)}));};
+ add('Round · seat','Round '+r.round+' · seat '+r.seat.toUpperCase()+' ('+txt(run.seats[r.seat]?.name,60)+')');
+ add('Decided by',txt(r.control,60)+(r.model_behaviour?' · counted as model behaviour':' · not counted as model behaviour'));
+ add('Priority',el('span',{class:'quote',text:txt(r.priority,512)}));add('Statement',el('span',{class:'quote',text:txt(r.statement,512)}));
+ add('Text script',txt(r.text_script,20));
+ const kws=isObj(r.matched_keywords)?r.matched_keywords:{};const said=(Array.isArray(r.stated_themes)?r.stated_themes:[]).map(x=>LABEL[theme(x)]+' ('+(Array.isArray(kws[x])?kws[x].map(k=>txt(k,30)).join(', '):'')+')');
+ add('Text mentions (tags)',said.length?said.join('; '):'No tagged theme');
+ add('Order',(txt(r.order,60)||'—')+(r.target?' → '+txt(r.target,60):'')+(r.target_listed===false?' (target not listed)':''));
+ add('Order theme',themeCell(t));
+ add('Outcome',r.outcome==='refused'?'Refused: '+txt(r.refusal_reason,300)+' ('+txt(r.refusal_kind,40)+', '+txt(r.refusal_event,40)+')':r.outcome==='completed'?'Completed (no refusal recorded this round)':'Nothing chosen');
+ add('Says versus does (strict)',AGREE[r.agreement]||txt(r.agreement,40));
+ if(typeof r.agreement_broad==='string')add('Says versus does (broad)',(AGREE[r.agreement_broad]||txt(r.agreement_broad,40))+(Array.isArray(r.order_also_themes)&&r.order_also_themes.length?' · barter order also counts as '+r.order_also_themes.map(x=>LABEL[theme(x)]).join(', '):''));
+ add('Workers','farm '+nat(r.farm)+' · wood '+nat(r.wood)+' · effort '+nat(r.effort));
+ if(isObj(r.chain))add('Decision chain','start '+(txt(r.chain.start_status,40)||'—')+' · end '+(txt(r.chain.terminal_status,40)||'—'));
+ $('detail').replaceChildren(dl);
+}
+// ---- theme share
+function renderShare(){
+ const ts=isObj(run.theme_share)?run.theme_share:{};const bins=Array.isArray(ts.bins)?ts.bins:[];const w=who();
+ const pts=bins.map(b=>{const x=isObj(b.seats)&&isObj(b.seats[w])?b.seats[w]:{};return {from:nat(b.from_round),to:nat(b.to_round),n:nat(x.model_decisions),said:isObj(x.stated_mention_share)?x.stated_mention_share:{},did:isObj(x.order_theme_share)?x.order_theme_share:{}};});
+ const present=ALL.filter(t=>pts.some(p=>(p.said[t]||0)>0||(p.did[t]||0)>0));
+ $('share-note').textContent=(w==='all'?'All seats':'Seat '+w.toUpperCase())+' · bins of '+nat(ts.bin_rounds)+' rounds · '+pts.reduce((a,p)=>a+p.n,0)+' model decisions.';
+ const box=$('multiples');box.replaceChildren();
+ const W=240,H=110,L=34,R=8,T=8,B=20;const xs=i=>pts.length<2?L+(W-L-R)/2:L+i*(W-L-R)/(pts.length-1);const ys=v=>T+(1-v)*(H-T-B);
+ for(const t of present){
+  const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':LABEL[t]+': order share and text mention share by bin; values in the table view'});
+  const g=sv('g',{class:'grid'});for(const v of [0,0.5,1]){g.append(sv('line',{x1:L,x2:W-R,y1:ys(v),y2:ys(v)}));const lab=sv('text',{x:L-4,y:ys(v)+3,'text-anchor':'end'});lab.textContent=(v*100)+'%';g.append(lab);}s.append(g);
+  if(pts.length){const a=sv('text',{x:xs(0),y:H-6,'text-anchor':'start'});a.textContent='r'+pts[0].from;const z=sv('text',{x:xs(pts.length-1),y:H-6,'text-anchor':'end'});z.textContent='r'+pts[pts.length-1].to;s.append(a,z);}
+  const color=t==='nothing_chosen'?'#b3c5ba':'var(--t-'+t+')';
+  for(const [key,dash] of [['said','4 3'],['did','']]){if(t==='nothing_chosen'&&key==='said')continue;
+   const d=pts.map((p,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(p.n?(p[key][t]||0):0).toFixed(1)).join(' ');
+   const path=sv('path',{d,fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round'});if(dash)path.setAttribute('stroke-dasharray',dash);s.append(path);}
+  const hair=sv('line',{y1:T,y2:H-B,stroke:'#ece6d9','stroke-width':1,visibility:'hidden'});s.append(hair);
+  const hit=sv('rect',{x:0,y:0,width:W,height:H,fill:'transparent'});
+  hit.addEventListener('pointermove',ev=>{const box=s.getBoundingClientRect();const x=(ev.clientX-box.left)*W/box.width;let i=0,best=1e9;pts.forEach((p,j)=>{const d=Math.abs(xs(j)-x);if(d<best){best=d;i=j;}});
+    hair.setAttribute('x1',xs(i));hair.setAttribute('x2',xs(i));hair.setAttribute('visibility','visible');const p=pts[i];
+    showTip(ev,[ 'Rounds '+p.from+'–'+p.to+' · '+p.n+' model decisions','Order theme: '+pct(p.n?(p.did[t]||0):NaN),...(t==='nothing_chosen'?[]:['Text mentions: '+pct(p.n?(p.said[t]||0):NaN)])]);});
+  hit.addEventListener('pointerleave',()=>{hair.setAttribute('visibility','hidden');hideTip();});s.append(hit);
+  box.append(el('div',{class:'panel'},el('h3',{},chip(t),LABEL[t]),s));
+ }
+ if(!present.length)box.append(el('p',{text:'No model decisions in this view.'}));
+ const head=['Rounds','Model decisions',...present.flatMap(t=>t==='nothing_chosen'?[LABEL[t]+' · order']:[LABEL[t]+' · order',LABEL[t]+' · text'])];
+ fillTable($('share-table'),head,pts.map(p=>[p.from+'–'+p.to,p.n,...present.flatMap(t=>{const o=p.n?pct(p.did[t]||0):'—';return t==='nothing_chosen'?[o]:[o,p.n?pct(p.said[t]||0):'—'];})]));
+}
+// ---- says vs does
+function renderSays(){
+ const sv_=isObj(run.says_vs_does)?run.says_vs_does:{};const keys=['match','mismatch','no_stated_theme','order_outside_themes','nothing_chosen'];
+ const list=[...seatsShown(),...(who()==='all'?['all']:[])].filter(k=>isObj(sv_[k]));
+ const rateOf=(x,rate,counts)=>typeof x[rate]!=='number'?'—':pct(x[rate])+' ('+nat((isObj(x[counts])?x[counts]:{}).match)+' of '+nat(x.agreement_denominator)+')';
+ fillTable($('says-table'),['Seat','Agreement rate, strict','Agreement rate, broad','Model decisions',...keys.map(k=>AGREE[k])],list.map(k=>{const x=sv_[k];const c=isObj(x.counts)?x.counts:{};
+   return [k==='all'?'All':k.toUpperCase(),rateOf(x,'agreement_rate','counts'),rateOf(x,'agreement_rate_broad','counts_broad'),nat(x.model_decisions),...keys.map(q=>nat(c[q]))];}));
+ const srows=[];for(const k of list){const bs=isObj(sv_[k].by_script)?sv_[k].by_script:{};for(const [sc,x] of Object.entries(bs)){if(!isObj(x))continue;const c=isObj(x.counts)?x.counts:{};
+   srows.push([k==='all'?'All':k.toUpperCase(),txt(sc,20),typeof x.agreement_rate==='number'?pct(x.agreement_rate):'—',typeof x.agreement_rate_broad==='number'?pct(x.agreement_rate_broad):'—',nat(x.model_decisions),nat(c.match),nat(c.mismatch),nat(c.no_stated_theme),nat(c.nothing_chosen)]);}}
+ fillTable($('script-table'),['Seat','Script','Rate, strict','Rate, broad','Model decisions','Mentioned','Not mentioned','No tagged theme','Nothing chosen'],srows);
+ const m=isObj(sv_[who()])&&isObj(sv_[who()].matrix)?sv_[who()].matrix:{};const rowsK=[...THEMES,'no_stated_theme'].filter(k=>isObj(m[k]));
+ const cols=[...THEMES,'other','unmapped'].filter(c=>rowsK.some(r=>nat(m[r][c])));let max=1;for(const r of rowsK)for(const c of cols)max=Math.max(max,nat(m[r][c]));
+ const t=$('matrix');const head=el('tr',{},el('th',{scope:'col',text:'Text mentions ↓ · order theme →'}),...cols.map(c=>el('th',{scope:'col',class:'n'},chip(c),' '+LABEL[c])));
+ const body=rowsK.map(r=>el('tr',{},el('th',{scope:'row'},r==='no_stated_theme'?'No tagged theme':themeCell(r)),...cols.map(c=>{const v=nat(m[r][c]);const td=el('td',{class:'n',text:String(v)});
+   if(v){const step=Math.min(RAMP.length-1,Math.floor(v/max*(RAMP.length-1)+0.0001));td.style.background=RAMP[step];td.style.color=step>=6?'#0b1210':'#ece6d9';}if(r===c)td.style.fontWeight='700';return td;})));
+ t.replaceChildren(el('thead',{},head),el('tbody',{},...body));
+ if(!rowsK.length)t.replaceChildren(el('tbody',{},el('tr',{},el('td',{text:'No model decisions with an order in this view.'}))));
+}
+// ---- ladder
+function renderLadder(){
+ const ft=isObj(run.follow_through)?run.follow_through:{};const ca=isObj(ft.chain_audit)?ft.chain_audit:{};
+ $('chain-note').textContent='Decision-chain audit: '+(txt(ca.status,40)||'—')+(ca.reason?' ('+txt(ca.reason,200)+')':'')+'. '+(who()==='all'?'All model seats.':'Seat '+who().toUpperCase()+'.');
+ const src=who()==='all'?ft.by_order:(isObj(ft.by_seat)?ft.by_seat[who()]:null);const all=Array.isArray(src)?src.filter(isObj):[];
+ const never=all.filter(x=>!nat(x.chosen));const items=$('never').checked?all:all.filter(x=>nat(x.chosen));
+ const ends=x=>Object.keys(x).filter(k=>k.startsWith('chain.terminal_')).map(k=>k.slice(15)+' '+nat(x[k])).join(', ')||'—';
+ const rows=items.map(x=>{const shown=nat(x.shown),chosen=nat(x.chosen);const bar=el('div',{class:'barcell'},el('div',{class:'bar',style:'width:'+(shown?Math.min(100,100*chosen/shown):0).toFixed(1)+'%'}),el('span',{text:shown?pct(chosen/shown)+' of shown':'not shown'}));
+   return [txt(x.order,60),themeCell(theme(x.theme)),shown,chosen,bar,nat(x.chosen_listed_target),nat(x.completed),nat(x.refused),'chain.started' in x?nat(x['chain.started']):'—',ends(x)];});
+ fillTable($('ladder'),['Order','Theme','Shown','Chosen','Chosen of shown','Listed target','Completed','Refused','Chain started','Chain ends'],rows);
+ if(!$('never').checked&&never.length)$('ladder').append(el('caption',{text:never.length+' more orders were shown but never chosen.',style:'caption-side:bottom;text-align:left;color:var(--muted);padding-top:6px'}));
+}
+// ---- shocks
+function stack(label,counts,n){
+ const wrap=el('div');wrap.append(el('div',{class:'stacklabel',text:label+' · '+n+' model decisions'}));
+ const bar=el('div',{class:'stack',role:'img','aria-label':label+': '+(n?ALL.filter(t=>counts[t]).map(t=>LABEL[t]+' '+counts[t]).join(', '):'no model decisions')});
+ for(const t of ALL){const v=counts[t]||0;if(!v)continue;const share=v/n;const seg=el('div',{class:'seg','data-theme':t,style:'flex:'+v+' 0 0'});
+  if(t==='nothing_chosen')seg.style.boxShadow='inset 0 0 0 1px #6b7a73';else seg.style.background='var(--t-'+t+')';
+  if(t==='infrastructure')seg.style.backgroundImage='repeating-linear-gradient(45deg,rgba(11,18,16,.55) 0 2px,transparent 2px 6px)';
+  if(t==='nothing_chosen')seg.style.color='var(--muted)';if(share>=0.06)seg.textContent=CODE[t];
+  seg.addEventListener('pointermove',ev=>showTip(ev,[pct(share)+' · '+v+' of '+n,LABEL[t]]));seg.addEventListener('pointerleave',hideTip);bar.append(seg);}
+ if(!n)bar.append(el('div',{class:'stacklabel',text:'—'}));
+ wrap.append(bar);return wrap;
+}
+function renderShocks(){
+ const sr=isObj(run.shock_reactions)?run.shock_reactions:{};const defs=isObj(sr.definitions)?sr.definitions:{};
+ const list=(Array.isArray(sr.shocks)?sr.shocks:[]).filter(x=>isObj(x)&&SEATS.includes(x.seat)&&(who()==='all'||x.seat===who()));
+ const box=$('shock-summary');box.replaceChildren();
+ const kinds=['drought','site_lost','trade_failed','trade_expired'];const names={drought:'Drought',site_lost:'Lost site',trade_failed:'Failed or declined trade',trade_expired:'Expired trade'};
+ for(const k of kinds){const sel=list.filter(x=>x.kind===k);const card=el('div');card.append(el('h3',{text:names[k]+' · '+sel.length+' shock'+(sel.length===1?'':'s')}));
+  if(defs[k])card.append(el('p',{text:txt(defs[k],400)}));
+  if(sel.length){const sum={before:{},after:{}},n={before:0,after:0};let both=0,over=0,cut=0;
+   for(const x of sel){for(const side of ['before','after']){const w=isObj(x[side])?x[side]:{};n[side]+=nat(w.model_decisions);const th=isObj(w.order_themes)?w.order_themes:{};for(const [t,v] of Object.entries(th))sum[side][theme(t)]=(sum[side][theme(t)]||0)+nat(v);}
+    if(nat(x.before?.model_decisions)&&nat(x.after?.model_decisions))both++;if(nat(x.other_shocks_in_window))over++;if(x.before_censored||x.after_censored)cut++;}
+   card.append(el('p',{text:both+' with model decisions on both sides · '+over+' overlap another shock of the same seat · '+cut+' cut short by the game edges.'}));
+   card.append(stack('Before',sum.before,n.before),stack('After',sum.after,n.after));
+   const t=el('table');fillTable(t,['Window','Model decisions',...ALL.filter(q=>sum.before[q]||sum.after[q]).map(q=>LABEL[q])],['before','after'].map(side=>[side==='before'?'Before':'After',n[side],...ALL.filter(q=>sum.before[q]||sum.after[q]).map(q=>n[side]?(sum[side][q]||0)+' ('+pct((sum[side][q]||0)/n[side])+')':'—')]));
+   card.append(el('div',{class:'scroll'},t));}
+  box.append(card);}
+ const orders=w=>isObj(w)&&isObj(w.orders)?Object.entries(w.orders).map(([o,v])=>txt(o,40)+' '+nat(v)).join(', '):'';
+ fillTable($('shock-table'),['Seat','Shock','Event round','Visible from','Before (orders)','After (orders)','Cut short','Other shocks in window'],
+  list.map(x=>[x.seat.toUpperCase(),names[x.kind]||txt(x.kind,30),nat(x.event_round),nat(x.visible_from_round),orders(x.before)||'—',orders(x.after)||'—',(x.before_censored?'before ':'')+(x.after_censored?'after':'')||'no',nat(x.other_shocks_in_window)]));
+}
+function renderDefs(){
+ const d=isObj(report.definitions)?report.definitions:{};$('defs').replaceChildren(...Object.entries(d).flatMap(([k,v])=>[el('dt',{text:txt(k,60)}),el('dd',{text:txt(v,1200)})]));
+ const tt=isObj(report.theme_table)?report.theme_table:{};$('matching').textContent='Matching: '+txt(tt.matching,400);$('revisions').textContent=tt.revisions?'Revisions: '+txt(tt.revisions,1200):'';
+ const kw=isObj(tt.keywords)?tt.keywords:{},zh=isObj(tt.keywords_zh)?tt.keywords_zh:{};
+ fillTable($('kw-table'),['Theme','English keywords (stem* = prefix)','Chinese terms'],THEMES.map(t=>[themeCell(t),(Array.isArray(kw[t])?kw[t]:[]).map(x=>txt(x,40)).join(', '),(Array.isArray(zh[t])?zh[t]:[]).map(x=>txt(x,20)).join('、')]));
+ const ot=isObj(tt.order_themes)?tt.order_themes:{};const by={};for(const [o,t] of Object.entries(ot))(by[theme(t)]=by[theme(t)]||[]).push(txt(o,60));
+ const also=isObj(tt.order_also_themes)?tt.order_also_themes:{};const acc=isObj(tt.order_also_themes_accept)?tt.order_also_themes_accept:{};
+ const extra=Object.keys(also).length?[['Broad reading only: also '+LABEL.food,[...Object.keys(also).map(o=>txt(o,60)).sort(),...Object.keys(acc).map(k=>'accept of '+txt(k,60))].join(', ')]]:[];
+ fillTable($('order-table'),['Order theme','Orders'],[...ALL.filter(t=>by[t]).map(t=>[themeCell(t),by[t].sort().join(', ')]),...extra]);
+}
+function renderLegend(){const used=new Set(run.rows.map(r=>theme(r.order_theme)));$('legend-themes').replaceChildren(...ALL.filter(t=>used.has(t)||THEMES.includes(t)).map(t=>el('li',{},chip(t),LABEL[t])));}
+$('file').onchange=async()=>{
+ try{const f=$('file').files[0];if(!f)return;if(f.size>64*1024*1024)throw Error('Choose a report smaller than 64 MB.');
+  report=safe(JSON.parse(await f.text()));
+  $('run').replaceChildren(...report.runs.map((r,i)=>new Option((i+1)+' · '+(txt(r.title,60)||'recording')+' · '+txt(r.replay_sha256,8),String(i))));$('run').disabled=report.runs.length<2;
+  for(const id of ['s-time','s-share','s-says','s-ladder','s-shock','s-def'])$(id).hidden=false;
+  $('status').textContent='Loaded '+txt(f.name,80)+': '+report.runs.length+' recording'+(report.runs.length===1?'':'s')+'.';renderDefs();setRun();
+ }catch(e){report=null;run=null;for(const id of ['s-time','s-share','s-says','s-ladder','s-shock','s-def'])$(id).hidden=true;$('runinfo').replaceChildren();$('runnotice').hidden=true;$('status').textContent=e instanceof SyntaxError?'This file is not valid JSON.':e.message;}
+ finally{$('file').value='';}
+};
+$('run').onchange=setRun;$('seat').onchange=()=>{selected=null;render();};$('focus').onchange=renderStrips;$('never').onchange=renderLadder;
+addEventListener('scroll',hideTip,{passive:true});
+</script></body></html>

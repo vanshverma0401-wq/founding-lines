@@ -1,0 +1,6 @@
+Studio preflight: 2026-12-08T06:24:08Z; cap 10:24:08Z.
+Mac-Studio.local, arm64, 64 GiB RAM, 629 GiB free.
+Previous release and replays remain in the parent directory, unchanged:
+c000e6d552cae5c42a6cfa7b9ed7e07b23162ac1de41cd29b255e5204824cd24  dist/Founding-Lines-MacBook.zip
+a4b21227a6875ad5eab5d9495d6938b961c2783d377b68c7cd8bc491b9588e04  replays/local-models.json
+3373e2db03344151e0ce71389999f2205c4ecffeaeca9b433d1cb81da6cf9d8a  replays/scripted.json

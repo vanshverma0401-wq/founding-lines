@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { once } from 'node:events';
+const target=resolve(process.argv[2]||'dist/Founding-Lines-V1.html');
+const output=process.argv[3]&&resolve(process.argv[3]);
+if(output)await mkdir(output,{recursive:true});
+const profile=await mkdtemp(join(tmpdir(),'founding-lines-funded-chrome-'));
+const chromePath='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chrome=spawn(chromePath,['--headless=new','--no-first-run','--disable-background-networking','--disable-sync','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ws;
+try{
+ let port;
+ for(let i=0;i<100&&!port;i++){try{port=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]}catch{await sleep(100)}}
+ assert.ok(port);
+ const tabs=await(await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise((ok,fail)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',fail,{once:true})});
+ let id=0;const pending=new Map(), errors=[], external=[];
+ ws.addEventListener('message',e=>{const x=JSON.parse(e.data),w=pending.get(x.id);if(w){pending.delete(x.id);x.error?w.reject(x.error):w.resolve(x.result)}else if(x.method==='Runtime.exceptionThrown'){errors.push(x.params.exceptionDetails.text)}else if(x.method==='Network.requestWillBeSent'&&/^https?:/.test(x.params.request.url)){external.push(x.params.request.url)}});
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const i=++id;pending.set(i,{resolve,reject});ws.send(JSON.stringify({id:i,method,params}))});
+ const js=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
+ const click=sel=>js(`(()=>{let el=document.querySelector(${JSON.stringify(sel)});if(!el)throw Error(${JSON.stringify('Missing '+sel)});el.click()})()`);
+ const txt=sel=>js(`document.querySelector(${JSON.stringify(sel)})?.textContent?.trim()`);
+ const vals=sel=>js(`Array.from(document.querySelector(${JSON.stringify(sel)})?.options||[],o=>[o.value,o.textContent])`);
+ const change=(sel,value,event='change')=>js(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});el.value=${JSON.stringify(value)};el.dispatchEvent(new Event(${JSON.stringify(event)},{bubbles:true}));return el.value})()`);
+ const rect=sel=>js(`(()=>{const a=document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return {x:a.x,y:a.y,w:a.width,h:a.height}})()`);
+ const size=async(w,h)=>send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false});
+ const frame=async(name)=>{await sleep(250);const r=await send('Page.captureScreenshot',{format:'png',fromSurface:true});const image=Buffer.from(r.data,'base64');if(output&&name)await writeFile(join(output,name),image);return image};
+
+ await send('Runtime.enable');await send('Network.enable');await size(1280,720);
+ await send('Page.navigate',{url:pathToFileURL(target).href});
+ for(let i=0;i<50&&!(await js("!!document.querySelector('#run')?.options.length"));i++)await sleep(120);
+
+ const read=()=>txt('#contracts-list'), seek=n=>change('#seek',String(n),'input'), pick=s=>change('#seat-view',s);
+ const show=()=>js("document.querySelector('#contracts-block details').open=true");
+ const slot=async idx=>{await change('#run',(await vals('#run'))[idx][0]);await click('#resource [data-seat=a]');await show()};
+ await slot(0);await seek(1);
+ assert.match(await read(),/Pending: 4 food reserved at posting.*No delivery/);
+ assert.equal(await js("knownSnapshot().mechanics.funded.length"),1);
+ await js("document.querySelector('#contracts-block').scrollIntoView({block:'center'})");
+ await frame('19-observer-funded.png');
+ await pick('c');assert.doesNotMatch(await read(),/4 food reserved/);
+ await seek(2);assert.match(await read(),/4 food reserved/);
+ await pick('b');assert.doesNotMatch(await read(),/4 food|offer-001-a/);
+ assert.equal(await js("knownSnapshot().mechanics.funded.length+knownSnapshot().mechanics.cargo.length"),0);
+ await seek(3);
+ assert.equal(await js("knownSnapshot().mechanics.cargo.length"),0);
+ assert.doesNotMatch(await read(),/4 food|offer-001-a/);
+ await pick('c');assert.match(await read(),/In transit/);
+ await click('#world-view');await seek(2);await click('#resource [data-seat=a]');await show();
+ assert.match(await read(),/In transit .*food at t-06-04.*timber at t-06-11/);
+ await seek(6);assert.match(await read(),/food at t-06-06.*timber at t-06-09/);await frame('20-observer-funded-in-transit.png');
+ await seek(16);assert.match(await read(),/Both goods credited on round 16/);
+ await slot(1);await seek(2);assert.match(await read(),/4 food returned \(declined\); no delivery/);
+ await slot(2);await seek(3);assert.match(await read(),/4 food returned \(expired\); no delivery/);
+ await slot(3);await seek(3);assert.match(await read(),/Returned; no delivery/);
+ await size(470,705);assert.ok(await js("document.documentElement.scrollWidth<=innerWidth+2"));
+ await js("document.querySelector('#contracts-block').scrollIntoView({block:'center'})");
+ await frame('20-observer-funded-narrow.png');
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ console.log('Observer: pending funded offer, seat timing and nonparticipant absence, transit, actual delivery, decline/expiry/interruption, narrow layout passed.');
+}finally{ws?.close();chrome.kill();await sleep(500);await rm(profile,{recursive:true,force:true});}

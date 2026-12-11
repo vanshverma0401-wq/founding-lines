@@ -1,0 +1,2 @@
+# Optional: only needed to regenerate the report PDF, not the engine or demo.
+reportlab==4.4.10

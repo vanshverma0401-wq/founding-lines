@@ -1,0 +1,32 @@
+{
+  "title": "Fictional freight cross-section",
+  "notice": "Toy topology only, not connected to the illustrative Iceland profile.",
+  "tiles": [
+    {"id":"a","x":0,"y":1,"terrain":"plains"},
+    {"id":"b","x":1,"y":1,"terrain":"forest"},
+    {"id":"c","x":2,"y":1,"terrain":"ridge"},
+    {"id":"d","x":3,"y":1,"terrain":"plains"},
+    {"id":"r0","x":0,"y":2,"terrain":"river"},
+    {"id":"r1","x":1,"y":2,"terrain":"river"},
+    {"id":"r2","x":2,"y":2,"terrain":"river"},
+    {"id":"r3","x":3,"y":2,"terrain":"river"},
+    {"id":"s0","x":0,"y":0,"terrain":"sea"},
+    {"id":"s1","x":1,"y":0,"terrain":"sea"},
+    {"id":"s2","x":2,"y":0,"terrain":"sea"},
+    {"id":"s3","x":3,"y":0,"terrain":"sea"}
+  ],
+  "roads": [
+    {"a":"a","b":"b"},
+    {"a":"b","b":"c"},
+    {"a":"c","b":"d"}
+  ],
+  "rivers": [
+    {"from":"r0","to":"r1"},
+    {"from":"r1","to":"r2"},
+    {"from":"r2","to":"r3"}
+  ],
+  "ports": [
+    {"id":"western-quay","land":"a","berths":["r0","s0"]},
+    {"id":"eastern-quay","land":"d","berths":["r3","s3"]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "The Riven Vale",
+  "seed": 448931,
+  "turns": 6,
+  "drought_turns": [
+    3
+  ],
+  "founding": {
+    "workers": 12,
+    "food": 26,
+    "timber": 8,
+    "capacity": 42
+  },
+  "names": {
+    "a": "Alderbank",
+    "b": "Stonewater",
+    "c": "Copperford",
+    "d": "Willowreach"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "civic": true,
+  "civic_network": true,
+  "colonies": true,
+  "culture": true,
+  "diplomacy": true,
+  "drought_turns": [
+    12,
+    24,
+    36
+  ],
+  "economic_play": {
+    "development_roles": true,
+    "public_land_charts": []
+  },
+  "extended": true,
+  "founding": {
+    "capacity": 42,
+    "food": 26,
+    "timber": 8,
+    "workers": 12
+  },
+  "generations": true,
+  "guild_placements": true,
+  "market": true,
+  "mobility": true,
+  "names": {
+    "a": "Alderbank",
+    "b": "Stonewater",
+    "c": "Copperford",
+    "d": "Willowreach"
+  },
+  "route_disruptions": [],
+  "seed": 512802,
+  "society": true,
+  "title": "Founding Lines \u00b7 Civic careers optional starting world",
+  "turns": 48
+}

@@ -1,0 +1,37 @@
+{
+  "title": "The Riven Vale: Research Sandbox",
+  "seed": 448931,
+  "turns": 10,
+  "drought_turns": [
+    3,
+    8
+  ],
+  "founding": {
+    "workers": 12,
+    "food": 26,
+    "timber": 8,
+    "capacity": 42
+  },
+  "names": {
+    "a": "Alderbank",
+    "b": "Stonewater",
+    "c": "Copperford",
+    "d": "Willowreach"
+  },
+  "extended": true,
+  "civic": true,
+  "society": true,
+  "diplomacy": true,
+  "market": true,
+  "culture": true,
+  "finance": true,
+  "generations": true,
+  "institutions": true,
+  "colonies": true,
+  "ecology": true,
+  "recovery": true,
+  "accords": true,
+  "credit_freeze_turns": [
+    6
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "scope": "public-v1-research-prototype",
+  "python": "3.9.6",
+  "platform": "macOS arm64",
+  "source_provenance_files_verified": 486,
+  "authored_demo": {
+    "replays": 3,
+    "turns": 81,
+    "decisions": 324,
+    "re_resolution": "passed",
+    "embedded_payload_equality": "passed",
+    "viewer_sha256": "872d977a881eff9ff53a9c8dce684676702f327245cba88a333dd5a6b084e37e",
+    "javascript_syntax_check": {
+      "command": "node --check extracted-demo-inline.mjs",
+      "exit_code": 0,
+      "script_blocks": 1
+    },
+    "inference_executed": false
+  },
+  "distribution_scan": {
+    "status": "passed",
+    "synthetic_fixture_exception": "The all-one-letter fake key in the secret-rejection browser test is a documented negative-test input, not a credential."
+  },
+  "full_unit_suite": {
+    "command": "cd src && python3 -m unittest discover -s tests",
+    "tests_run": 882,
+    "passed": 882,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 700.773,
+    "exit_code": 0,
+    "status": "passed",
+    "log": "unit-suite.txt"
+  },
+  "report": {
+    "pages": 4,
+    "rendered_and_visually_inspected": true,
+    "sha256": "87a148816d77fe35bbb855381635d1b582331370ea4e44a4a8d47c317b45bd78"
+  },
+  "interactive_browser": "See browser-walkthrough.json: limited in-app localhost smoke only",
+  "private_Studio_A5": "not_closed; preserved private material not distributed",
+  "baseline_source_revision": "79861b70349292a8d6c05b689a6ea062d0fdd597",
+  "public_source_sha256": "235d1bc2958f88db0a44e8b6f301cdd54e493069775598049bcf632a597a43e9",
+  "hostname_policy": {
+    "environment_variable": "FOUNDING_LINES_REQUIRE_STUDIO_HOST",
+    "default": "off",
+    "enabled_value": "1",
+    "regression_tests": 9,
+    "historical_receipt_identities_unchanged": true
+  },
+  "source_binding": {
+    "source_and_test_files": 381,
+    "source_and_test_sha256": "ee86f5a10c581e2783663b807642cc24209b05693beaa3364f2d3f97acef204a",
+    "all_source_mtimes_precede_full_run": true,
+    "during_run_and_completion_hashes_match": true,
+    "capture_note": "Hash manifest captured during the run; file mtimes show all source changes preceded launch. No pre-launch hash capture is claimed."
+  },
+  "scientific_data_unchanged": {
+    "original_engine_and_authored_replays": 40,
+    "source_json_and_geojson_files": 72
+  },
+  "removed_development_markdown_notes": 38,
+  "license": "MIT; Natural Earth sample remains public domain"
+}

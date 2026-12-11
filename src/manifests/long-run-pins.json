@@ -1,0 +1,50 @@
+{
+  "api_spend_usd": 0,
+  "assignments": {
+    "a": {
+      "id": "qwen2.5:3b",
+      "name": "Qwen2.5 3B Instruct",
+      "seed_base": 1701,
+      "weights_sha256": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6"
+    },
+    "b": {
+      "id": "llama3.2:3b",
+      "name": "Llama 3.2 3B Instruct",
+      "seed_base": 2711,
+      "weights_sha256": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+    },
+    "c": {
+      "id": "llama3.2:3b",
+      "name": "Llama 3.2 3B Instruct",
+      "seed_base": 3727,
+      "weights_sha256": "sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff"
+    },
+    "d": {
+      "id": "qwen2.5:3b",
+      "name": "Qwen2.5 3B Instruct",
+      "seed_base": 4733,
+      "weights_sha256": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6"
+    }
+  },
+  "attempt_limit": 3,
+  "backend": "llama.cpp native local (Metal)",
+  "cap_seconds": 600,
+  "context_tokens": 8192,
+  "engine_sha256": "7e9a51d16af078a42010cfa34c9054a4b879e44ee780b75a2c2945eeb54e7b67",
+  "llama_version": "version: 0.7.0 (build 11669, commit 620d2225c)",
+  "machine": "Mac-Studio.local",
+  "max_tokens": 256,
+  "measured_smoke_seconds_per_turn": [
+    2.53,
+    2.59,
+    2.59,
+    2.54,
+    2.64,
+    2.6
+  ],
+  "planned_turns": 30,
+  "runner_sha256": "9b40c2661c19d0d454e803f9fac65690f710c3ab437954d6071fcded05fe7462",
+  "scenario_file_sha256": "069065babcd0b25d60c5d1608e038aadbfe907aeab7b3b63f3afac6376329899",
+  "smoke_completed_turns": 6,
+  "temperature": 0.25
+}
