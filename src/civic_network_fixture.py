@@ -40,7 +40,7 @@ def run(branch):
                 farm=farm,wood=n-effort-farm,priority='Authored network evidence',statement='Authored fixture, not model output.')}
         row=e.record(cfg,world,ds,i);rows.append(row);world=row['after']
     replay=e.make_replay(cfg,{s:'Authored institution fixture' for s in e.SEATS},rows,'scripted',
-                       {'machine':'Mac-Studio.local','purpose':'matched networked branch eligibility and upkeep','branch':branch})
+                       {'machine':'reference-host.local','purpose':'matched networked branch eligibility and upkeep','branch':branch})
     e.verify(replay)
     return replay
 

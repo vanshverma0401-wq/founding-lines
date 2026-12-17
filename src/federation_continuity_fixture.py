@@ -61,7 +61,7 @@ def fixture(mode='lapse', *, resume_at=0, profile=True):
                                  priority='Charter and budget evidence',statement='Authored fixture, not a model decision.')}
         row=engine.record(c,w,ds,i);rows.append(row);w=row['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'Private charter succession and exact budget ledger'})
+                         {'machine':'reference-host.local','purpose':'Private charter succession and exact budget ledger'})
     engine.verify(r)
     return r
 

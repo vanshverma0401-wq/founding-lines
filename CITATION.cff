@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Verma
     given-names: Vansh
-version: 1.0.0
-date-released: 2026-12-11
+version: 1.0.1
+date-released: 2026-12-17
 url: "https://github.com/vanshverma0401-wq/founding-lines"
 repository-code: "https://github.com/vanshverma0401-wq/founding-lines"
 abstract: "A fictional strategy environment with deterministic replay, inspectable decisions, authored mechanics demonstrations and explicit limits on exploratory model claims. Developed collaboratively with AI assistance."

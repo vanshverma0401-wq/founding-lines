@@ -26,7 +26,7 @@ def simulate(raw,plan,desired,kind):
                        statement='Scripted acceptance path, not a model decision.')}
         row=e.record(cfg,w,ts,i);records.append(row);w=row['after']
     out=e.make_replay(cfg,{s:'Authored integration fixture' for s in e.SEATS},records,'scripted',
-             {'machine':'Mac-Studio.local','purpose':'causal cross-ledger consequences','case':kind})
+             {'machine':'reference-host.local','purpose':'causal cross-ledger consequences','case':kind})
     e.verify(out);return out
 
 

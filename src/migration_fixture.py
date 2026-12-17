@@ -26,7 +26,7 @@ def fixture(cancel=False):
                    farm=fa,wood=n-ef-fa,priority='Authored civic relocation',statement='Authored scenario exercise.')}
         t=e.record(c,w,ds,i);w=t['after'];ts.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},ts,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'recognizable resident identity, stable housing and explicit voluntary terms'})
+                   {'machine':'reference-host.local','purpose':'recognizable resident identity, stable housing and explicit voluntary terms'})
     e.verify(r);return r
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cancel',action='store_true');a=p.parse_args();r=fixture(a.cancel)

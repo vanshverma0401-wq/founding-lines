@@ -69,7 +69,7 @@ def fixture(variant='main'):
                                  statement='Authored test; this is not a model choice.')}
         entry=engine.record(c,w,ds,i);rows.append(entry);w=entry['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'combined fictional civic and coalition evidence'})
+                         {'machine':'reference-host.local','purpose':'combined fictional civic and coalition evidence'})
     engine.verify(r)
     return r
 

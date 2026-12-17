@@ -40,7 +40,7 @@ class StudioSetup(unittest.TestCase):
 
     def test_enabled_launcher_pins_inputs_and_rejects_overlap_and_hosted(self):
         cfg=match_setup.initial(30)
-        with tempfile.TemporaryDirectory() as t, patch('studio_setup.socket.gethostname',return_value='Mac-Studio.local'), patch('studio_setup.subprocess.Popen') as popen:
+        with tempfile.TemporaryDirectory() as t, patch.dict('os.environ',{'FOUNDING_LINES_STUDIO_HOST':'operator-studio.local'}), patch('studio_setup.socket.gethostname',return_value='operator-studio.local'), patch('studio_setup.subprocess.Popen') as popen:
             root=Path(t).resolve()
             project=root/'fake-project';project.mkdir()
             models=root/'models';models.mkdir()

@@ -26,6 +26,7 @@ def require(ok, message):
 def audit(folder, source, preset=None):
     sys.path.insert(0, str(source))
     import engine
+    from host_policy import receipt_host_trusted
 
     replay = json.loads((folder / 'replay.json').read_text())
     clock = json.loads((folder / 'clock-receipt.json').read_text())
@@ -33,7 +34,7 @@ def audit(folder, source, preset=None):
     require(replay['mode'] == 'timed-models' and replay['replay_sha256'] == exact, 'Replay or timed receipt mismatch')
     require(replay['runtime']['timed'] == clock, 'Detached receipt differs from embedded receipt')
     engine.verify(replay)
-    require(clock['host'] == 'Mac-Studio.local' and clock['evidence'] == 'studio-real-clock', 'Not real Studio execution')
+    require(receipt_host_trusted(clock['host']) and clock['evidence'] == 'studio-real-clock', 'Not real Studio execution')
 
     schedule = clock['schedule']
     duration = schedule['duration_ns']

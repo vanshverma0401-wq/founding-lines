@@ -1,5 +1,5 @@
 """Private Studio-only local GGUF continuation; no external adapters or test clocks."""
-from host_policy import studio_host_allowed
+from host_policy import receipt_host_trusted, require_native_host
 from contextlib import ExitStack
 from copy import deepcopy
 import argparse
@@ -45,7 +45,7 @@ def source_delta(parent,current):
 def verify_pins(fork,pin):
     roster=assignments(fork)
     parent=parent_clock(fork)
-    if parent['evidence']!='studio-real-clock' or parent['host']!='Mac-Studio.local':
+    if parent['evidence']!='studio-real-clock' or not receipt_host_trusted(parent['host']):
         raise ValueError('Native fork needs exact sealed real Studio parent')
     if set(pin)!={'profile','ancestry_sha256','scenario_sha256','llama_binary_sha256',
                  'local','sources','source_changes','era'} or pin['profile']!=PROFILE:
@@ -57,7 +57,7 @@ def verify_pins(fork,pin):
     after=pin['local']
     if any(before[k]!=after[k] for k in LOCAL_FIELDS) or after['api_spend_usd']!=0:
         raise ValueError('Installed model identity, weights, seeds, controls, or backend differ from parent')
-    if (set(after['assignments'])!=set(roster) or after['machine']!='Mac-Studio.local'
+    if (set(after['assignments'])!=set(roster) or not receipt_host_trusted(after['machine'])
             or after['backend']!='llama.cpp native local (Metal)'):
         raise ValueError('Only supported Studio-local models are allowed')
     hashes=[pin['llama_binary_sha256'],after['scenario_file_sha256'],*pin['sources'].values()]
@@ -74,7 +74,7 @@ def verify_pins(fork,pin):
 
 
 def _studio():
-    if not studio_host_allowed():raise ValueError('Native launch is Mac Studio only')
+    require_native_host()
 
 
 def _collect(fork, scenario):

@@ -46,7 +46,7 @@ def fixture(stress=False):
                 statement='Authored test choice; not a model response.')}
         t=e.record(cfg,w,ds,i);rs.append(t);w=t['after']
     r=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},rs,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'council distribution, cohorts, schooling, and declared-era thresholds'})
+                   {'machine':'reference-host.local','purpose':'council distribution, cohorts, schooling, and declared-era thresholds'})
     e.verify(r);return r
 
 if __name__=='__main__':

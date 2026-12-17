@@ -32,7 +32,7 @@ def run():
                               priority='Authored settlement specialization',statement='Fixture, not model preference.')}
         row=e.record(c,w,options,i);records.append(row);w=row['after']
     r=e.make_replay(c,{s:'Authored specialization fixture' for s in e.SEATS},records,'scripted',
-                    {'machine':'Mac-Studio.local','purpose':'branch prerequisites, spend, work, closure and recovery'})
+                    {'machine':'reference-host.local','purpose':'branch prerequisites, spend, work, closure and recovery'})
     e.verify(r)
     return r
 

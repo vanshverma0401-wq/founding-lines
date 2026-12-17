@@ -47,7 +47,7 @@ def run(seed=448931,interrupted=True):
         row=e.record(c,w,decisions,i)
         records.append(row);w=row['after']
     replay=e.make_replay(c,{s:'Authored economic fixture' for s in e.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'same-turn agricultural work plus commerce; single stock settlement'})
+                         {'machine':'reference-host.local','purpose':'same-turn agricultural work plus commerce; single stock settlement'})
     e.verify(replay)
     return replay
 

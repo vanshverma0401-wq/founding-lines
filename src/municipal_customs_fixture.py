@@ -39,7 +39,7 @@ def fixture(*,earmark=True,resume_at=None):
                  farm=n-wood-effort,wood=wood,priority='Authored reciprocal accounting',statement='Authored fixture, not model behavior.')}
         row=engine.record(c,w,ds,i);w=row['after'];rows.append(row)
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'Physical settlement to municipal works'})
+                         {'machine':'reference-host.local','purpose':'Physical settlement to municipal works'})
     engine.verify(r)
     return r
 

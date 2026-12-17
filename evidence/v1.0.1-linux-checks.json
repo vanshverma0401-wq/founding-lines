@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-17",
+  "version": "1.0.1",
+  "scope": "public-v1-research-prototype",
+  "run_by": "Claude (AI assistant), in two fresh clones of public commit be7f03a with the version 1.0.1 changes applied as a patch: the first for the demo rebuild, release check and viewer check; the second for the release ZIP, whose extracted copy ran the full unit suite and then the release check again",
+  "platform": "Ubuntu 24.04 x86_64",
+  "python": "3.13.18",
+  "not_repeated_on": [
+    "macOS",
+    "Safari",
+    "Firefox"
+  ],
+  "source_provenance_files_verified": 469,
+  "public_source_sha256": "b5819c85cf2769fb676ad3813b990c989d056066067f8deb744716d8a3851927",
+  "authored_demo": {
+    "command": "python3 scripts/build_demo.py",
+    "replays": 3,
+    "turns": 81,
+    "re_resolution": "passed",
+    "embedded_payload_equality": "passed",
+    "viewer_sha256": "d02f77eb07a0c648fc2f557ecf43141634fcef482a88133e964a20b8a4d14f56",
+    "tree_unchanged_after_rebuild": true,
+    "inference_executed": false
+  },
+  "public_release_verification": {
+    "command": "python3 scripts/verify_public_release.py",
+    "status": "passed",
+    "release_inventory_files": 498,
+    "files_outside_inventory": 0,
+    "removed_or_withheld_files_present": 0,
+    "withheld_files_listed_by_hash": 19,
+    "whitespace_normalized_withheld_check": "passed for all 19 withheld files",
+    "distribution_scan": "passed",
+    "files_scanned": 498,
+    "regression_tests": "src/tests/test_release_verifier.py: an extra file, a reformatted synthetic withheld file, a home-folder path in .js, .txt and .cff files, and a checksum or cache file outside the archive root's allowed places each fail the check",
+    "exact_hash_checks": {
+      "removed_development_notes": 38,
+      "withheld_files": 19
+    }
+  },
+  "full_unit_suite": {
+    "command": "cd src && python3 -m unittest discover -s tests (in the extracted release ZIP)",
+    "tests_run": 869,
+    "passed": 868,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip_reason": "macOS-only native clock probe",
+    "seconds": 596.985,
+    "exit_code": 0,
+    "status": "passed",
+    "log": "v1.0.1-linux-unit-suite.txt"
+  },
+  "viewer_direct_file_check": {
+    "script": "scripts/viewer-direct-file-check.js",
+    "browser": "Google Chrome for Testing 158.0.8127.88, headless, driven by @playwright/cli on Node.js 22.23.5",
+    "address": "file: address of demo/Founding-Lines-V1.html",
+    "viewport": [
+      1440,
+      900
+    ],
+    "recordings": [
+      {
+        "name": "Economic openings",
+        "turns": 36,
+        "opened_at_turn": 1,
+        "sought_to_turn": 18,
+        "turn_after_play": 19,
+        "seats_listed": 4,
+        "seat_view_opened": true
+      },
+      {
+        "name": "Finite Spring Rights",
+        "turns": 23,
+        "opened_at_turn": 1,
+        "sought_to_turn": 11,
+        "turn_after_play": 12,
+        "seats_listed": 4,
+        "seat_view_opened": true
+      },
+      {
+        "name": "Constitutional Weights",
+        "turns": 22,
+        "opened_at_turn": 1,
+        "sought_to_turn": 11,
+        "turn_after_play": 12,
+        "seats_listed": 4,
+        "seat_view_opened": true
+      }
+    ],
+    "seat_selector_label": "Recorded seat view",
+    "console_errors": 0,
+    "page_errors": 0,
+    "status": "passed",
+    "limits": "Scripted smoke check of loading, seeking, playing and one seat view per recording. It does not cover every panel, the scenario editor, file export, Safari or Firefox.",
+    "screenshots": {
+      "docs/assets/viewer-whole-world.png": [
+        1440,
+        900
+      ],
+      "docs/assets/viewer-governor-view.png": [
+        1440,
+        900
+      ]
+    },
+    "layout_observation": "At 390 by 844 the toolbar covers the resource cards (layout screenshot from the same run, not committed). A macOS review saw it overlap a resource card at 1280 by 720. To be fixed before any hosted viewer."
+  },
+  "report": {
+    "renderer": "scripts/render_report.py with reportlab 4.4.10",
+    "pages": 4,
+    "sha256": "416b4a75ebabfa4901daa7efa7703714e200cc65311773ca584e821960adb1d2"
+  },
+  "replays_resealed": {
+    "distinct_replays": 39,
+    "changed_fields": [
+      "replay_sha256",
+      "runtime.machine"
+    ],
+    "turns_decisions_states_checkpoints": "unchanged from 1.0.0",
+    "current_schema_replays_re_resolved": 38
+  },
+  "native_host_policy": {
+    "launch_without_configured_machine": "stops before any work with an explanation",
+    "receipt_trust": "configured machine (FOUNDING_LINES_STUDIO_HOST) or the anonymized label reference-host.local",
+    "regression_tests": [
+      "src/tests/test_host_policy.py",
+      "src/tests/test_native_receipt_host.py",
+      "src/tests/test_studio_setup.py",
+      "src/tests/test_studio_timed_lease.py"
+    ]
+  },
+  "withheld_since_1_0_0": {
+    "development_only_source_and_test_files": 18,
+    "machine_preflight_records": 1,
+    "timings_removed_from": "src/manifests/long-run-pins.json"
+  },
+  "legacy_fixture": {
+    "file": "scripted-v1.json",
+    "copies": [
+      "src/replays/scripted-v1.json",
+      "v1/replays/scripted-v1.json"
+    ],
+    "digest_checked": true,
+    "re_resolved": false,
+    "reason": "historical V1-format compatibility fixture; the V1 engine is not part of this repository and experiment.py verify reports 'V1 verifier not installed'"
+  },
+  "continuous_integration": "the workflow rebuilds the demo, requires git diff --exit-code, then runs the release check",
+  "extracted_zip_check": {
+    "commands": [
+      "python3 scripts/package_release.py <new zip>",
+      "extract into an empty folder",
+      "python3 scripts/verify_public_release.py",
+      "python3 scripts/build_demo.py (viewer hash unchanged)",
+      "cd src && python3 -m unittest discover -s tests",
+      "python3 scripts/verify_public_release.py (again, after the suite)"
+    ],
+    "status": "passed"
+  }
+}

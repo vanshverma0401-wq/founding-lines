@@ -21,7 +21,7 @@ def fixture():
                farm=n-effort-wood,wood=wood,priority='Authored land stewardship',statement='Fictional habitat exercise.')}
         t=e.record(c,w,ds,i);w=t['after'];rs.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},rs,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'paid habitat repair and finite forest inventory'})
+                   {'machine':'reference-host.local','purpose':'paid habitat repair and finite forest inventory'})
     e.verify(r);return r
 
 if __name__=='__main__':

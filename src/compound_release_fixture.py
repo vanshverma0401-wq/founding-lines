@@ -85,7 +85,7 @@ def run(seed,case):
                 'priority':'Authored stress control','statement':'No model inference; authored equal-intent schedule.'}}
         row=e.record(c,w,decisions,i); rows.append(row); w=row['after']
     r=e.make_replay(c,{s:'Authored stress control' for s in e.SEATS},rows,'scripted',
-        {'machine':'Mac-Studio.local','purpose':'held-out combined river and delivery shocks',
+        {'machine':'reference-host.local','purpose':'held-out combined river and delivery shocks',
         'case':case,'seed':seed,'exposures':dict(exposure),'published_eta':planned_eta})
     e.verify(r)
     return r

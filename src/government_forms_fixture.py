@@ -38,7 +38,7 @@ def fixture(withdrawn=False,legacy=False):
                                  statement='This is a controlled example; not a live model decision.')}
         row=engine.record(c,w,ds,i);records.append(row);w=row['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'ratified alternate ballot weights and actual rights'})
+                         {'machine':'reference-host.local','purpose':'ratified alternate ballot weights and actual rights'})
     engine.verify(r)
     return r
 

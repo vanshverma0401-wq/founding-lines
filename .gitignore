@@ -14,3 +14,4 @@ src/replays/live*.json
 src/replays/smoke*.json
 private-runs/
 tmp/
+output/

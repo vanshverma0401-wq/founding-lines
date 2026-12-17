@@ -22,7 +22,7 @@ def fixture():
                 farm=farm,wood=n-effort-farm,priority='Authored creative exercise',statement='Invented voices, never a real-world culture model.')}
         t=e.record(c,w,ds,i);w=t['after'];ts.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},ts,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'cultural continuity, actual interpreter work and recorded voluntary attendance'})
+                   {'machine':'reference-host.local','purpose':'cultural continuity, actual interpreter work and recorded voluntary attendance'})
     e.verify(r);return r
 if __name__=='__main__':
     r=fixture();e.write(r,e.ROOT/'replays'/'scripted-heritage.json');print(r['replay_sha256'])

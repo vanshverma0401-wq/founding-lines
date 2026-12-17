@@ -46,7 +46,7 @@ def fixture(protected=False, defended=False):
                                  statement='This is a controlled board rule exercise, not model behavior.')}
         entry=engine.record(c,w,ds,i);ts.append(entry);w=entry['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},ts,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'fictional nonconsensual crown, exact upkeep and no civilian asset transfer'})
+                         {'machine':'reference-host.local','purpose':'fictional nonconsensual crown, exact upkeep and no civilian asset transfer'})
     engine.verify(r)
     return r
 

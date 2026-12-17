@@ -28,7 +28,7 @@ def fixture(stress=False):
                 statement='Fictional and non-calibrated capability exercise.')}
         t=e.record(cfg,w,ds,i);rs.append(t);w=t['after']
     r=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},rs,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'births, lifespan exits, aging and migration in distinct ledgers'})
+                   {'machine':'reference-host.local','purpose':'births, lifespan exits, aging and migration in distinct ledgers'})
     e.verify(r);return r
 
 if __name__=='__main__':

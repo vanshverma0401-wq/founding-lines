@@ -29,7 +29,7 @@ def fixture():
                 farm=n-3-effort,wood=3,priority='Authored civilian freight',statement='Authored scenario decision.')}
         t=e.record(c,w,ds,i);w=t['after'];rs.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},rs,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'working ports, seasonal supply route, true cargo delay and single arrival'})
+                   {'machine':'reference-host.local','purpose':'working ports, seasonal supply route, true cargo delay and single arrival'})
     e.verify(r)
     return r
 if __name__=='__main__':

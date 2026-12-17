@@ -57,7 +57,7 @@ def run(staff=True):
                   farm=farm,wood=n-effort-farm,priority='Authored employment check',statement='Not a model generated action.')}
         row=e.record(cfg,world,d,i);rows.append(row);world=row['after']
     r=e.make_replay(cfg,{s:'Authored apprenticeship fixture' for s in e.SEATS},rows,'scripted',
-                    {'machine':'Mac-Studio.local','purpose':'cash, actual jobs and production receipts','staffed':staff})
+                    {'machine':'reference-host.local','purpose':'cash, actual jobs and production receipts','staffed':staff})
     e.verify(r);return r
 
 

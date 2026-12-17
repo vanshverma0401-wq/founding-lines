@@ -46,7 +46,7 @@ def fixture():
                                     priority='Authored political test',statement='This is a scripted choice, not model output.')}
         row=engine.record(c,w,ds,i);rs.append(row);w=row['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rs,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'fictional politics integration, not model behavior'})
+                         {'machine':'reference-host.local','purpose':'fictional politics integration, not model behavior'})
     engine.verify(r)
     for turn,want in EVENTS.items():
         seen=[x['kind'] for x in rs[turn-1]['events']]

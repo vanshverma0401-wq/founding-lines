@@ -51,7 +51,7 @@ def fixture(seed, refused=False):
         records.append(row)
         w=row['after']
     replay=e.make_replay(c,{s:'Authored round-trip fixture' for s in e.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','case':'host-withdraws' if refused else 'completed',
+                         {'machine':'reference-host.local','case':'host-withdraws' if refused else 'completed',
                           'seed':seed})
     e.verify(replay)
     return replay

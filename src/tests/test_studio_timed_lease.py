@@ -54,7 +54,10 @@ class TimedLease(unittest.TestCase):
             root=project/'sibling-worktree';root.mkdir()
             folder=project/'private';folder.mkdir(mode=0o700)
             scenario=Path(timed_match.ROOT)/'scenario-full-scope-candidate.json'
+            # The configured native machine gets past the host check, so the busy lease is what stops both entries.
             with lease.acquire(project),patch.object(timed_match,'ROOT',root), \
+                    patch.dict(os.environ,{'FOUNDING_LINES_STUDIO_HOST':'operator-studio.local'}), \
+                    patch('socket.gethostname',return_value='operator-studio.local'), \
                     patch.object(timed_match,'source_pins',return_value={}),patch.object(live,'pins',return_value={}), \
                     patch.object(live,'server') as server:
                 with self.assertRaisesRegex(ValueError,'already running'):

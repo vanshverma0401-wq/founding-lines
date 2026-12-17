@@ -128,7 +128,7 @@ class FrozenServiceReplayCompatibility(unittest.TestCase):
         import json
         path=engine.ROOT/'replays'/'scripted-service-continuity.json'
         replay=json.loads(path.read_text())
-        self.assertEqual(replay['replay_sha256'],'16a8d5f29ef78f96a2b482e51e751b5cf59fe8d3a5f41fb815561c898139e98f')
+        self.assertEqual(replay['replay_sha256'],'4ee019ddd22e95424e791651dbacd177efee6c3b31d61b06c0c2fa169b0bf71e')
         self.assertNotIn('service_works',replay['scenario'])
         self.assertTrue(engine.verify(replay))
 
@@ -187,4 +187,4 @@ class PortableFutureOnlyPlan(unittest.TestCase):
             return sum(e['food'] for e in row['events'] if e['kind']=='production')
         self.assertLess(ordinary_food(replay['turns'][19]),ordinary_food(self.parent['turns'][19]))
         self.assertTrue(self.parent['complete'])
-        self.assertEqual(self.parent['replay_sha256'],'16a8d5f29ef78f96a2b482e51e751b5cf59fe8d3a5f41fb815561c898139e98f')
+        self.assertEqual(self.parent['replay_sha256'],'4ee019ddd22e95424e791651dbacd177efee6c3b31d61b06c0c2fa169b0bf71e')

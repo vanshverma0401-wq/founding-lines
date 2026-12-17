@@ -78,7 +78,7 @@ def run(seed,turns,selected_output=None):
             raise RuntimeError(f'Seed {seed}, turn {i+1}, orders {[d["action"] for d in ds.values()]}: {err}') from err
         evidence.update(v['kind'] for v in t['events']);orders.update(x['action']['order'] for x in ds.values())
     replay=e.make_replay(c,{s:'Authored robustness sampling' for s in e.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'seeded test deliberately not a local model match'})
+                         {'machine':'reference-host.local','purpose':'seeded test deliberately not a local model match'})
     e.verify(replay)
     if selected_output:e.write(replay,selected_output)
     return {'seed':seed,'turns':turns,'hash':replay['replay_sha256'],'last_state':records[-1]['checkpoint_sha256'],

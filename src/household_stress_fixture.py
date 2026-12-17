@@ -45,7 +45,7 @@ def run(seed,case):
                 statement='Matched authored rule check, not model output.')}
         t=e.record(c,w,rows,i);records.append(t);w=t['after']
     r=e.make_replay(c,{s:'Authored household stress fixture' for s in e.SEATS},records,'scripted',
-          {'machine':'Mac-Studio.local','purpose':'post-consent food reserves and lived headcount over age transitions',
+          {'machine':'reference-host.local','purpose':'post-consent food reserves and lived headcount over age transitions',
            'seed':seed,'case':case})
     e.verify(r);return r
 

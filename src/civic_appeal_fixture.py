@@ -44,7 +44,7 @@ def fixture(branch='remedy',resume_at=None):
                 statement='Conditional title change, not model behavior.')}
         row=engine.record(c,w,ds,i);w=row['after'];rs.append(row)
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rs,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'Elected jurisdiction review; no inference'})
+                   {'machine':'reference-host.local','purpose':'Elected jurisdiction review; no inference'})
     engine.verify(r);return r
 
 

@@ -38,7 +38,7 @@ def fixture(branch='meals',resume_at=None):
                 wood=n-effort-farm,effort=effort,priority='Authored public reserve',statement='Fictional consent and public meals.')}
         row=engine.record(c,w,ds,i);w=row['after'];rs.append(row)
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rs,'scripted',
-                    {'machine':'Mac-Studio.local','purpose':'Finite federation accounts; no inference'})
+                    {'machine':'reference-host.local','purpose':'Finite federation accounts; no inference'})
     engine.verify(r);return r
 
 

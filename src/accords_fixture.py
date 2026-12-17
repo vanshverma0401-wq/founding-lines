@@ -32,7 +32,7 @@ def fixture():
                         statement='Scenario command, not model output.')}
         t=e.record(cfg,w,picks,i);w=t['after'];records.append(t)
     replay=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'multi-party pooled obligation and adjudicated release'})
+                         {'machine':'reference-host.local','purpose':'multi-party pooled obligation and adjudicated release'})
     e.verify(replay)
     return replay
 

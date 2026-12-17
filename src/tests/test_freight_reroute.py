@@ -107,7 +107,7 @@ class Detour(unittest.TestCase):
 
     def test_legacy_freight_has_no_rerouting_fields_and_keeps_digest(self):
         r=fixture()
-        self.assertEqual(r['replay_sha256'],'5d1bb62e1f9438050adf405a9411d1068f4ed978214f31dd78deab6fb361c1de')
+        self.assertEqual(r['replay_sha256'],'223a003b67d9025e6c1e6685511a5981185f089c5b619f96590f9f35849c82af')
         self.assertNotIn('reroute_freight',r['turns'][REROUTE-1]['observations']['a']['targets'])
 
 

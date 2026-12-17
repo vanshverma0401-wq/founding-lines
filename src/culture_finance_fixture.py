@@ -23,7 +23,7 @@ def fixture():
                     'farm':farm,'wood':n-farm-eff,'priority':'Authored policy test','statement':'Authored input.'}}
         t=e.record(c,w,ds,i);turns.append(t);w=t['after']
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},turns,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'delayed archive sharing and closed-ledger game credit'})
+                   {'machine':'reference-host.local','purpose':'delayed archive sharing and closed-ledger game credit'})
     e.verify(r);return r
 
 if __name__=='__main__':

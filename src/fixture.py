@@ -37,7 +37,7 @@ def fixture():
         d={s:{'action':actions[s],'source':'scripted','attempts':[]} for s in e.SEATS}
         t=e.record(c,w,d,i);records.append(t);w=t['after']
     r=e.make_replay(c,{s:'Scripted fixture' for s in e.SEATS},records,'scripted',
-                    {'machine':'Mac-Studio.local','purpose':'mechanics and visualization fixture'})
+                    {'machine':'reference-host.local','purpose':'mechanics and visualization fixture'})
     e.verify(r)
     return r
 

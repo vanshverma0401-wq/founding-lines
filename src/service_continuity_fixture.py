@@ -42,7 +42,7 @@ def fixture(one_sided=False):
                                     priority='Authored civic continuity',statement='Scripted evidence, not a model choice.')}
         row=engine.record(c,w,picks,i);rs.append(row);w=row['after']
     replay=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rs,'scripted',
-                              {'machine':'Mac-Studio.local','purpose':'real cohort service benefit under separate effective administration'})
+                              {'machine':'reference-host.local','purpose':'real cohort service benefit under separate effective administration'})
     engine.verify(replay)
     return replay
 

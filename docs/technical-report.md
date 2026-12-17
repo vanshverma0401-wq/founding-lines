@@ -26,7 +26,7 @@ Each decision window freezes the seats' observations before actions resolve. An 
 
 The state transition is deterministic given the scenario, committed state and accepted decisions. Scenario and replay digests bind the artifact to a particular configuration and action history. Deterministic replay reconstructs the committed outcomes; it does not reproduce a fresh stochastic inference trajectory.
 
-The implementation uses Python's standard library for the engine and replay tooling. Browser interfaces are HTML, CSS and JavaScript, with graphics drawn from recorded state. Native local inference adapters use separately installed llama.cpp-compatible servers and weights. Current-machine hostname checks are optional and disabled by default; setting `FOUNDING_LINES_REQUIRE_STUDIO_HOST=1` requires the original Studio hostname. Installing models or running timed inference is not necessary to inspect the public demo.
+The implementation uses Python's standard library for the engine and replay tooling. Browser interfaces are HTML, CSS and JavaScript, with graphics drawn from recorded state. Native local inference adapters use separately installed llama.cpp-compatible servers and weights. Native real-clock execution is outside the public release scope: it runs only on a machine its operator names in `FOUNDING_LINES_STUDIO_HOST`, launch stops early with an explanation otherwise, and published receipts carry the anonymized machine label `reference-host.local`. Installing models or running timed inference is not necessary to inspect the public demo.
 
 ## 3. Replay and inspection
 
@@ -42,7 +42,7 @@ The three public scenes cover economic openings, shared water rights and governm
 
 There are three levels of evidence: the fresh public-snapshot checks, historical Studio execution records, and exploratory model behavior. They have different scopes and are reported separately.
 
-**Public snapshot.** The code baseline is development revision `79861b70349292a8d6c05b689a6ea062d0fdd597`; the public source adds optional hostname checks and portability regressions. A source provenance manifest pins exported files, including the parent adapter dependencies. Fresh replay verification checks the three authored demo recordings. A distribution scan checks for model weights, common credential formats, private chat links and machine-specific paths. The full suite passed 882 tests in 700.773 seconds, with no failures, errors or skips. Hostname pinning is off by default and has explicit default-portability and strict-mode regression tests. A limited in-app-browser localhost smoke passed; direct-file and Safari operation remain unverified. Detailed outcomes are recorded in the release evidence files.
+**Public snapshot.** The code baseline is development revision `79861b70349292a8d6c05b689a6ea062d0fdd597`; the public source adds the host policy described in section 2 and portability regressions. A source provenance manifest pins exported files, including the parent adapter dependencies. Fresh replay verification checks the three authored demo recordings. A distribution scan checks for model weights, common credential formats, private chat links and machine-specific paths. For version 1.0.1 the full suite passed 868 tests on Linux, with one macOS-only clock probe skipped and no failures or errors; version 1.0.0 passed 882 tests on macOS. Regression tests cover native launch eligibility and receipt verification together, without inference. A scripted direct-file check of the viewer passed in headless Chrome on Linux; Safari and Firefox remain unverified. Detailed outcomes are recorded in the release evidence files.
 
 **Historical Studio execution.** A saved 11 December receipt for checkpoint `da898923b2cf2882610fe4e56911a0d8ba037e75` reports 830 tests passing without failures, errors or skips. It reports the following genuine uninterrupted same-boot acceptance runs:
 
@@ -54,15 +54,15 @@ There are three levels of evidence: the fresh public-snapshot checks, historical
 
 Independent clock and replay checks were reported successful for all three presets. These are two-model acceptance runs totaling 195 rounds and 780 accepted decisions. Acceptance counts submitted decisions, not successful in-world outcomes or independent experimental replications. The source exported publicly includes subsequent editor and viewer patches, so those earlier Studio checks do not certify the later code.
 
-A Studio Chrome harness reported 10 named groups passing. That count is neither an individual assertion count nor evidence for Safari or another device. The later private extracted-package wrapper failed because its own import path omitted `replay_archive`. The builder had succeeded, but the remaining extraction, endpoint, corruption and spectator-redaction gates were not completed. No live Studio recheck was performed for this public package, and preserved timed runs were not repeated.
+A Studio Chrome harness reported 10 named groups passing. That count is neither an individual assertion count nor evidence for Safari or another device. These Studio records are historical, as of 11 December 2026. No live Studio recheck was performed for this public package, and preserved timed runs were not repeated. The private spectator package is outside the scope of this release.
 
 ## 5. Exploratory model observations
 
-Development pilots used Qwen2.5 3B and Llama3.2 3B. An internal ledger summarizes 24 replays with 2,800 model decisions. Available actions and selected actions were often different: the ledger records only three harvest choices, no cleared neutral-model trade, and several frequently listed civic or industry orders that were never selected. Authored demonstrations of these mechanisms cannot be substituted for voluntary model use.
+Development pilots used Qwen2.5 3B and Llama3.2 3B. The counts in this section come from private development records that are not in this repository, so they cannot be checked from the public files. An internal ledger summarizes 24 replays with 2,800 model decisions. Available actions and selected actions were often different: the ledger records only three harvest choices, no cleared neutral-model trade, and several frequently listed civic or industry orders that were never selected. Authored demonstrations of these mechanisms cannot be substituted for voluntary model use.
 
 A ten-game founding-choice batch recorded 46 founding decisions and 1,200 seasonal decisions from models without fallbacks. In four shuffled-order games, the first listed founding candidate differed from the nearest candidate in all 16 initial decisions. Each model chose the first listed item in seven of its eight initial decisions. The games reused a world seed and candidate sets, and seats interacted. These results are descriptive evidence of interface sensitivity in the tested configuration, not an independently replicated general preference.
 
-In a matched pilot, stating the text limits reduced Qwen priority-field rejections from 13 in 20 attempts to one in nine. This observation motivates a focused interface experiment. It does not establish a causal effect across models, seeds or tasks: replication, counterbalancing and a prospectively frozen analysis are still required.
+In the matched pilot, Qwen2.5 3B's priority-field rejections occurred in 13 of 20 attempts under the earlier condition and one of nine attempts with explicit limits and retry feedback. This is a descriptive observation from one configuration, not evidence of a causal effect across models, seeds or tasks.
 
 The founding-choice batch overlaps the broader development evidence and is not added to it as an independent sample. Private exact prompts and outputs are withheld from the public package. The behavioral counts here are traceable development summaries, not fully reproducible public behavioral datasets.
 
@@ -74,7 +74,7 @@ The current behavioral evidence involves two small model identities and few shar
 
 Many advanced systems have scripted success, refusal and interruption tests but little model uptake. Lack of uptake may reflect capability, cost, prompt presentation, target availability or other environmental choices. The evidence is insufficient to assign one explanation without controlled comparisons.
 
-Native launchers retain their model, source, clock and filesystem requirements; the current-machine hostname pin is optional. The public source is not a turnkey cross-platform inference service. The earlier 27-part development plan is broader than public V1; publishing this version does not close its remaining items. There is no human usability study, completed four-model comparison or final certification of the private spectator package.
+Native launchers retain their model, source, clock and filesystem requirements. Native timed matches and forks, including the Studio launcher that starts them, run only on an operator-configured machine (section 2); other tools keep optional hostname pinning. The public source is not a turnkey cross-platform inference service. Public V1 contains no four-model comparison results or model rankings. Separate research and validation work is outside the scope of this release. There is no human usability study.
 
 ## 7. Reproduction and next experiment
 
@@ -82,7 +82,7 @@ The public package supports a bounded reproducibility claim: an independent read
 
 A next study should select one question before expanding the simulation. A suitable question is whether option presentation and explicit schema limits change valid response rates and action selection. The engine, legal opportunities, resource conditions, model snapshots, templates, retry policy, sampling configuration and outcome definitions should be frozen. Option order and text-limit treatment should be counterbalanced across independent sessions and held-out seeds. Invalid output, fallback, valid alternative choice and successful resolution should remain separate outcomes.
 
-The existing four-local-model protocol provides identity pinning, context and timing qualification, seat rotations and a held-out block. Those stages remain future work. Four rotations alone would still be a descriptive pilot; stronger conclusions require replication at the match or block level and sensitivity to scenario assumptions.
+Public V1 contains no four-model comparison results or model rankings. Separate research and validation work is outside the scope of this release. A small number of rotations would still be a descriptive pilot; stronger conclusions require replication at the match or block level and sensitivity to scenario assumptions.
 
 ## 8. Contributions and artifact availability
 
@@ -98,4 +98,3 @@ The geographic sample is made with Natural Earth. The publisher's public-domain 
 2. `demo/replay-manifest.json`: authored examples, replay identities and offline viewer hash.
 3. `docs/release-evidence.md` and `evidence/`: executed public checks and historical/open gate distinctions.
 4. `src/engine.py` and `src/replay_archive.py`: game state, deterministic resolution and replay storage.
-5. `src/study_four_local.py`: registered comparison and native qualification requirements; not a completed result.

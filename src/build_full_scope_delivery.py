@@ -1,5 +1,5 @@
 """Make a local private viewer candidate only after three independently audited Studio presets."""
-from host_policy import studio_host_allowed
+from host_policy import receipt_host_trusted, studio_host_allowed
 import argparse
 import hashlib
 import json
@@ -32,7 +32,7 @@ def collect(run, output):
     recorded_steps={x.get('step'):x.get('exit') for x in state.get('steps',[]) if isinstance(x,dict)}
     audited=['full-suite','founding-fairness','smoke','smoke-audit','study-comparison']
     audited.extend(f'{prefix}-{n}' for n in DURATIONS for prefix in ('run','audit'))
-    if state.get('host')!='Mac-Studio.local' or any(recorded_steps.get(label)!=0 for label in audited):
+    if not receipt_host_trusted(state.get('host')) or any(recorded_steps.get(label)!=0 for label in audited):
         raise ValueError('Sealed queue is missing successful Studio stages')
     demos=[]
     for n in DURATIONS:

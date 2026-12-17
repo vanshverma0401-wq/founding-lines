@@ -33,7 +33,7 @@ def fixture(case='care',resume_at=None):
                 wood=workers-f-effort,effort=effort,priority='Authored town care',statement='Fictional access, not model behavior.')}
         row=engine.record(c,w,ds,i);w=row['after'];rows.append(row)
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'Earmarked colony meal access with no model calls'})
+                   {'machine':'reference-host.local','purpose':'Earmarked colony meal access with no model calls'})
     engine.verify(r);return r
 
 

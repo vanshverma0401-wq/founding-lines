@@ -20,7 +20,7 @@ class LiveObserverTest(unittest.TestCase):
             cfg=engine.prepare(sc)
             scenario=(p/'scenario.json');scenario.write_text(json.dumps(sc))
             jp=p/'run.checkpoint.json'
-            pin={'machine':'Mac-Studio.local','scenario_file_sha256':hashlib.sha256(scenario.read_bytes()).hexdigest(),
+            pin={'machine':'reference-host.local','scenario_file_sha256':hashlib.sha256(scenario.read_bytes()).hexdigest(),
                  'assignments':{s:{'name':'Testing dummy, no generation'} for s in engine.SEATS}}
             # A valid zero-turn checkpoint can be viewed; a temp file must not be read.
             jp.write_text(json.dumps({'pins':pin,'records':[]}))

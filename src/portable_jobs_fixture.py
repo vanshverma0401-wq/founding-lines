@@ -60,7 +60,7 @@ def run(seed,case):
                        statement='Deterministic engineering fixture; not model output.')}
         rec=e.record(cfg,world,rows,i);records.append(rec);world=rec['after']
     replay=e.make_replay(cfg,{s:'Authored portable job test' for s in e.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','case':case})
+                         {'machine':'reference-host.local','case':case})
     e.verify(replay)
     return replay
 

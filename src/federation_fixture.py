@@ -45,7 +45,7 @@ def fixture(refused=False):
                                  statement='Governance mechanics fixture; not an AI decision.')}
         row=engine.record(c,w,ds,i);records.append(row);w=row['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'four-party civic terms and actual dues'})
+                         {'machine':'reference-host.local','purpose':'four-party civic terms and actual dues'})
     engine.verify(r)
     return r
 

@@ -56,7 +56,7 @@ def authored():
                statement='Scripted actions, real coastline shape only, no historical claim.')}
         t=e.record(cfg,world,choices,i);world=t['after'];records.append(t)
     r=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},records,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'playable coastline pack and custom inventory assessment'})
+                   {'machine':'reference-host.local','purpose':'playable coastline pack and custom inventory assessment'})
     e.verify(r);return r
 
 if __name__=='__main__':

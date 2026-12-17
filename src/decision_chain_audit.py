@@ -1,5 +1,5 @@
 """Exact replay decision-chain attribution, without speculation about motive or rank."""
-from host_policy import studio_host_allowed
+from host_policy import receipt_host_trusted, studio_host_allowed
 from collections import Counter, defaultdict
 import argparse
 import json
@@ -80,9 +80,9 @@ def identity(replay,s,d):
     native_seed=(not clock or (type(ld.get('seed_base')) is int and ld['seed_base']==assign.get('seed_base')
                                and type(attempt.get('seed')) is int))
     if (pin and native_seed and ld.get('name')==label==attempt.get('model') and
-        ((clock.get('evidence')=='studio-real-clock' and clock.get('host')=='Mac-Studio.local' and
+        ((clock.get('evidence')=='studio-real-clock' and receipt_host_trusted(clock.get('host')) and
           assign.get('mode')=='local' and assign.get('label')==label and d.get('clock_status')=='accepted')
-          or (not clock and local.get('machine')=='Mac-Studio.local'))):
+          or (not clock and receipt_host_trusted(local.get('machine'))))):
         return {**result,'control':'pinned_local','identity_evidence':'recorded_weight_pin',
                 'weights_sha256':pin[1]}
     return {**result,'control':'declared_automatic','identity_evidence':'not_weight_verified'}

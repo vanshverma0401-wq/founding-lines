@@ -18,7 +18,7 @@ def fixture(shock=True):
                     'farm':farm,'wood':n-farm-eff,'priority':'Authored experiment','statement':'Authored fixed decision.'}}
         t=e.record(cfg,w,ds,i);turns.append(t);w=t['after']
     r=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},turns,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'two fixed orders, environment-only difference'})
+                   {'machine':'reference-host.local','purpose':'two fixed orders, environment-only difference'})
     e.verify(r);return r
 
 if __name__=='__main__':

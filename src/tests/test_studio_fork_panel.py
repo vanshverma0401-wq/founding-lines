@@ -106,7 +106,9 @@ class BrowserFork(TestCase):
     def test_browser_requires_confirmed_fresh_match_then_resume(self):
         with server(self.launcher) as req, patch.object(panel.forkio,'open_context',return_value=SimpleNamespace()), \
              patch.object(panel.native,'_collect',return_value=self.pin) as collect, \
-             patch('studio_setup.subprocess.Popen') as popen:
+             patch('studio_setup.subprocess.Popen') as popen, \
+             patch.object(studio_setup,'ROOT',self.root/'mock-src'):
+            # The launcher's project lock then lives in this test's temporary folder, not the checkout.
             fake=Mock();fake.poll.return_value=None;popen.return_value=fake
             self.assertEqual(req('/api/timed-fork/start',{**self.command,'confirmed':False})[0],400)
             self.assertEqual(req('/api/timed-fork/start',{**self.command,'challenge':'stale'})[0],400)

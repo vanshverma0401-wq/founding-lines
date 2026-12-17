@@ -1,5 +1,5 @@
 """Local-only Studio match settings and preflight page (does not call providers)."""
-from host_policy import studio_host_allowed
+from host_policy import require_native_host
 import argparse
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
@@ -54,7 +54,7 @@ class LocalLauncher:
         finally:os.close(fd)
     def launch(self, raw):
         with self.lock:
-            if not studio_host_allowed():raise ValueError('Launch only on Mac Studio')
+            require_native_host()
             self.assert_idle()
             p=match_setup.preflight(raw,ROOT)
             d=p['setup']; roster=d['seats']

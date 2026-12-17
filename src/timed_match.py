@@ -1,5 +1,5 @@
 """Real-clock Studio runner. Launch locally; inject other credential-owned adapters in Python."""
-from host_policy import studio_host_allowed
+from host_policy import native_host_problem, receipt_host_trusted, require_native_host
 import argparse
 import copy
 from contextlib import ExitStack, contextmanager
@@ -123,7 +123,7 @@ def _verify_clock_segment(r, *, inherited):
     if set(t['assignments'])!=set(SEATS) or t['scheduled_windows']!=cfg.count:
         raise ValueError('Timed assignment or clock count mismatch')
     if t['evidence'] not in ('synthetic','studio-real-clock') or (
-            t['evidence']=='studio-real-clock' and t['host']!='Mac-Studio.local'):
+            t['evidence']=='studio-real-clock' and not receipt_host_trusted(t['host'])):
         raise ValueError('Timed run host provenance is invalid')
     if elapsed(t['origin'],t['sealed_sample'])<t['real_elapsed_ns']:
         raise ValueError('Sealed sample does not cover reported real elapsed time')
@@ -239,8 +239,10 @@ class Runner:
         self.cfg=c;self.schedule=schedule;self.assignments=copy.deepcopy(assignments);self.adapters=adapters
         self.clock=StudioClock() if clock is None else clock
         self.testing=testing
-        if not testing and (type(self.clock) is not StudioClock or not studio_host_allowed()):
-            raise ValueError('Real clock runs require the verified Mac Studio')
+        if not testing:
+            require_native_host()
+            if type(self.clock) is not StudioClock:
+                raise ValueError('Real clock runs require the verified Mac Studio clock')
         if not testing and schedule.preset_minutes is not None and any(
             x.get('mode')=='fixture' for x in assignments.values()):
             raise ValueError('Authored/mock fixture adapters cannot earn real preset receipts')
@@ -693,7 +695,8 @@ def main(argv=None):
     p.add_argument('--assignments',type=Path,help='Schema 1 four local/manual seats and exact labels, no secrets')
     p.add_argument('--strict-manual',action='store_true')
     args=p.parse_args(argv)
-    if not studio_host_allowed():p.error('Use Mac Studio')
+    problem=native_host_problem()
+    if problem:p.error(problem)
     assignment={s:{'mode':'local','provider':'llama.cpp',
                     'model':m,'label':l,'seed_base':seed}
                 for s,(m,l,seed) in MODELS.items()}

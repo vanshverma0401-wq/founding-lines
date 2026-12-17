@@ -102,7 +102,7 @@ def run(branch,seed=SEED):
                 'priority':'Authored learning path','statement':'Authored decision, not AI output.'}}
         row=e.record(cfg,w,decisions,i);rows.append(row);w=row['after']
     r=e.make_replay(cfg,{s:'Authored learning fixture' for s in e.SEATS}, rows,'scripted',
-         {'machine':'Mac-Studio.local','purpose':'knowledge choices compared from identical scenario and start',
+         {'machine':'reference-host.local','purpose':'knowledge choices compared from identical scenario and start',
           'branch':branch,'seed':seed})
     e.verify(r)
     return r

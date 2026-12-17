@@ -54,7 +54,7 @@ def fixture(without_consent=False, *, revoke_on=None, resume_at=()):
                                 priority='Authored spring-rights test',statement='Scripted test rather than model behavior.')}
         row=engine.record(c,w,ds,i);records.append(row);w=row['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},records,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'finite water, consent and downstream crop effects'})
+                         {'machine':'reference-host.local','purpose':'finite water, consent and downstream crop effects'})
     engine.verify(r)
     return r
 

@@ -48,7 +48,7 @@ def civic_fixture():
         w=t['after']
     labels={s:'Scripted civic fixture' for s in e.SEATS}
     replay=e.make_replay(c,labels,records,'scripted',
-                        {'machine':'Mac-Studio.local','purpose':'engineering fixture (no live models)'})
+                        {'machine':'reference-host.local','purpose':'engineering fixture (no live models)'})
     e.verify(replay)
     events=[x for row in replay['turns'] for x in row['events']]
     for kind,num in [('road_completed',1),('road_maintained',1),('road_canceled',1),

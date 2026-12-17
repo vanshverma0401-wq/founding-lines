@@ -18,7 +18,7 @@ class NativeGate(TestCase):
             s:{'mode':'local','provider':'llama.cpp','model':m,'label':l,'seed_base':seed}
             for s,(m,l,seed) in native.live.MODELS.items()},schedule=Schedule(120*S,60*S,5*S),
             manifest={'child_scenario_sha256':'1'*64},inherited=[{},{}])
-        self.local={'machine':'Mac-Studio.local','backend':'llama.cpp native local (Metal)',
+        self.local={'machine':'reference-host.local','backend':'llama.cpp native local (Metal)',
             'api_spend_usd':0,'assignments':{s:{'id':a['model']+':3b','name':a['label'],
             'seed_base':a['seed_base'],'weights_sha256':'sha256:'+'1'*64} for s,a in self.fork.assignments.items()},
             'llama_version':'version fixture','temperature':.25,'attempt_limit':3,'max_tokens':256,
@@ -26,7 +26,7 @@ class NativeGate(TestCase):
             'transport_source_sha256':'4'*64,'scenario_file_sha256':'5'*64}
         self.before={'engine.py':'8'*64,'live.py':'3'*64,'../match.py':'4'*64}
         sources={**self.before,'engine.py':'2'*64,'timed_fork_native.py':'0'*64}
-        self.parent={'evidence':'studio-real-clock','host':'Mac-Studio.local',
+        self.parent={'evidence':'studio-real-clock','host':'reference-host.local',
             'runtime_pins':{'local':self.local,'sources':self.before}}
         self.pin={'profile':native.PROFILE,'ancestry_sha256':engine.digest(self.fork.manifest),
             'scenario_sha256':'1'*64,'local':deepcopy(self.local),'sources':sources,
@@ -67,7 +67,9 @@ class NativeGate(TestCase):
     def test_observed_start_fails_closed_before_servers_on_bad_pin_and_unmatched_resume(self):
         with TemporaryDirectory() as d:
             root=Path(d);timed_match.write(root/native.PIN,self.pin)
+            # The project lock is taken beside ROOT; point ROOT into this temporary folder so no lock is left in the checkout.
             with patch.object(native,'_studio'),patch.object(native.forkio,'open_context',return_value=self.fork), \
+                 patch.object(timed_match,'ROOT',root/'mock-src'), \
                  patch.object(native,'_collect',return_value={}),patch.object(native.live,'server') as model:
                 with self.assertRaisesRegex(ValueError,'drifted'):
                     native.start(root)

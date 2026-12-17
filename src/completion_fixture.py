@@ -46,7 +46,7 @@ def fixture():
         rec=e.record(c,w,choices,i)
         turns.append(rec);w=rec['after']
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},turns,'scripted',
-                    {'machine':'Mac-Studio.local','purpose':'controlled farm, fictional group, trade and truce'})
+                    {'machine':'reference-host.local','purpose':'controlled farm, fictional group, trade and truce'})
     e.verify(r)
     return r
 

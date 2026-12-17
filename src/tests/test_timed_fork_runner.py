@@ -140,7 +140,7 @@ class ChildContinuationProof(TestCase):
     def test_tampered_parent_or_offset_counts_fail_even_if_child_digest_resealed(self):
         p,folder,d=self.seal(None)
         relabeled=deepcopy(d);relabeled.pop('replay_sha256')
-        relabeled['runtime']['timed'].update(evidence='studio-real-clock',host='Mac-Studio.local')
+        relabeled['runtime']['timed'].update(evidence='studio-real-clock',host='reference-host.local')
         relabeled['replay_sha256']=engine.digest(relabeled)
         with self.assertRaisesRegex(ValueError,'only synthetic fork evidence'):fork.verify_artifact(relabeled,folder/fork.PARENT_FILE)
         corrupt=deepcopy(d);corrupt.pop('replay_sha256')

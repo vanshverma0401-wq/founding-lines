@@ -24,7 +24,7 @@ def fixture():
                 wood=n-effort-farm,effort=effort,priority='Authored civic exercise',statement='Fictional game test action.')}
         t=e.record(c,w,ds,i);ts.append(t);w=t['after']
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},ts,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'skills access, mobility and distribution from realized production'})
+                   {'machine':'reference-host.local','purpose':'skills access, mobility and distribution from realized production'})
     e.verify(r)
     return r
 if __name__=='__main__':

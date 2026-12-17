@@ -42,7 +42,7 @@ def fixture(branch='accepted',resume_at=None):
                                 priority='Authored continuity evidence',statement='Fictional board decisions, no model calls.')}
         row=engine.record(c,w,ds,i);rows.append(row);w=row['after']
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'Private civic peace renewal with exact future dates'})
+                         {'machine':'reference-host.local','purpose':'Private civic peace renewal with exact future dates'})
     engine.verify(r)
     return r
 

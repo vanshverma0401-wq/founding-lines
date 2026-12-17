@@ -30,7 +30,7 @@ def fixture(held=False,priority=True):
                'statement':'Authored action, not model output.'}}
         t=e.record(cfg,w,ds,i);w=t['after'];turns.append(t)
     r=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},turns,'scripted',
-                    {'machine':'Mac-Studio.local','purpose':'paired water rights, soil restoration, sanitation and two-stage crafting exchange'})
+                    {'machine':'reference-host.local','purpose':'paired water rights, soil restoration, sanitation and two-stage crafting exchange'})
     e.verify(r)
     return r
 

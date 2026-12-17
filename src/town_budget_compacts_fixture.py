@@ -51,7 +51,7 @@ def fixture(which='paid',resume_at=None):
                 statement='Private local budget fixture, not model behavior.')}
         row=engine.record(c,w,ds,i);w=row['after'];rows.append(row)
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'Actual elected grant after renewal; no inference'})
+                   {'machine':'reference-host.local','purpose':'Actual elected grant after renewal; no inference'})
     engine.verify(r);return r
 
 

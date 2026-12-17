@@ -21,7 +21,7 @@ def run():
                     'farm':farm,'wood':n-eff-farm,'priority':'Authored negotiations','statement':'Scripted testing only.'}}
         t=e.record(c,w,ds,i);w=t['after'];rs.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},rs,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'exact scoped counteroffer goods, closure refund and arrival'})
+                   {'machine':'reference-host.local','purpose':'exact scoped counteroffer goods, closure refund and arrival'})
     e.verify(r);return r
 
 if __name__=='__main__':

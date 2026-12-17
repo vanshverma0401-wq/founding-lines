@@ -21,7 +21,7 @@ def fixture():
                 wood=n-effort-farm,effort=effort,priority='Authored household check',statement='Fictional service index only.')}
         t=e.record(c,w,ds,i);w=t['after'];ts.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},ts,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'separate variety stock vs food, access and sanitation proxy'})
+                   {'machine':'reference-host.local','purpose':'separate variety stock vs food, access and sanitation proxy'})
     e.verify(r);return r
 if __name__=='__main__':
     r=fixture();e.write(r,e.ROOT/'replays'/'scripted-welfare.json');print(r['replay_sha256'])

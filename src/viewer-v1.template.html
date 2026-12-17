@@ -45,7 +45,7 @@ html,body{width:100%;max-width:100%;overflow:hidden}.app{width:100%;min-width:0;
 <canvas id="map" tabindex="0" aria-label="Regional map, use arrows to pan, plus or minus to zoom, and Home to fit. Press T or Shift T to move between towns and Enter to open the town panel" aria-describedby="map-status"></canvas><p id="map-status" class="sr-only" role="status" aria-live="polite"></p>
 <div class="controls" aria-label="Map controls">
 <button id="world-view" aria-pressed="true">Whole world</button>
-<label for="seat-view" hidden>What this model saw</label><select id="seat-view" aria-label="What this model saw"><option value="">What this model saw…</option></select>
+<label for="seat-view" hidden>Recorded seat view</label><select id="seat-view" aria-label="Recorded seat view"><option value="">Recorded seat view…</option></select>
 <label for="map-layer" hidden>Map layer</label><select id="map-layer" aria-label="Map layer"><option value="world">All layers</option><option value="economy">Economy</option><option value="forces">Groups</option><option value="territory">Territory</option><option value="diplomacy">Diplomacy</option></select><button id="fit" title="Fit world">Fit world</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button>
 </div>
 <div class="region-name" id="region-name"></div><p id="map-activity" hidden role="status"></p><div id="resource" class="resource" aria-label="Settlements and recorded resources"></div>
@@ -2263,7 +2263,9 @@ function update(reset=true){
  const r=replay(),turn=t(), legacy=!spatial();
  if(reset){
    txt('mode',modeName(r));
-   $('seat-view').replaceChildren(new Option('What this model saw…',''),...sides().map(s=>new Option(sname(s),s)));
+   const seatLabel=r.mode==='scripted'?'Recorded seat view':'What this model saw';
+   $('seat-view').setAttribute('aria-label',seatLabel);document.querySelector('label[for="seat-view"]').textContent=seatLabel;
+   $('seat-view').replaceChildren(new Option(seatLabel+'…',''),...sides().map(s=>new Option(sname(s),s)));
  }
  $('seat-view').value=app.perspective;$('seat-view').disabled=legacy;
  $('world-view').setAttribute('aria-pressed',String(!app.perspective));

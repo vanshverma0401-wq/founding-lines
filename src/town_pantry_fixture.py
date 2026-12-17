@@ -46,7 +46,7 @@ def run(seed,case):
                 statement='Scripted proof of a local physical supply chain, not model behavior.')}
         row=e.record(cfg,world,ds,i);rows.append(row);world=row['after']
     r=e.make_replay(cfg,{s:'Authored local pantry' for s in e.SEATS},rows,'scripted',
-                   {'machine':'Mac-Studio.local','case':case})
+                   {'machine':'reference-host.local','case':case})
     e.verify(r);return r
 
 

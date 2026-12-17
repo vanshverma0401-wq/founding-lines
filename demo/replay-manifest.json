@@ -2,33 +2,33 @@
   "schema": "founding-lines/public-demo/2",
   "scope": "authored-mechanics-only",
   "baseline_source_revision": "79861b70349292a8d6c05b689a6ea062d0fdd597",
-  "public_source_sha256": "235d1bc2958f88db0a44e8b6f301cdd54e493069775598049bcf632a597a43e9",
+  "public_source_sha256": "f162454bf62cb0f24aef29253e8a3256ee3d67620c3c0da29b6d5230baca2798",
   "inference_executed": false,
   "replays": [
     {
       "file": "scripted-economic-openings.json",
-      "file_sha256": "38fa5a70a69a2cb2aef38fa1bcb3dd06232f4b657c32681af296bf9ffe909424",
-      "replay_sha256": "21786fbb58494b41ec75b5b90c882067a3f3e8370c7c532f31d30ac615ebbda3",
+      "file_sha256": "ff8f40d57e12fbe6bce5ec5bd271f91257bd66495141bc40adbfd01754a1dc17",
+      "replay_sha256": "6b7fb7378e9f058ee602e2190ba3fa5aa09c84c7fbfe19d9f2e008c2574f30e5",
       "turns": 36,
       "decisions": 144,
       "mode": "scripted"
     },
     {
       "file": "scripted-watershed-rights.json",
-      "file_sha256": "2be64fcc7c26cc27bd9c367cdad2ec445c2eb6c4389cdecdc1f9f0c5dd126cd8",
-      "replay_sha256": "447d1a850b4edabcf70a80344232c969085c7aac0270f6f2c0cabc564b40bcd8",
+      "file_sha256": "1f6429daecaac43c53e37f5d2d7ffdc40ac3be88809dbdd900ca4f0851e3896e",
+      "replay_sha256": "78b519a380007bd03fa4424b8ee348001f444d1b03f6ff3200f8aa7512feec85",
       "turns": 23,
       "decisions": 92,
       "mode": "scripted"
     },
     {
       "file": "scripted-government-forms.json",
-      "file_sha256": "63f7400174e31fc4ebbda5d2aa06ccc32c2519b15fdec20b70fed758b87e3541",
-      "replay_sha256": "91742f17a59225800409cd8dc157e4e95455afc7f8967f7a980a31159171146b",
+      "file_sha256": "97d9a2366f2007abbb36a47b1f420c84b13511fb7913faea63f162a975242506",
+      "replay_sha256": "5058935f56f7a08bec81dcb97ab179f3feb826dc62f5d369851bcd1293db13d2",
       "turns": 22,
       "decisions": 88,
       "mode": "scripted"
     }
   ],
-  "viewer_sha256": "872d977a881eff9ff53a9c8dce684676702f327245cba88a333dd5a6b084e37e"
+  "viewer_sha256": "d02f77eb07a0c648fc2f557ecf43141634fcef482a88133e964a20b8a4d14f56"
 }

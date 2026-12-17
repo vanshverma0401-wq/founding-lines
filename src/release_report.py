@@ -42,7 +42,7 @@ def main():
     (ROOT/'dist'/'Reproducibility.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False)+'\n')
     v=r['runtime'];sm=smoke['runtime'];d=v['assignments']
     lines=['# Founding Lines V1 verification','',
-           f'- Studio: `{payload["studio_path"]}` on Mac-Studio.local (Apple silicon).',
+           f'- Studio: `{payload["studio_path"]}` on reference-host.local (Apple silicon).',
            f'- Release revision: `{commit}`.',
            f'- Time from first preflight to this report: {elapsed//60}m {elapsed%60}s.',
            f'- Spatial format: schema {r["schema_version"]}; engine {r["engine_version"]}. Legacy two-seat evidence remains non-spatial.',

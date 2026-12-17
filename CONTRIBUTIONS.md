@@ -4,9 +4,9 @@ Founding Lines was **developed collaboratively with AI assistance**. Vansh Verma
 
 ## Code and reproducibility
 
-The code baseline is development revision `79861b70349292a8d6c05b689a6ea062d0fdd597`. The public source includes an optional hostname policy, portability regressions, current documentation and packaging adjustments. `docs/source-provenance.json` records the original baseline hashes separately from current file hashes. The parent `match.py` and `sim.py` files support the source adapters' local imports.
+The code baseline is development revision `79861b70349292a8d6c05b689a6ea062d0fdd597`. The public source includes a host policy for native execution, portability regressions, current documentation and packaging adjustments. Version 1.0.1 replaces the recorded machine name with an anonymized label, re-seals the scripted replays and withholds 19 files (18 development-only files and one preflight record). `docs/source-provenance.json` records the original baseline hashes separately from current file hashes. The parent `match.py` and `sim.py` files support the source adapters' local imports.
 
-The repository contains the deterministic engine, authored fixtures, offline demo and the existing working paper. The exploratory two-model observations motivate the planned four-model comparison; they do not establish a global ranking or independent per-decision effects.
+The repository contains the deterministic engine, authored fixtures, offline demo and the existing working paper. The exploratory two-model observations do not establish a global ranking or independent per-decision effects.
 
 ## Geography and visual assets
 

@@ -24,7 +24,7 @@ def fixture():
                 farm=n-wood-effort,wood=wood,priority='Authored civic service',statement='Fictional planning exercise.')}
         t=e.record(c,w,ds,i);w=t['after'];ts.append(t)
     r=e.make_replay(c,{s:'Authored fixture' for s in e.SEATS},ts,'scripted',
-                   {'machine':'Mac-Studio.local','purpose':'accountable production cascade and recovery'})
+                   {'machine':'reference-host.local','purpose':'accountable production cascade and recovery'})
     e.verify(r);return r
 if __name__=='__main__':
     r=fixture();e.write(r,e.ROOT/'replays'/'scripted-infrastructure.json');print(r['replay_sha256'])

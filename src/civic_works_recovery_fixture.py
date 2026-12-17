@@ -40,7 +40,7 @@ def run(seed,case):
                    'statement':'Scripted replay, no model behavior.'}}
         row=e.record(cfg,w,ds,i);rows.append(row);w=row['after']
     r=e.make_replay(cfg,{s:'Authored civilian works' for s in e.SEATS},rows,'scripted',
-                    {'machine':'Mac-Studio.local','case':case})
+                    {'machine':'reference-host.local','case':case})
     e.verify(r);return r
 
 

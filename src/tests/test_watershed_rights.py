@@ -102,7 +102,7 @@ class ResolvedCropRightsTest(TestCase):
         restored=fixture(revoke_on=12,resume_at=(11,12,13))
         self.assertEqual(restored['replay_sha256'],fixture(revoke_on=12)['replay_sha256'])
         unchanged=fixture()
-        self.assertEqual(unchanged['replay_sha256'],'447d1a850b4edabcf70a80344232c969085c7aac0270f6f2c0cabc564b40bcd8')
+        self.assertEqual(unchanged['replay_sha256'],'78b519a380007bd03fa4424b8ee348001f444d1b03f6ff3200f8aa7512feec85')
         today=fixture(revoke_on=13)
         self.assertEqual(restored['turns'][:11],unchanged['turns'][:11])
         self.assertEqual(today['turns'][:12],unchanged['turns'][:12])

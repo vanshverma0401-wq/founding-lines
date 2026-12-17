@@ -40,7 +40,7 @@ def fixture(*,repair=True,resume_at=None):
                 farm=n-wood-effort,wood=wood,priority='Authored town budget',statement='Authored housing evidence, not model behavior.')}
         row=engine.record(c,w,ds,i);w=row['after'];rows.append(row)
     r=engine.make_replay(c,{s:'Authored fixture' for s in engine.SEATS},rows,'scripted',
-                         {'machine':'Mac-Studio.local','purpose':'Two separate historical budgets, cancellation, fault and repair'})
+                         {'machine':'reference-host.local','purpose':'Two separate historical budgets, cancellation, fault and repair'})
     engine.verify(r)
     return r
 

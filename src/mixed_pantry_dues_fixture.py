@@ -38,7 +38,7 @@ def run(seed, held=False):
                 statement='Authored game-market and town food check, no provider output.')}
         row=e.record(cfg,w,ds,i); rows.append(row);w=row['after']
     r=e.make_replay(cfg,{s:'Authored fixture' for s in e.SEATS},rows,'scripted',
-                    {'machine':'Mac-Studio.local','seed':seed,'arm':'held' if held else 'released'})
+                    {'machine':'reference-host.local','seed':seed,'arm':'held' if held else 'released'})
     e.verify(r)
     return r
 
